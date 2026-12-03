@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const plans = [
   { name: "Free", price: "$0", features: ["Basic scanning", "Basic storage", "Standard support"] },
   { name: "Pro", price: "$9", features: ["Advanced scanning", "More storage", "Priority support"] },
@@ -15,7 +17,7 @@ export default function Pricing() {
             <h2>{plan.name}</h2>
             <h1>{plan.price}<small>/month</small></h1>
             {plan.features.map(f => <p key={f}>✓ {f}</p>)}
-            <a className="primary-btn" href="/register">Get Started</a>
+            <Link to="/register" className="primary-btn">Get Started</Link>
           </div>
         ))}
       </div>
