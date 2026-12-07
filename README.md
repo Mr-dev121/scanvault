@@ -15,7 +15,6 @@ This repository is the **React showcase website**, its documentation and its pre
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 [![Node](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 
-[![Netlify](https://img.shields.io/badge/Netlify-ready-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com)
 [![Screenshots](https://img.shields.io/badge/Screenshots-real_captures_only-f5b02e?style=for-the-badge)](#-screenshots)
 [![Live product](https://img.shields.io/badge/Live_product-techstrota.cloud-7c5cfc?style=for-the-badge)](https://techstrota.cloud)
 
