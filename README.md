@@ -16,8 +16,6 @@ This repository is the **React showcase website**, its documentation and its pre
 [![Node](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 
 [![Screenshots](https://img.shields.io/badge/Screenshots-real_captures_only-f5b02e?style=for-the-badge)](#-screenshots)
-[![Live product](https://img.shields.io/badge/Live_product-techstrota.cloud-7c5cfc?style=for-the-badge)](https://techstrota.cloud)
-
 </div>
 
 <img src=".github/assets/divider.svg" alt="" width="100%">
