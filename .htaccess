@@ -1,0 +1,9 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/v1/admin$ backend/admin-api.php [QSA,L]
+  RewriteRule ^api/v1/gallery$ backend/images.php [QSA,L]
+  RewriteRule ^api/v1/site$ backend/site.php [QSA,L]
+  RewriteRule ^api/v1/contact$ backend/contact.php [QSA,L]
+</IfModule>

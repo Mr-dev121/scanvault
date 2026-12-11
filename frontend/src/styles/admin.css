@@ -1,0 +1,3250 @@
+/* ==========================================================================
+   ScanVault admin console
+   One stylesheet for every dashboard page. Colours match the React site:
+   deep navy surfaces, amber primary, violet highlights.
+   ========================================================================== */
+
+.admin-console {
+  color-scheme: dark;
+
+  --bg: #070a11;
+  --surface: #0e131d;
+  --surface-2: #121a27;
+  --surface-3: #17202f;
+  --border: rgb(255 255 255 / 8%);
+  --border-strong: rgb(255 255 255 / 14%);
+
+  --text: #eef2fa;
+  --text-soft: #c3ccdd;
+  --muted: #8d99b0;
+
+  --amber: #f5b02e;
+  --amber-soft: rgb(245 176 46 / 14%);
+  --violet: #8b7bff;
+  --violet-soft: rgb(139 123 255 / 14%);
+  --blue: #5aa9ff;
+  --blue-soft: rgb(90 169 255 / 14%);
+  --green: #3ddc97;
+  --green-soft: rgb(61 220 151 / 14%);
+  --red: #ff7a7a;
+  --red-soft: rgb(255 122 122 / 12%);
+
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --shadow: 0 24px 60px rgb(0 0 0 / 35%);
+
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.admin-console, .admin-console * {
+  box-sizing: border-box;
+}
+
+.admin-console [hidden] {
+  display: none !important;
+}
+
+.admin-console {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(48rem 32rem at 100% -10%, rgb(245 176 46 / 9%), transparent 62%),
+    radial-gradient(42rem 30rem at -10% 100%, rgb(139 123 255 / 10%), transparent 60%),
+    var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.admin-console h1, .admin-console h2, .admin-console h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.admin-console a {
+  color: var(--amber);
+}
+
+.admin-console code {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  font-size: 0.85em;
+}
+
+.admin-console .muted {
+  color: var(--muted);
+}
+
+.admin-console .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.admin-console .icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.18em;
+}
+
+/* ---------------------------------------------------------------- brand */
+
+.admin-console .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.admin-console .brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--amber), #ffd479);
+  color: #201503;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgb(245 176 46 / 25%);
+}
+
+.admin-console .brand__text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.admin-console .brand__text strong {
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.admin-console .brand__text small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-console .brand--stacked {
+  padding: 0;
+  margin-bottom: 22px;
+}
+
+/* ---------------------------------------------------------------- shell */
+
+.admin-console .admin-shell {
+  display: grid;
+  grid-template-columns: 258px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.admin-console .sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100vh;
+  padding: 26px 16px 20px;
+  border-right: 1px solid var(--border);
+  background: rgb(9 13 20 / 88%);
+  backdrop-filter: blur(12px);
+}
+
+.admin-console .nav-label {
+  margin: 0 0 8px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-console .admin-nav {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-console .admin-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.admin-console .admin-nav__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.admin-console .admin-nav__link.is-active {
+  background: linear-gradient(90deg, var(--amber-soft), transparent 85%);
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.admin-console .admin-nav__link.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 3px;
+  height: 60%;
+  border-radius: 0 3px 3px 0;
+  background: var(--amber);
+}
+
+.admin-console .admin-nav__link.is-active .icon {
+  color: var(--amber);
+}
+
+.admin-console .admin-nav__badge {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #2a0707;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.admin-console .sidebar__foot {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.admin-console .site-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: border-color 130ms ease, background 130ms ease;
+}
+
+.admin-console .site-link:hover {
+  border-color: rgb(245 176 46 / 40%);
+  background: var(--surface-3);
+}
+
+.admin-console .site-link span {
+  display: grid;
+}
+
+.admin-console .site-link strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.admin-console .site-link small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.admin-console .user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.admin-console .avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--violet), #4f7dff);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.admin-console .user-chip__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.admin-console .user-chip__text strong {
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .user-chip__text small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.admin-console .user-chip form {
+  margin-left: auto;
+}
+
+.admin-console .icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.admin-console .icon-btn:hover {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------- topbar */
+
+.admin-console .admin-content {
+  width: 100%;
+  max-width: 1240px;
+  min-width: 0;
+  padding: 30px clamp(18px, 3.4vw, 44px) 64px;
+}
+
+.admin-console .admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.admin-console .admin-topbar h1 {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+}
+
+.admin-console .admin-topbar__eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-console .admin-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------- auth */
+
+.admin-console .auth-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(20px, 5vh, 40px) 20px;
+  background:
+    radial-gradient(48rem 32rem at 100% -10%, rgb(245 176 46 / 18%), transparent 62%),
+    radial-gradient(42rem 30rem at -10% 100%, rgb(139 123 255 / 14%), transparent 60%),
+    radial-gradient(50rem 35rem at 20% 50%, rgb(139 123 255 / 10%), transparent 50%),
+    var(--bg);
+  position: relative;
+  isolation: isolate;
+}
+
+.admin-console .auth-shell::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(400px, calc(100vw - 40px));
+  height: min(400px, calc(100vw - 40px));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 176, 46, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.admin-console .auth-shell::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 123, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.admin-console .auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: 44px 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background:
+    radial-gradient(24rem 16rem at 110% -20%, rgb(245 176 46 / 12%), transparent 60%),
+    linear-gradient(135deg, var(--surface-2), var(--surface));
+  box-shadow: 0 28px 80px rgb(0 0 0 / 45%), 0 1px 0 rgb(255 255 255 / 4%) inset;
+  backdrop-filter: blur(12px);
+}
+
+.admin-console .auth-card .brand__mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.admin-console .auth-card .brand--stacked {
+  margin-bottom: 26px;
+}
+
+.admin-console .auth-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 3vw, 2.05rem);
+  letter-spacing: -0.02em;
+}
+
+.admin-console .auth-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.admin-console .auth-card form {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.admin-console .auth-card input {
+  min-height: 52px;
+  border-radius: 12px;
+  background: rgb(7 10 17 / 72%);
+}
+
+.admin-console .auth-card input:focus:invalid {
+  border-color: rgb(245 176 46 / 70%);
+  box-shadow: 0 0 0 4px rgb(245 176 46 / 18%);
+}
+
+.admin-console .auth-card input:valid:not(:focus) {
+  border-color: var(--border-strong);
+}
+
+.admin-console .auth-card form .btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 2px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgb(245 176 46 / 14%);
+}
+
+.admin-console .auth-hint {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.admin-console .auth-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 2%);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.admin-console .auth-demo__creds {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- panels */
+
+.admin-console .panel {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 3%) inset;
+}
+
+.admin-console .panel + .panel {
+  margin-top: 20px;
+}
+
+.admin-console .panel h2 {
+  font-size: 1.05rem;
+}
+
+.admin-console .panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-console .panel__head > div {
+  min-width: 0;
+}
+
+.admin-console .panel__sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.admin-console .page-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-console .page-intro__title {
+  font-size: 1.3rem;
+}
+
+.admin-console .page-intro__text {
+  margin: 5px 0 0;
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.admin-console .page-intro__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------- hero */
+
+.admin-console .hero-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(30rem 18rem at 88% 0%, rgb(139 123 255 / 18%), transparent 62%),
+    radial-gradient(26rem 16rem at 10% 120%, rgb(245 176 46 / 14%), transparent 60%),
+    var(--surface-2);
+}
+
+.admin-console .hero-strip__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  color: var(--amber);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-console .hero-strip h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.admin-console .hero-strip__text {
+  margin: 8px 0 18px;
+  max-width: 62ch;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.admin-console .hero-strip__card {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(7 10 17 / 55%);
+}
+
+.admin-console .hero-strip__card p {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-console .hero-strip__card strong {
+  font-size: 1.15rem;
+}
+
+.admin-console .hero-strip__card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------- stats */
+
+.admin-console .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-console .stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.admin-console .stat:hover {
+  transform: translateY(-2px);
+  border-color: rgb(245 176 46 / 35%);
+  background: var(--surface-2);
+}
+
+.admin-console .stat__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+}
+
+.admin-console .stat__icon--amber { background: var(--amber-soft); color: var(--amber); }
+.admin-console .stat__icon--violet { background: var(--violet-soft); color: var(--violet); }
+.admin-console .stat__icon--blue { background: var(--blue-soft); color: var(--blue); }
+.admin-console .stat__icon--green { background: var(--green-soft); color: var(--green); }
+
+.admin-console .stat__body {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.admin-console .stat__label {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-console .stat__value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.admin-console .stat__value--text {
+  overflow: hidden;
+  font-size: 1.2rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .stat__meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.79rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- quick grid */
+
+.admin-console .quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-console .quick {
+  display: grid;
+  gap: 2px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.admin-console .quick:hover {
+  transform: translateY(-2px);
+  border-color: rgb(245 176 46 / 35%);
+}
+
+.admin-console .quick__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.admin-console .quick strong {
+  font-size: 0.9rem;
+}
+
+.admin-console .quick small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+/* ------------------------------------------------------------- forms */
+
+.admin-console .field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-console .field label {
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.admin-console .field-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+
+.admin-console .label-hint {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.admin-console input[type="text"],
+.admin-console input[type="email"],
+.admin-console input[type="password"],
+.admin-console input[type="number"],
+.admin-console input[type="tel"],
+.admin-console input[type="url"],
+.admin-console textarea,
+.admin-console select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #0a0f18;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 130ms ease, box-shadow 130ms ease;
+}
+
+.admin-console input:hover,
+.admin-console textarea:hover,
+.admin-console select:hover {
+  border-color: rgb(255 255 255 / 25%);
+}
+
+.admin-console input:focus,
+.admin-console textarea:focus,
+.admin-console select:focus {
+  outline: none;
+  border-color: rgb(245 176 46 / 70%);
+  box-shadow: 0 0 0 4px rgb(245 176 46 / 20%);
+}
+
+.admin-console input:focus:invalid,
+.admin-console textarea:focus:invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgb(255 122 122 / 15%);
+}
+
+.admin-console input:valid:not(:focus),
+.admin-console textarea:valid:not(:focus) {
+  border-color: var(--green);
+}
+
+.admin-console textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-console .field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.admin-console .form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-console .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.admin-console .check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amber);
+}
+
+.admin-console .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Switch: a checkbox that looks like a toggle. */
+.admin-console .switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.admin-console .switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.admin-console .switch__track {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  flex: none;
+  border-radius: 999px;
+  background: #26303f;
+  transition: background 140ms ease;
+}
+
+.admin-console .switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 140ms ease;
+}
+
+.admin-console .switch input:checked + .switch__track {
+  background: var(--green);
+}
+
+.admin-console .switch input:checked + .switch__track::after {
+  transform: translateX(17px);
+}
+
+.admin-console .switch input:focus-visible + .switch__track {
+  box-shadow: 0 0 0 3px rgb(245 176 46 / 25%);
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.admin-console .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #ffc65a, var(--amber));
+  color: #1d1302;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 130ms ease, transform 130ms ease, background 130ms ease;
+}
+
+.admin-console .btn:hover {
+  filter: brightness(1.06);
+}
+
+.admin-console .btn:active {
+  transform: translateY(1px);
+}
+
+.admin-console .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.admin-console .btn--ghost {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.admin-console .btn--ghost:hover {
+  background: var(--surface-3);
+  filter: none;
+}
+
+.admin-console .btn--danger {
+  border-color: rgb(255 122 122 / 34%);
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.admin-console .btn--danger:hover {
+  background: rgb(255 122 122 / 18%);
+  filter: none;
+}
+
+.admin-console .btn--small {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.admin-console .btn--block {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------- flash */
+
+.admin-console .flash {
+  display: block;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+}
+
+.admin-console .flash--success {
+  border-left-color: var(--green);
+  color: var(--green);
+}
+
+.admin-console .flash--error {
+  border-left-color: var(--red);
+  color: var(--red);
+}
+
+.admin-console .flash--warning {
+  border-left-color: var(--amber);
+  color: #ffcf72;
+}
+
+.admin-console .flash a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------- dropzone */
+
+.admin-console .dropzone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-height: 214px;
+  padding: 26px 20px;
+  border: 1.5px dashed rgb(245 176 46 / 34%);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(22rem 14rem at 50% 0%, rgb(245 176 46 / 8%), transparent 70%),
+    #0a0f18;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.admin-console .dropzone:hover,
+.admin-console .dropzone.is-dragging {
+  border-color: var(--amber);
+  background:
+    radial-gradient(22rem 14rem at 50% 0%, rgb(245 176 46 / 16%), transparent 70%),
+    #0c121c;
+}
+
+.admin-console .dropzone.is-dragging {
+  transform: scale(1.005);
+}
+
+.admin-console .dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-console .dropzone__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 4px;
+  border: 1px solid rgb(245 176 46 / 30%);
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.admin-console .dropzone__title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.admin-console .dropzone__hint {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.admin-console .dropzone__files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+
+.admin-console .thumb {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.admin-console .thumb img {
+  display: block;
+  width: 100%;
+  height: 94px;
+  object-fit: cover;
+}
+
+.admin-console .thumb figcaption {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px;
+  font-size: 0.72rem;
+}
+
+.admin-console .thumb figcaption strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .thumb figcaption span {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------- photos */
+
+.admin-console .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.admin-console .photo-group + .photo-group {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.admin-console .photo-group__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-console .photo-group__head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.98rem;
+}
+
+.admin-console .photo-group__head p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.admin-console .photo-group__count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.admin-console .photo-group__empty {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.admin-console .photo-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.admin-console .photo-card:hover {
+  border-color: rgb(245 176 46 / 30%);
+  transform: translateY(-2px);
+}
+
+.admin-console .photo-card--hidden {
+  opacity: 0.75;
+}
+
+.admin-console .photo-card__media {
+  position: relative;
+  display: block;
+  background: #080c13;
+}
+
+.admin-console .photo-card__media a {
+  display: block;
+}
+
+.admin-console .photo-card__media img {
+  display: block;
+  width: 100%;
+  height: 196px;
+  padding: 6px;
+  background: #080c13;
+  object-fit: contain;
+}
+
+/* Phone screenshots are tall, so their cards use a portrait frame instead
+   of the wide one used for the admin panel screenshots. */
+.admin-console .photo-grid--mobile {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.admin-console .photo-card--mobile .photo-card__media img {
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.admin-console .photo-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(7 10 17 / 78%);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.admin-console .photo-card__badge.is-visible { color: var(--green); }
+.admin-console .photo-card__badge.is-hidden { color: var(--muted); }
+
+.admin-console .photo-card__kind {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(7 10 17 / 75%);
+  color: var(--text-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.admin-console .photo-card__body {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.admin-console .photo-card__title {
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .photo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.admin-console .photo-card__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-console .photo-card__actions .editor {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-console .photo-card__actions form {
+  margin: 0;
+}
+
+.admin-console .editor summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: background 130ms ease;
+}
+
+.admin-console .editor summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-console .editor summary::after {
+  content: "▾";
+  color: var(--muted);
+  transition: transform 140ms ease;
+}
+
+.admin-console .editor[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.admin-console .editor summary:hover {
+  background: var(--surface-3);
+}
+
+.admin-console .editor form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+/* --------------------------------------------------------- recent grid */
+
+.admin-console .recent-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-console .recent-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  overflow: hidden;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.admin-console .recent-card:hover {
+  border-color: rgb(245 176 46 / 35%);
+  background: var(--surface-2);
+}
+
+.admin-console .recent-card img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 8px;
+  background: #080c13;
+  object-fit: cover;
+}
+
+.admin-console .recent-card span {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------- messages */
+
+.admin-console .message {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.admin-console .message + .message {
+  margin-top: 12px;
+}
+
+.admin-console .message--unread {
+  border-color: rgb(245 176 46 / 34%);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.admin-console .message__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.admin-console .message__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--violet), #4f7dff);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.admin-console .message__who {
+  min-width: 0;
+}
+
+.admin-console .message__who h3 {
+  font-size: 0.95rem;
+}
+
+.admin-console .message__who p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.admin-console .message__head .pill {
+  margin-left: auto;
+}
+
+.admin-console .message__meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.admin-console .message__body {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-console .message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-console .message__actions form {
+  margin: 0;
+}
+
+/* -------------------------------------------------------------- pills */
+
+.admin-console .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.admin-console .pill--unread {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.admin-console .pill--read {
+  background: rgb(141 153 176 / 12%);
+  color: var(--muted);
+}
+
+.admin-console .pill--visible {
+  background: var(--green-soft);
+  color: var(--green);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.74rem;
+}
+
+.admin-console .pill--hidden {
+  background: rgb(141 153 176 / 12%);
+  color: var(--muted);
+}
+
+.admin-console .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-console .filters a {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: border-color 130ms ease, color 130ms ease;
+}
+
+.admin-console .filters a:hover {
+  color: var(--text);
+}
+
+.admin-console .filters a.is-active {
+  border-color: rgb(245 176 46 / 45%);
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* ------------------------------------------------------- contact table */
+
+.admin-console .table-wrap {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.admin-console .table-wrap:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.admin-console .data-table {
+  width: 100%;
+  min-width: 700px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.admin-console .data-table .cell-from {
+  width: 170px;
+}
+
+.admin-console .data-table .cell-contact {
+  width: 195px;
+}
+
+.admin-console .data-table .cell-received {
+  width: 105px;
+}
+
+.admin-console .data-table .cell-actions {
+  width: 92px;
+}
+
+.admin-console .data-table thead th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-console .data-table tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-console .data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-console .data-table tbody tr {
+  transition: background 120ms ease;
+}
+
+.admin-console .data-table tbody tr[data-href] {
+  cursor: pointer;
+}
+
+.admin-console .data-table tbody tr:hover {
+  background: rgb(255 255 255 / 2.5%);
+}
+
+.admin-console .data-table tbody tr.is-unread {
+  background: rgb(245 176 46 / 4%);
+}
+
+.admin-console .data-table tbody tr.is-unread:hover {
+  background: rgb(245 176 46 / 7%);
+}
+
+.admin-console .data-table tbody tr.is-selected {
+  background: rgb(139 123 255 / 8%);
+}
+
+.admin-console .data-table tbody tr.is-unread td:first-child {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.admin-console .cell-status {
+  width: 34px;
+  padding-right: 0 !important;
+}
+
+.admin-console .status-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.admin-console .is-unread .status-dot {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+
+.admin-console .table-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-console .table-person .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 0.78rem;
+}
+
+.admin-console .table-person__text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.admin-console .table-person__text strong {
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .table-person__text small {
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.admin-console .is-unread .table-person__text strong {
+  font-weight: 700;
+}
+
+.admin-console .table-contact {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.admin-console .table-contact a {
+  display: block;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .table-contact a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.admin-console .table-contact small a {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.admin-console .cell-message {
+  min-width: 0;
+}
+
+.admin-console .table-message {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-console .table-message__subject,
+.admin-console .table-message__preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .table-message__subject {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.admin-console .table-message__subject.is-muted {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.admin-console .table-message__preview {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.admin-console .is-unread .table-message__subject {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.admin-console .data-table tbody tr[data-href]:hover .table-message__subject {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.admin-console .table-message:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.admin-console .table-date {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.admin-console .table-date time {
+  color: var(--text-soft);
+  font-size: 0.79rem;
+}
+
+.admin-console .table-date small {
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.admin-console .cell-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.admin-console .table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.admin-console .table-actions form {
+  margin: 0;
+}
+
+.admin-console .table-actions .icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.admin-console .icon-btn--danger:hover {
+  border-color: rgb(255 122 122 / 34%);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* ------------------------------------------------- contact message view */
+
+.admin-console .message-detail {
+  border-color: rgb(245 176 46 / 28%);
+  box-shadow: inset 3px 0 0 var(--amber), inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+.admin-console .message-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-console .message-detail__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-console .message-detail__identity .avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 0.95rem;
+}
+
+.admin-console .message-detail__identity h2 {
+  font-size: 1.15rem;
+}
+
+.admin-console .message-detail__identity p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.admin-console .message-detail__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-console .message-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin: 16px 0 0;
+}
+
+.admin-console .message-detail__meta div {
+  display: grid;
+  gap: 2px;
+  min-width: 120px;
+}
+
+.admin-console .message-detail__meta dt {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-console .message-detail__meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.admin-console .message-detail__meta a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.admin-console .message-detail__meta a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.admin-console .message-detail__body {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(7 10 17 / 45%);
+}
+
+.admin-console .message-detail__body h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-console .message-detail__body p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.admin-console .message-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.admin-console .message-detail__actions form {
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .admin-console .data-table {
+    min-width: 540px;
+  }
+
+  .admin-console .data-table .cell-contact {
+    display: none;
+  }
+
+  .admin-console .data-table .cell-from {
+    width: 160px;
+  }
+
+  .admin-console .data-table .cell-received {
+    width: 100px;
+  }
+
+  .admin-console .data-table .cell-actions {
+    width: 88px;
+  }
+}
+
+@media (max-width: 660px) {
+  .admin-console .table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .admin-console .table-wrap:focus-visible {
+    outline: none;
+  }
+
+  .admin-console .data-table {
+    display: block;
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .admin-console .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .admin-console .data-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .admin-console .data-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "person date"
+      "message message"
+      "contact actions";
+    gap: 10px 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .admin-console .data-table tbody tr:hover {
+    background: var(--surface-2);
+  }
+
+  .admin-console .data-table tbody tr.is-unread {
+    border-color: rgb(245 176 46 / 32%);
+    background: rgb(245 176 46 / 4%);
+    box-shadow: inset 3px 0 0 var(--amber);
+  }
+
+  .admin-console .data-table tbody tr.is-unread:hover {
+    background: rgb(245 176 46 / 7%);
+  }
+
+  .admin-console .data-table tbody tr.is-selected {
+    border-color: rgb(139 123 255 / 40%);
+    background: rgb(139 123 255 / 8%);
+    box-shadow: inset 3px 0 0 #8b7bff;
+  }
+
+  .admin-console .data-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .admin-console .data-table tbody tr.is-unread td:first-child {
+    box-shadow: none;
+  }
+
+  .admin-console .data-table .cell-status {
+    display: none;
+  }
+
+  .admin-console .data-table .cell-from {
+    grid-area: person;
+    width: auto;
+    min-width: 0;
+  }
+
+  .admin-console .data-table .cell-contact {
+    display: flex;
+    grid-area: contact;
+    width: auto;
+    min-width: 0;
+  }
+
+  .admin-console .table-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-console .table-contact a {
+    max-width: 100%;
+    min-width: 0;
+    font-size: 0.78rem;
+  }
+
+  .admin-console .table-contact small {
+    min-width: 0;
+  }
+
+  .admin-console .data-table .cell-message {
+    grid-area: message;
+  }
+
+  .admin-console .table-message__subject {
+    white-space: normal;
+  }
+
+  .admin-console .data-table .cell-received {
+    grid-area: date;
+    width: auto;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .admin-console .table-date {
+    display: flex;
+    gap: 5px;
+    align-items: baseline;
+  }
+
+  .admin-console .data-table .cell-actions {
+    grid-area: actions;
+    width: auto;
+    justify-self: end;
+  }
+
+  .admin-console .table-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ------------------------------------------------------------- empty */
+
+.admin-console .empty {
+  padding: 32px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.admin-console .empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 40px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.admin-console .empty-state--small {
+  padding: 26px 16px;
+}
+
+.admin-console .empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.admin-console .empty-state h3 {
+  font-size: 0.98rem;
+}
+
+.admin-console .empty-state p {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* -------------------------------------------------------------- misc */
+
+.admin-console .split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.admin-console .split--wide {
+  grid-template-columns: 1fr 1fr;
+}
+
+.admin-console .split + .panel {
+  margin-top: 20px;
+}
+
+.admin-console .steps {
+  margin: 12px 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.admin-console .kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 18px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.admin-console .kv dt {
+  color: var(--muted);
+}
+
+.admin-console .kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------------------------------------------- responsive */
+
+@media (max-width: 1080px) {
+  .admin-console .hero-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-console .hero-strip__card {
+    align-content: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-console .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-console .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    padding: 14px 16px;
+  }
+
+  .admin-console .sidebar .brand {
+    padding: 0;
+  }
+
+  .admin-console .admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    order: 3;
+    overflow-x: auto;
+  }
+
+  .admin-console .nav-label {
+    display: none;
+  }
+
+  .admin-console .admin-nav__link {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .admin-console .admin-nav__link.is-active::before {
+    display: none;
+  }
+
+  .admin-console .sidebar__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 0 auto;
+  }
+
+  .admin-console .site-link {
+    display: none;
+  }
+
+  .admin-console .user-chip {
+    padding: 6px 8px;
+  }
+
+  .admin-console .user-chip__text {
+    display: none;
+  }
+
+  .admin-console .admin-content {
+    padding-top: 22px;
+  }
+
+  .admin-console .split,
+  .admin-console .split--wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-console .auth-shell {
+    padding: 22px 14px;
+  }
+
+  .admin-console .auth-card {
+    padding: 32px 26px;
+    border-radius: 20px;
+  }
+
+  .admin-console .auth-card .brand--stacked {
+    margin-bottom: 22px;
+  }
+
+  .admin-console .auth-card form {
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  .admin-console .auth-hint {
+    margin-top: 16px;
+  }
+
+  .admin-console .auth-demo {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-console .auth-shell {
+    padding: 18px 12px;
+  }
+
+  .admin-console .auth-card {
+    padding: 26px 20px;
+  }
+
+  .admin-console .auth-demo__creds {
+    white-space: normal;
+  }
+
+  .admin-console .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-console .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-console .hero-strip {
+    padding: 20px;
+  }
+}
+
+/* ==========================================================================
+   Auth pages (sign in + setup)
+   ========================================================================== */
+
+.admin-console .auth-header {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.admin-console .auth-header .brand--stacked {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.admin-console .auth-header .brand__mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  box-shadow: 0 12px 28px rgb(245 176 46 / 28%);
+}
+
+.admin-console .auth-header .brand__text {
+  text-align: left;
+}
+
+.admin-console .auth-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.05rem);
+  letter-spacing: -0.02em;
+}
+
+.admin-console .auth-sub {
+  margin: 2px 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* form --------------------------------------------------------------- */
+
+.admin-console .auth-card .auth-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 0;
+}
+
+.admin-console .auth-form .field {
+  gap: 7px;
+}
+
+.admin-console .auth-form .field-label {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-console .field-input {
+  position: relative;
+  display: block;
+}
+
+.admin-console .auth-card .field-input input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: rgb(7 10 17 / 72%);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  caret-color: var(--amber);
+  transition: border-color 130ms ease, box-shadow 130ms ease, background 130ms ease;
+}
+
+.admin-console .auth-card .password-input input {
+  padding-right: 50px;
+}
+
+.admin-console .auth-card .field-input input::placeholder {
+  color: rgb(141 153 176 / 70%);
+}
+
+.admin-console .auth-card .field-input input:hover {
+  border-color: rgb(255 255 255 / 25%);
+}
+
+/* Chrome paints autofilled fields light yellow; keep the dark theme. */
+.admin-console .auth-card .field-input input:-webkit-autofill,
+.admin-console .auth-card .field-input input:-webkit-autofill:hover {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  transition: background-color 5000s ease-in-out 0s;
+  box-shadow: 0 0 0 1000px #0d1420 inset;
+}
+
+.admin-console .auth-card .field-input input:focus {
+  outline: none;
+  border-color: rgb(245 176 46 / 70%);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 4px rgb(245 176 46 / 20%);
+}
+
+.admin-console .auth-card .field-input input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px #0d1420 inset, 0 0 0 4px rgb(245 176 46 / 20%);
+}
+
+.admin-console .auth-card .field-input input:user-invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgb(255 122 122 / 12%);
+}
+
+.admin-console .field-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  transition: color 130ms ease;
+}
+
+.admin-console .field-input:focus-within .field-icon {
+  color: var(--amber);
+}
+
+.admin-console .field-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  transform: translateY(-50%);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 130ms ease, background 130ms ease;
+}
+
+.admin-console .field-toggle:hover {
+  color: var(--text);
+  background: rgb(255 255 255 / 6%);
+}
+
+.admin-console .field-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-console .field-hint {
+  margin: -1px 0 0;
+  color: #ffcf72;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.admin-console .auth-card a:focus-visible,
+.admin-console .auth-card button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* submit -------------------------------------------------------------- */
+
+.admin-console .auth-card .auth-form .btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 2px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.admin-console .auth-form .btn.is-loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: authSpin 700ms linear infinite;
+}
+
+@keyframes authSpin {
+  to { transform: rotate(1turn); }
+}
+
+/* hints and notices --------------------------------------------------- */
+
+.admin-console .auth-demo {
+  display: block;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 3%);
+  text-align: center;
+}
+
+.admin-console .auth-demo__label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-console .auth-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.admin-console .auth-demo__sep {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.admin-console .auth-demo__note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* responsive / motion ------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .admin-console .auth-header {
+    margin-bottom: 22px;
+  }
+
+  .admin-console .auth-card .field-input input {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-console .auth-card *,
+  .admin-console .auth-card *::before,
+  .admin-console .auth-card *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- app shell */
+.admin-console {
+  min-height: 100vh;
+}
+
+.admin-console .auth-shell {
+  min-height: 100vh;
+}
+
+.admin-console .admin-shell {
+  min-height: 100vh;
+}
+
+/* Small helpers used by the React dashboard */
+.admin-console .flash-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-console .form-error {
+  color: var(--red);
+}
+
+.admin-console .loading-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--muted);
+}
+
+.admin-console .spinner {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: authSpin 700ms linear infinite;
+}
+
+.admin-console .link-button {
+  border: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.admin-console .data-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.admin-console .thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.admin-console .install-log {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  list-style: none;
+}
+
+.admin-console .install-log li + li {
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-console .spinner {
+    animation-duration: 0.01ms;
+  }
+}
+
+
+/* ==========================================================================
+   Admin refresh — matches the public ScanVault site identity
+   ========================================================================== */
+
+.admin-console {
+  --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.admin-console h1,
+.admin-console h2,
+.admin-console h3,
+.admin-console .brand__text strong,
+.admin-console .kpi__value {
+  font-family: var(--font-display);
+}
+
+/* --------------------------------------------------------------- shell */
+
+.admin-console .admin-shell {
+  grid-template-columns: 268px minmax(0, 1fr);
+}
+
+.admin-console .sidebar {
+  gap: 24px;
+  padding: 24px 14px 18px;
+  background:
+    radial-gradient(22rem 18rem at 50% -8%, rgb(245 176 46 / 8%), transparent 62%),
+    rgb(9 13 20 / 92%);
+}
+
+.admin-console .admin-nav {
+  gap: 4px;
+}
+
+.admin-console .admin-nav__link {
+  gap: 10px;
+  padding: 7px 10px 7px 8px;
+}
+
+.admin-console .admin-nav__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--muted);
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.admin-console .admin-nav__link:hover .admin-nav__icon {
+  background: rgb(255 255 255 / 7%);
+  color: var(--text);
+}
+
+.admin-console .admin-nav__link.is-active .admin-nav__icon {
+  background: var(--amber);
+  color: #1d1302;
+  box-shadow: 0 8px 18px rgb(245 176 46 / 24%);
+}
+
+.admin-console .sidebar__card {
+  padding: 16px;
+  border: 1px solid rgb(245 176 46 / 22%);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(14rem 9rem at 100% 0%, rgb(245 176 46 / 12%), transparent 70%),
+    linear-gradient(160deg, rgb(245 176 46 / 7%), rgb(255 255 255 / 2%));
+}
+
+.admin-console .sidebar__card-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 9px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.admin-console .sidebar__card strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.admin-console .sidebar__card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------------- topbar */
+
+.admin-console .admin-content {
+  max-width: 1280px;
+  padding-top: 26px;
+}
+
+.admin-console .admin-topbar {
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 26px;
+}
+
+.admin-console .admin-topbar__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 0.7rem;
+}
+
+.admin-console .admin-topbar__eyebrow span {
+  color: var(--amber);
+}
+
+.admin-console .admin-topbar__eyebrow i {
+  color: var(--border-strong);
+  font-style: normal;
+}
+
+.admin-console .admin-topbar h1 {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  letter-spacing: -0.025em;
+}
+
+.admin-console .admin-topbar__actions {
+  align-items: center;
+}
+
+.admin-console .admin-topbar__user {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--violet), #4f7dff);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 3%);
+}
+
+/* --------------------------------------------------------- dash hero */
+
+.admin-console .dash-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 300px);
+  gap: 24px;
+  margin-bottom: 20px;
+  padding: 30px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(36rem 20rem at 100% -30%, rgb(245 176 46 / 20%), transparent 62%),
+    radial-gradient(30rem 18rem at -10% 130%, rgb(109 91 208 / 24%), transparent 62%),
+    linear-gradient(160deg, #151c29, #0b1018);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, var(--shadow);
+}
+
+.admin-console .dash-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(60% 80% at 85% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+
+.admin-console .dash-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-console .dash-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  color: var(--amber);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.admin-console .dash-hero h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  letter-spacing: -0.025em;
+}
+
+.admin-console .dash-hero__text {
+  margin: 9px 0 18px;
+  max-width: 56ch;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.admin-console .dash-hero .btn__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #1d1302;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.admin-console .dash-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  list-style: none;
+}
+
+.admin-console .dash-hero__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-console .dash-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgb(61 220 151 / 14%);
+}
+
+.admin-console .dash-hero__panel {
+  align-self: stretch;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgb(7 10 17 / 62%);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.admin-console .dash-hero__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-console .dash-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: conic-gradient(var(--amber) var(--value), rgb(255 255 255 / 8%) 0);
+  box-shadow: 0 0 30px rgb(245 176 46 / 14%);
+}
+
+.admin-console .dash-ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #0c111a;
+}
+
+.admin-console .dash-ring__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.admin-console .dash-ring__inner strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+}
+
+.admin-console .dash-ring__inner small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-console .dash-hero__panel-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.admin-console .dash-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-console .dash-hero__link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------- kpis */
+
+.admin-console .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-console .kpi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  overflow: hidden;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-console .kpi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(18rem 9rem at 100% 0%, rgb(245 176 46 / 12%), transparent 70%);
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+
+.admin-console .kpi:hover {
+  transform: translateY(-3px);
+  border-color: rgb(245 176 46 / 38%);
+  box-shadow: 0 22px 44px -30px rgb(0 0 0 / 90%);
+}
+
+.admin-console .kpi:hover::after {
+  opacity: 1;
+}
+
+.admin-console .kpi__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+}
+
+.admin-console .kpi__icon--amber { background: var(--amber-soft); color: var(--amber); }
+.admin-console .kpi__icon--green { background: var(--green-soft); color: var(--green); }
+.admin-console .kpi__icon--violet { background: var(--violet-soft); color: var(--violet); }
+.admin-console .kpi__icon--blue { background: var(--blue-soft); color: var(--blue); }
+
+.admin-console .kpi__body {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-console .kpi__label {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.admin-console .kpi__value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.admin-console .kpi__meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-console .kpi__go {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 160ms ease, color 160ms ease;
+}
+
+.admin-console .kpi:hover .kpi__go {
+  opacity: 1;
+  transform: none;
+  color: var(--amber);
+}
+
+/* -------------------------------------------------------- dash grid */
+
+.admin-console .dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.admin-console .dash-grid > .panel + .panel {
+  margin-top: 0;
+}
+
+.admin-console .dash-grid .panel {
+  min-height: 100%;
+}
+
+/* Quick action tiles in the refreshed console. */
+.admin-console .quick {
+  padding: 16px;
+}
+
+.admin-console .quick__icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 9px;
+}
+
+.admin-console .quick:hover {
+  border-color: rgb(245 176 46 / 38%);
+  background: var(--surface-3);
+}
+
+/* -------------------------------------------------------- responsive */
+
+@media (max-width: 1080px) {
+  .admin-console .dash-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-console .dash-hero__panel {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .admin-console .dash-hero__panel-head {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-console .sidebar__card {
+    display: none;
+  }
+
+  .admin-console .dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-console .admin-topbar__eyebrow {
+    display: none;
+  }
+
+  .admin-console .admin-topbar h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-console .dash-hero {
+    padding: 22px;
+  }
+
+  .admin-console .admin-topbar {
+    align-items: flex-start;
+  }
+
+  .admin-console .admin-topbar__user {
+    display: none;
+  }
+
+  .admin-console .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-console .kpi__go {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-console .kpi,
+  .admin-console .kpi::after,
+  .admin-console .kpi__go,
+  .admin-console .admin-nav__icon {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------- simplified dashboard */
+
+.admin-console .dash-hero--simple {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px;
+}
+
+.admin-console .dash-hero--simple .dash-hero__text {
+  max-width: 48ch;
+}
+
+@media (max-width: 560px) {
+  .admin-console .dash-hero--simple {
+    padding: 20px;
+  }
+}
+
+/* --------------------------------------------------------------- fixes */
+
+/* Keep the workspace centred inside the grid column. */
+.admin-console .admin-content {
+  margin-inline: auto;
+}
+
+/* The refresh block above re-declares the desktop shell columns after the
+   mobile rules, which left the sidebar side-by-side on small screens. */
+@media (max-width: 900px) {
+  .admin-console .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-console .sidebar {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+}

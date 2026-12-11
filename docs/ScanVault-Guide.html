@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanVault — Complete Beginner Guide</title>
+<style>
+  :root{
+    --ink:#111827;
+    --muted:#5b6b84;
+    --line:#dfe6f2;
+    --brand:#5b3df5;
+    --brand-soft:#f1eeff;
+    --accent:#c8871a;
+    --accent-soft:#fff6e2;
+    --ok:#0f7a52;
+    --ok-soft:#e6f7ef;
+    --bad:#b42318;
+    --bad-soft:#fdeceb;
+    --code-bg:#111a2e;
+    --code-ink:#e6ecf8;
+    --surface:#f6f8fc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);
+    background:#eef2f9;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:min(100%,1000px);
+    margin:0 auto;
+    background:#fff;
+    padding:0 0 64px;
+  }
+  .cover{
+    padding:64px 56px 52px;
+    background:linear-gradient(135deg,#0d1424 0%,#1a2140 55%,#2c1d63 100%);
+    color:#fff;
+  }
+  .cover__eyebrow{
+    display:inline-block;
+    margin:0 0 22px;
+    padding:6px 14px;
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#cfd8ff;
+  }
+  .cover h1{
+    margin:0 0 14px;
+    font-size:42px;
+    line-height:1.12;
+    letter-spacing:-.02em;
+  }
+  .cover h1 span{color:#b9a9ff}
+  .cover p{
+    margin:0;
+    max-width:62ch;
+    color:#c9d2ec;
+    font-size:15.5px;
+  }
+  .cover__meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 26px;
+    margin-top:28px;
+    padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.16);
+    font-size:12.5px;
+    color:#a9b6d6;
+  }
+  .cover__meta strong{color:#fff;font-weight:600}
+  main{padding:0 56px}
+  h2{
+    margin:52px 0 14px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:25px;
+    letter-spacing:-.015em;
+    line-height:1.25;
+    scroll-margin-top:20px;
+  }
+  h2 .num{
+    display:inline-block;
+    min-width:38px;
+    margin-right:10px;
+    color:var(--brand);
+    font-variant-numeric:tabular-nums;
+  }
+  h3{
+    margin:30px 0 8px;
+    font-size:17.5px;
+    letter-spacing:-.01em;
+  }
+  h4{margin:22px 0 6px;font-size:14.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  p{margin:0 0 13px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin:4px 0}
+  a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(91,61,245,.28)}
+  code{
+    font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:.88em;
+    background:#f0f3fa;
+    border:1px solid #e2e8f4;
+    border-radius:4px;
+    padding:1px 5px;
+    color:#2b1d75;
+  }
+  pre{
+    margin:14px 0 18px;
+    padding:16px 18px;
+    background:var(--code-bg);
+    color:var(--code-ink);
+    border-radius:10px;
+    overflow-x:auto;
+    font-size:12.6px;
+    line-height:1.62;
+    border:1px solid #1d2942;
+  }
+  pre code{
+    background:none;border:0;padding:0;color:inherit;font-size:inherit;
+  }
+  .pre-label{
+    display:inline-block;
+    margin:16px 0 -8px;
+    padding:3px 10px;
+    border-radius:6px 6px 0 0;
+    background:#1d2942;
+    color:#a8b7d9;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .note,.warn,.good{
+    margin:16px 0;
+    padding:13px 16px;
+    border-radius:8px;
+    border-left:3px solid;
+    font-size:14px;
+  }
+  .note{background:var(--brand-soft);border-color:var(--brand)}
+  .warn{background:var(--accent-soft);border-color:var(--accent)}
+  .good{background:var(--ok-soft);border-color:var(--ok)}
+  .note p:last-child,.warn p:last-child,.good p:last-child{margin-bottom:0}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0 20px;
+    font-size:13.4px;
+  }
+  th{
+    text-align:left;
+    padding:9px 11px;
+    background:#f2f5fb;
+    border-bottom:1px solid var(--line);
+    font-size:11px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  td{
+    padding:9px 11px;
+    border-bottom:1px solid #edf1f8;
+    vertical-align:top;
+  }
+  tr:last-child td{border-bottom:0}
+  .toc{
+    margin:34px 0 6px;
+    padding:22px 26px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .toc h3{margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .toc ol{
+    margin:0;
+    padding:0;
+    list-style:none;
+    columns:2;
+    column-gap:36px;
+    font-size:13.5px;
+  }
+  .toc li{
+    margin:0 0 7px;
+    break-inside:avoid;
+  }
+  .toc a{border:0;color:var(--ink)}
+  .toc a:hover{color:var(--brand)}
+  .toc .n{display:inline-block;width:24px;color:var(--brand);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:20px 0 8px;
+  }
+  .flow__box{
+    padding:14px 12px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fbfcff;
+    font-size:12.5px;
+    line-height:1.45;
+  }
+  .flow__box b{display:block;margin-bottom:4px;font-size:12.8px}
+  .flow__box span{color:var(--muted)}
+  .flow__caption{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 22px;
+  }
+  .split-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .card{
+    padding:15px 17px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fbfcff;
+    font-size:13.5px;
+  }
+  .card h4{margin:0 0 7px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px}
+  .card ul{margin:0;padding-left:18px}
+  .pill{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:999px;
+    background:#eef1f9;
+    color:#41506b;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.03em;
+  }
+  .pill--get{background:#e6f7ef;color:var(--ok)}
+  .pill--post{background:#eae6ff;color:#4c34cc}
+  .tree{
+    margin:16px 0 20px;
+    padding:18px 20px;
+    background:#f8faff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-family:"Cascadia Mono",Consolas,monospace;
+    font-size:12.3px;
+    line-height:1.7;
+    white-space:pre;
+    overflow-x:auto;
+    color:#20304d;
+  }
+  .tree .c{color:#7a8aa5}
+  .kbd{
+    display:inline-block;
+    padding:1px 6px;
+    border:1px solid #cbd5e7;
+    border-bottom-width:2px;
+    border-radius:4px;
+    background:#fff;
+    font-size:11.5px;
+    font-family:inherit;
+  }
+  footer{
+    margin:56px 56px 0;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  @media (max-width:760px){
+    .cover{padding:44px 26px}
+    .cover h1{font-size:31px}
+    main{padding:0 26px}
+    .toc ol{columns:1}
+    .flow{grid-template-columns:1fr 1fr}
+    .split-2{grid-template-columns:1fr}
+    footer{margin:44px 26px 0}
+  }
+  @media print{
+    body{background:#fff;font-size:10.6pt;line-height:1.5}
+    .page{width:auto;max-width:none}
+    .cover{padding:34px 0 26px;background:#101a30 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    main{padding:0}
+    footer{margin:30px 0 0}
+    h2{page-break-after:avoid;break-after:avoid;margin-top:26px}
+    h3,h4{page-break-after:avoid;break-after:avoid}
+    pre,table,.note,.warn,.good,.card,.tree,.toc{page-break-inside:avoid;break-inside:avoid}
+    pre{font-size:8.4pt}
+    .tree{font-size:7.4pt;line-height:1.55}
+    table{font-size:8.8pt}
+    a{color:inherit;border:0}
+    .toc ol{columns:2}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <p class="cover__eyebrow">Complete beginner guide</p>
+    <h1>ScanVault<br><span>React site + PHP + MySQL</span></h1>
+    <p>
+      How the whole project fits together: which file does what, how the React
+      pages talk to PHP, where the data is stored, how to run it on XAMPP and how
+      to fix it when something stops working. Written for someone who has never
+      connected a frontend to a backend before.
+    </p>
+    <div class="cover__meta">
+      <span><strong>Project folder</strong> C:\xampp\htdocs\scanvault</span>
+      <span><strong>Site</strong> React 19 + Vite 7 · :5173</span>
+      <span><strong>Admin UI</strong> React · PHP 8.5 API</span>
+      <span><strong>Database</strong> MariaDB / MySQL</span>
+    </div>
+  </header>
+
+  <main>
+
+    <nav class="toc" aria-label="Contents">
+      <h3>What is inside</h3>
+      <ol>
+        <li><a href="#big-picture"><span class="n">1</span>The big picture</a></li>
+        <li><a href="#folders"><span class="n">2</span>Folder and file map</a></li>
+        <li><a href="#connection"><span class="n">3</span>How React and PHP connect</a></li>
+        <li><a href="#react"><span class="n">4</span>How the React side works</a></li>
+        <li><a href="#php"><span class="n">5</span>How the PHP side works</a></li>
+        <li><a href="#database"><span class="n">6</span>The MySQL database</a></li>
+        <li><a href="#walks"><span class="n">7</span>Three complete walkthroughs</a></li>
+        <li><a href="#admin"><span class="n">8</span>The admin panel</a></li>
+        <li><a href="#setup"><span class="n">9</span>Setup from zero</a></li>
+        <li><a href="#cookbook"><span class="n">10</span>Everyday tasks</a></li>
+        <li><a href="#troubleshooting"><span class="n">11</span>Troubleshooting</a></li>
+        <li><a href="#cheatsheet"><span class="n">12</span>One-page cheat sheet</a></li>
+        <li><a href="#glossary"><span class="n">13</span>Glossary</a></li>
+        <li><a href="#changelog"><span class="n">14</span>What was fixed</a></li>
+      </ol>
+    </nav>
+
+    <!-- ================================================================ -->
+    <h2 id="big-picture"><span class="num">1</span>The big picture</h2>
+
+    <p>
+      ScanVault is a website made of three parts that live side by side in one folder:
+    </p>
+
+    <table>
+      <thead><tr><th>Folder</th><th>What it is</th><th>Written in</th><th>Who uses it</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>frontend/</code></td>
+          <td>The React public website and admin UI.</td>
+          <td>React + CSS</td>
+          <td>Visitors</td>
+        </tr>
+        <tr>
+          <td><code>backend/</code></td>
+          <td>JSON API endpoints that validate requests, access MySQL and return data.</td>
+          <td>PHP</td>
+          <td>The React site</td>
+        </tr>
+        <tr>
+          <td><code>admin/</code></td>
+          <td>Database setup, session helpers and redirects from legacy PHP URLs.</td>
+          <td>PHP API</td>
+          <td>You, the site owner</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      The admin interface is part of the React app; PHP provides the API and setup
+      routines. There is no separate API server. The React build is a folder of
+      static files, and PHP runs wherever Apache serves it.
+    </p>
+
+    <div class="good">
+      <p><strong>The one rule to remember:</strong> the React site never touches MySQL.
+      It calls the PHP JSON API under <code>/api/v1</code>. PHP is the only layer
+      that knows the database password and runs SQL.</p>
+    </div>
+
+    <p>
+      That separation is why the site keeps working when XAMPP is stopped: the React
+      files are already in the browser, so all it has to do is show a friendly message
+      instead of the photos.
+    </p>
+
+    <!-- ================================================================ -->
+    <h2 id="folders"><span class="num">2</span>Folder and file map</h2>
+
+    <p>This is the whole project, with the job of each file written next to it:</p>
+
+<div class="tree"><span class="c">scanvault/</span>
+├── <span class="c">README.md</span>                 <span class="c">short project overview and quick start</span>
+│
+├── <span class="c">frontend/</span>                  <span class="c">React website and admin UI</span>
+│   ├── index.html              <span class="c">the single HTML page React loads</span>
+│   ├── vite.config.js          <span class="c">dev server, proxy to PHP, build folder</span>
+│   ├── package.json            <span class="c">dependencies and npm scripts</span>
+│   ├── netlify.toml            <span class="c">optional Netlify hosting settings</span>
+│   ├── public/                 <span class="c">files copied as-is (favicon, images)</span>
+│   ├── dist/                   <span class="c">built site, created by npm run build</span>
+│   ├── src/
+│   │   ├── main.jsx            <span class="c">React entry point</span>
+│   │   ├── App.jsx             <span class="c">all routes in one place</span>
+│   │   ├── services/api.js     <span class="c">public API client</span>
+│   │   ├── admin/              <span class="c">React admin routes, auth and API client</span>
+│   │   ├── components/         <span class="c">reusable pieces: Header, Footer, Button, ...</span>
+│   │   ├── pages/              <span class="c">public page components</span>
+│   │   ├── data/               <span class="c">static text: features, modules, FAQ</span>
+│   │   ├── styles/             <span class="c">CSS files</span>
+│   │   └── utils/helpers.js    <span class="c">two tiny helpers for asset paths and numbers</span>
+│   └── scripts/                <span class="c">generate this PDF, presentation, smoke test</span>
+│
+├── <span class="c">backend/</span>                   <span class="c">ALL API code (JSON only, no HTML)</span>
+│   ├── config.php              <span class="c">database settings, .env loading + scanvault_pdo()</span>
+│   ├── helpers.php             <span class="c">JSON, method and allowlisted CORS helpers</span>
+│   ├── admin-api.php           <span class="c">authenticated admin JSON API</span>
+│   ├── images.php              <span class="c">GET  gallery photos</span>
+│   ├── site.php                <span class="c">GET  site name and contact details</span>
+│   ├── contact.php             <span class="c">POST contact message</span>
+│   ├── image-upload.php        <span class="c">file checks used by the admin gallery</span>
+│   ├── schema.sql              <span class="c">the 4 database tables (single source of truth)</span>
+│   └── uploads/                <span class="c">uploaded image files + .htaccess</span>
+│
+├── <span class="c">admin/</span>                     <span class="c">PHP admin API, setup and redirects</span>
+│   ├── install.php             <span class="c">setup: database, tables, first account</span>
+│   ├── api.php                  <span class="c">compatibility alias to backend/admin-api.php</span>
+│   ├── index.php                <span class="c">redirects to the React /admin route</span>
+│   ├── _bootstrap.php          <span class="c">session, helpers, database include</span>
+│   ├── _layout.php             <span class="c">page frame, sidebar and icon set</span>
+│   └── assets/                 <span class="c">admin.css and admin.js</span>
+│
+└── <span class="c">docs/</span>                      <span class="c">this guide (.html and .pdf)</span>
+</div>
+
+    <div class="note">
+      <p>Files that start with an underscore, like <code>_bootstrap.php</code>, are not pages.
+      They are shared code that the real pages include. Opening them directly in a browser
+      does nothing useful.</p>
+    </div>
+
+    <h3>The four files you will edit most</h3>
+    <table>
+      <thead><tr><th>If you want to change…</th><th>Edit this file</th></tr></thead>
+      <tbody>
+        <tr><td>What a public page looks like or says</td><td><code>frontend/src/pages/</code></td></tr>
+        <tr><td>What public-page data loads or where it sends data</td><td><code>frontend/src/services/api.js</code></td></tr>
+        <tr><td>What the API returns, or the SQL it runs</td><td><code>backend/*.php</code></td></tr>
+        <tr><td>Tables, columns and indexes</td><td><code>backend/schema.sql</code></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================================================================ -->
+    <h2 id="connection"><span class="num">3</span>How React and PHP connect</h2>
+
+    <p>
+      When a visitor opens the gallery, this happens in about 50 milliseconds:
+    </p>
+
+    <div class="flow">
+      <div class="flow__box"><b>1. Browser</b><span>React runs <code>fetch("/api/v1/gallery")</code></span></div>
+      <div class="flow__box"><b>2. Apache</b><span>Receives the request and runs <code>images.php</code> with PHP</span></div>
+      <div class="flow__box"><b>3. MySQL</b><span>PHP asks for visible rows in the <code>images</code> table</span></div>
+      <div class="flow__box"><b>4. Back</b><span>PHP prints JSON, React turns it into photo cards</span></div>
+    </div>
+    <p class="flow__caption">Request → PHP → database → JSON → screen</p>
+
+    <p>
+      The important part is <strong>step 4</strong>: PHP does not send HTML or a picture
+      of a page. It sends plain text like this, and React decides how to display it:
+    </p>
+
+<div class="pre-label">JSON answer from images.php</div>
+<pre><code>{
+  "images": [
+    {
+      "id": 12,
+      "name": "team-photo.jpg",
+      "title": "Team photo",
+      "alt": "The ScanVault team at work",
+      "mimeType": "image/jpeg",
+      "fileSize": 184320,
+      "createdAt": "2026-12-08 10:15:00",
+      "url": "/scanvault/backend/uploads/6f1c9a....jpg",
+      "source": "upload"
+    }
+  ]
+}</code></pre>
+
+    <h3>Why the address is <code>/api/v1/</code></h3>
+
+    <p>
+      The React site is served by <strong>Vite on port 5173</strong>. The PHP files stay on
+      <strong>Apache</strong> under <code>http://localhost/scanvault/backend/</code>. React asks
+      Vite for <code>/api/v1/gallery</code>, and the Vite proxy rewrites it to PHP's
+      <code>backend/images.php</code>. The PHP endpoints return JSON, which React renders.
+    </p>
+
+    <div class="split-2">
+      <div class="card">
+        <h4>React site — <code>:5173</code></h4>
+        <p>Vite serves JSX, CSS and hot reload. It has no PHP, so it forwards <code>/api/v1/*</code> requests to Apache's PHP endpoints.</p>
+      </div>
+      <div class="card">
+        <h4>PHP side — <code>/scanvault/</code></h4>
+        <p>Apache runs <code>backend/*.php</code> and MySQL. The React admin interface is part of the Vite app.</p>
+      </div>
+    </div>
+
+<div class="pre-label">frontend/vite.config.js</div>
+<pre><code>server: {
+  port: 5173,
+  proxy: {
+    "/api/v1/admin": {
+      target: "http://127.0.0.1:80",
+      rewrite: path =&gt; path.replace(/^\/api\/v1\/admin/, "/scanvault/backend/admin-api.php"),
+      changeOrigin: true,
+    },
+    "/api/v1/gallery": {
+      target: "http://127.0.0.1:80",
+      rewrite: path =&gt; path.replace(/^\/api\/v1\/gallery/, "/scanvault/backend/images.php"),
+      changeOrigin: true,
+    },
+    "/api/v1/site": {
+      target: "http://127.0.0.1:80",
+      rewrite: path =&gt; path.replace(/^\/api\/v1\/site/, "/scanvault/backend/site.php"),
+      changeOrigin: true,
+    },
+    "/api/v1/contact": {
+      target: "http://127.0.0.1:80",
+      rewrite: path =&gt; path.replace(/^\/api\/v1\/contact/, "/scanvault/backend/contact.php"),
+      changeOrigin: true,
+    },
+  },
+},</code></pre>
+
+    <p>
+      For a production PHP host, the project root's <code>.htaccess</code> maps
+      <code>/api/v1/*</code> onto those same PHP endpoints.
+    </p>
+
+    <div class="note">
+      <p>For a separately hosted React frontend, set <code>VITE_API_BASE_URL</code> to the PHP
+      backend URL (ending in <code>/api/v1</code>). Set <code>SCANVAULT_BACKEND_URL</code>
+      to the PHP backend URL as well, so uploaded media loads from that host. On the PHP host, set
+      <code>SCANVAULT_ALLOWED_ORIGINS</code> to the exact frontend origin. Cross-site admin
+      sessions also need HTTPS plus <code>SCANVAULT_SESSION_SAMESITE=None</code> and
+      <code>SCANVAULT_SESSION_SECURE=true</code>; wildcard CORS is not supported.</p>
+    </div>
+
+    <div class="warn">
+      <p><strong>Never put the database password in React.</strong> Everything inside
+      <code>frontend/</code> is downloaded by every visitor. Only PHP files stay on the
+      server, which is why the SQL lives there.</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <h2 id="react"><span class="num">4</span>How the React side works</h2>
+
+    <p>Four ideas cover almost the entire React code:</p>
+
+    <table>
+      <thead><tr><th>Idea</th><th>In plain English</th><th>Where you see it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Component</strong></td><td>A function that returns one piece of the page.</td><td>Every <code>.jsx</code> file</td></tr>
+        <tr><td><strong>JSX</strong></td><td>HTML written inside JavaScript. <code>{name}</code> inserts a value.</td><td><code>&lt;h2&gt;{photo.title}&lt;/h2&gt;</code></td></tr>
+        <tr><td><strong>State</strong></td><td>Values that make the page redraw when they change.</td><td><code>useState</code> in Gallery and Contact</td></tr>
+        <tr><td><strong>Effect</strong></td><td>Code that runs once after the page appears — used for loading data.</td><td><code>useEffect</code> in Gallery and Contact</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Routing</h3>
+    <p>
+      <code>src/App.jsx</code> lists every address and which page component belongs to
+      it. If you add a page, you add one line there.
+    </p>
+
+<div class="pre-label">frontend/src/App.jsx (shortened)</div>
+<pre><code>&lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+&lt;Route path="/gallery" element={&lt;Gallery /&gt;} /&gt;
+&lt;Route path="/contact" element={&lt;Contact /&gt;} /&gt;
+&lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;   {/* any other address */}</code></pre>
+
+    <h3>The data layer: <code>src/services/api.js</code></h3>
+    <p>
+      This is the most important new file for understanding the connection. Every call
+      to PHP is here, so the pages stay simple. The whole file is three small functions
+      built on one <code>request()</code> helper:
+    </p>
+
+<div class="pre-label">frontend/src/services/api.js (core, shortened)</div>
+<pre><code>export const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE}/${path}`, {
+    credentials: "include",
+    ...options,
+  });
+  const text = await response.text();
+
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;   // JSON text -> JS object
+  } catch {
+    throw new Error("The server sent an unexpected answer. Is XAMPP running?");
+  }
+
+  if (!response.ok) {                        // 400, 422, 500 ...
+    const error = new Error(data?.error || `The request failed (HTTP ${response.status}).`);
+    error.fieldErrors = data?.errors || {};  // per-field messages from PHP
+    throw error;
+  }
+
+  return data;
+}
+
+export async function getGalleryImages() { ... request("gallery") ... }
+export async function getSiteSettings()  { ... request("site") ... }
+export function sendContactMessage(form) {
+  return request("contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(form),
+  });
+}</code></pre>
+
+    <p>
+      <code>fetch</code> is the browser's built-in way to make an HTTP request.
+      <code>response.ok</code> is true for 200–299 and false for everything else, which is
+      how the page knows the difference between "here are the photos" and "the database
+      is down".
+    </p>
+
+    <h3>How the Gallery page uses it</h3>
+    <p>
+      The gallery has exactly three states, and the page shows a different panel for each:
+      <strong>loading</strong>, <strong>error</strong> and <strong>ready</strong> (which can
+      be empty). There is no hardcoded photo anywhere.
+    </p>
+    <p>
+      Each photo also has a section (<strong>Mobile app</strong>, <strong>Admin panel</strong> or
+      <strong>Other images</strong>), chosen in the admin panel. The page groups the cards under
+      those headings and skips a section while it is empty.
+    </p>
+
+<div class="pre-label">frontend/src/pages/Gallery.jsx (the loading part)</div>
+<pre><code>const [photos, setPhotos] = useState([]);
+const [status, setStatus] = useState("loading");
+
+const loadPhotos = useCallback(async () =&gt; {
+  setStatus("loading");
+  try {
+    const images = await getGalleryImages();   // services/api.js calls PHP
+    setPhotos(images.map(toPhoto));
+    setStatus("ready");
+  } catch {
+    setPhotos([]);
+    setStatus("error");                        // shows "Gallery images not found"
+  }
+}, []);
+
+useEffect(() =&gt; { loadPhotos(); }, [loadPhotos]);</code></pre>
+
+    <p>
+      <code>toPhoto()</code> only reshapes one JSON row into the fields the card needs
+      (title, alt text, image address, kind). It is a plain function, no magic.
+    </p>
+
+    <p>In the markup, each state is one block:</p>
+
+<div class="pre-label">same file, the three states</div>
+<pre><code>{status === "loading" &amp;&amp; &lt;div className="gallery-state"&gt;Loading photos…&lt;/div&gt;}
+
+{status === "error" &amp;&amp; (
+  &lt;div className="gallery-state"&gt;
+    &lt;h2&gt;Gallery images not found&lt;/h2&gt;
+    &lt;Button onClick={loadPhotos}&gt;Try again&lt;/Button&gt;
+  &lt;/div&gt;
+)}
+
+{status === "ready" &amp;&amp; photos.length === 0 &amp;&amp; (
+  &lt;div className="gallery-state"&gt;&lt;h2&gt;No photos yet&lt;/h2&gt;&lt;/div&gt;
+)}
+
+{status === "ready" &amp;&amp; photos.length &gt; 0 &amp;&amp; (
+  &lt;div className="gallery-grid"&gt;{photos.map((photo) =&gt; ...)}&lt;/div&gt;
+)}</code></pre>
+
+    <p>
+      A photo that answers with a broken link is handled separately: its
+      <code>&lt;img onError&gt;</code> adds the id to a <code>brokenIds</code> list, and the
+      card is replaced with an <strong>Image not found</strong> placeholder instead of a
+      broken image icon.
+    </p>
+
+    <h3>How the Contact page uses it</h3>
+    <p>
+      Contact loads the saved email address with <code>getSiteSettings()</code>, then sends
+      the form with <code>sendContactMessage()</code>. If PHP rejects a field, the server's
+      message is shown under that field:
+    </p>
+
+<div class="pre-label">frontend/src/pages/Contact.jsx (submit, shortened)</div>
+<pre><code>try {
+  const result = await sendContactMessage({ name, email, phone, subject, message, website });
+  setForm(emptyForm);
+  setStatus({ type: "success", text: result.message });
+} catch (error) {
+  if (Object.keys(error.fieldErrors).length &gt; 0) {
+    setErrors(error.fieldErrors);     // PHP said which fields are wrong
+  } else {
+    setStatus({ type: "error", text: "The server is not reachable…" });
+  }
+}</code></pre>
+
+    <div class="note">
+      <p>The form validates twice on purpose: once in the browser for instant feedback,
+      and once in PHP because a browser check can be bypassed.</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <h2 id="php"><span class="num">5</span>How the PHP side works</h2>
+
+    <p>
+      A PHP file is not a program that keeps running. Apache starts it for one request,
+      it does its job, prints something and stops. All four backend files follow the same
+      five steps:
+    </p>
+
+    <ol>
+      <li>Include <code>helpers.php</code> and <code>config.php</code>.</li>
+      <li>Check the HTTP method (GET or POST).</li>
+      <li>Read the input (query string, form body or JSON).</li>
+      <li>Talk to MySQL with PDO, using <em>prepared statements</em>.</li>
+      <li>Answer with <code>scanvault_json()</code> and stop.</li>
+    </ol>
+
+    <h3>config.php — the database address</h3>
+    <p>
+      One function returns the settings (XAMPP defaults: host <code>127.0.0.1</code>,
+      database <code>scanvault</code>, user <code>root</code>, empty password) and one
+      function opens the connection. Environment variables can override the defaults on a
+      real server.
+    </p>
+
+<div class="pre-label">backend/config.php (connection part)</div>
+<pre><code>function scanvault_pdo(bool $withDatabase = true): PDO
+{
+    $config = scanvault_db_config();
+    $dsn = $withDatabase
+        ? "mysql:host={$config['host']};dbname={$config['name']};charset=utf8mb4"
+        : "mysql:host={$config['host']};charset=utf8mb4";
+
+    return new PDO($dsn, $config['user'], $config['password'], [
+        PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,  // errors become exceptions
+        PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,  // rows as named arrays
+    ]);
+}</code></pre>
+
+    <p>
+      Including this file does <strong>not</strong> connect. The connection is only opened
+      when a page calls <code>scanvault_pdo()</code>. That is why the admin login can still
+      show a friendly "MySQL is not running" page instead of a crash.
+    </p>
+
+    <h3>helpers.php — three functions used everywhere</h3>
+    <table>
+      <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>scanvault_json($status, $body)</code></td><td>Sends the status code, the JSON content type and the body, then stops the script.</td></tr>
+        <tr><td><code>scanvault_only_method('GET')</code></td><td>Replies with 405 if the request is not that method.</td></tr>
+        <tr><td><code>scanvault_request_body()</code></td><td>Decodes the JSON body React sends, or falls back to <code>$_POST</code> for normal forms.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>images.php — reading the gallery</h3>
+
+<div class="pre-label">backend/images.php (the essential lines)</div>
+<pre><code>scanvault_only_method('GET');
+
+try {
+    $pdo = scanvault_pdo();
+    $rows = $pdo-&gt;query(
+        'SELECT id, original_name, stored_name, url, title, alt_text, mime_type, file_size, created_at
+         FROM images
+         WHERE is_visible = 1                  -- hidden photos never reach the site
+         ORDER BY sort_order ASC, created_at DESC, id DESC'
+    )-&gt;fetchAll();
+} catch (PDOException $exception) {
+    error_log('Gallery database error: ' . $exception-&gt;getMessage());
+    scanvault_json(500, ['error' =&gt; 'The gallery could not be loaded from the database.']);
+}
+
+$uploadFolder = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/uploads/';
+
+foreach ($rows as $row) {
+    $linkedUrl = trim((string) ($row['url'] ?? ''));
+    $images[] = [
+        'id'   =&gt; (int) $row['id'],
+        'url'  =&gt; $linkedUrl !== '' ? $linkedUrl : $uploadFolder . $row['stored_name'],
+        'source' =&gt; $linkedUrl !== '' ? 'url' : 'upload',
+        // title, alt, mimeType, fileSize, createdAt ...
+    ];
+}
+
+scanvault_json(200, ['images' =&gt; $images]);</code></pre>
+
+    <p>
+      <code>$uploadFolder</code> becomes <code>/scanvault/backend/uploads/</code> because
+      <code>$_SERVER['SCRIPT_NAME']</code> is the address of the running PHP file. That
+      means the photo links work wherever the project is installed, with no hostname
+      hardcoded.
+    </p>
+
+    <h3>contact.php — saving a message</h3>
+    <p>
+      The same file guards against four things before it writes to the database:
+    </p>
+    <table>
+      <thead><tr><th>Guard</th><th>What it stops</th></tr></thead>
+      <tbody>
+        <tr><td>Method must be POST</td><td>Opening the URL in a browser cannot create anything.</td></tr>
+        <tr><td>Honeypot field <code>website</code></td><td>Simple bots that fill every input get a fake success and no row.</td></tr>
+        <tr><td>Field validation</td><td>Empty names, broken emails and huge messages are rejected with 422 and per-field messages.</td></tr>
+        <tr><td>Five messages per ten minutes</td><td>Repeated submissions from the same browser session are throttled with 429.</td></tr>
+      </tbody>
+    </table>
+
+<div class="pre-label">backend/contact.php (the insert)</div>
+<pre><code>$statement = scanvault_pdo()-&gt;prepare(
+    'INSERT INTO contact_messages (name, email, phone, subject, message, ip_address)
+     VALUES (:name, :email, :phone, :subject, :message, :ip_address)'
+);
+$statement-&gt;execute([
+    'name' =&gt; $name,
+    'email' =&gt; $email,
+    'phone' =&gt; $phone === '' ? null : $phone,
+    'subject' =&gt; $subject === '' ? null : $subject,
+    'message' =&gt; $message,
+    'ip_address' =&gt; $_SERVER['REMOTE_ADDR'] ?? null,
+]);</code></pre>
+
+    <div class="note">
+      <p><strong>Why prepared statements?</strong> The values are sent separately from the
+      SQL, so a message containing quotes or SQL keywords is stored as text and never
+      executed. This is the standard protection against SQL injection.</p>
+    </div>
+
+    <h3>site.php — texts and contact details</h3>
+    <p>
+      It starts with the default values, replaces any it finds in the
+      <code>site_settings</code> table, and always answers 200. If MySQL is down the
+      defaults are returned, so the React site never breaks because of settings.
+    </p>
+
+    <h3>image-upload.php — the only writer of files</h3>
+    <p>
+      Used by <code>backend/admin-api.php</code>. It checks the upload error code, the size
+      (5 MB), the real MIME type with <code>finfo</code>, and that
+      <code>getimagesize()</code> agrees it is an image. It then saves the file under a
+      random name and inserts the row. On a database failure it deletes the file again so
+      no orphans pile up. It returns <code>['id' =&gt; 12]</code> or
+      <code>['error' =&gt; '…']</code> instead of throwing, which keeps the gallery page
+      simple.
+    </p>
+
+    <!-- ================================================================ -->
+    <h2 id="database"><span class="num">6</span>The MySQL database</h2>
+
+    <p>
+      The database is called <code>scanvault</code>. Think of it as four spreadsheets.
+      The definitions live in <code>backend/schema.sql</code>, and the installer reads
+      that file, so there is only one place to edit.
+    </p>
+
+    <h3>images</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>BIGINT, auto</td><td>Unique number of the photo.</td></tr>
+        <tr><td><code>original_name</code></td><td>VARCHAR(255)</td><td>File name the user uploaded, or a readable name for a URL.</td></tr>
+        <tr><td><code>stored_name</code></td><td>VARCHAR(80)</td><td>Random file name inside <code>backend/uploads</code>.</td></tr>
+        <tr><td><code>url</code></td><td>VARCHAR(1000), null</td><td>Set only for a linked image; then no file exists.</td></tr>
+        <tr><td><code>title</code></td><td>VARCHAR(255), null</td><td>Heading under the photo.</td></tr>
+        <tr><td><code>alt_text</code></td><td>VARCHAR(255), null</td><td>Description read by screen readers.</td></tr>
+        <tr><td><code>category</code></td><td>VARCHAR(20)</td><td>Gallery section: <code>mobile</code>, <code>admin</code> or <code>other</code>.</td></tr>
+        <tr><td><code>mime_type</code></td><td>VARCHAR(50)</td><td><code>image/jpeg</code>, <code>image/png</code>, <code>image/gif</code>, <code>image/webp</code> or <code>image/url</code>.</td></tr>
+        <tr><td><code>file_size</code></td><td>INT</td><td>Bytes; 0 for linked images.</td></tr>
+        <tr><td><code>is_visible</code></td><td>TINYINT(1)</td><td>0 hides it from the React site without deleting it.</td></tr>
+        <tr><td><code>sort_order</code></td><td>INT</td><td>Lower numbers appear first.</td></tr>
+        <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Set automatically.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>contact_messages</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>BIGINT, auto</td><td>Message number.</td></tr>
+        <tr><td><code>name</code>, <code>email</code></td><td>VARCHAR</td><td>Who wrote it.</td></tr>
+        <tr><td><code>phone</code>, <code>subject</code></td><td>VARCHAR, null</td><td>Optional details.</td></tr>
+        <tr><td><code>message</code></td><td>TEXT</td><td>The message itself.</td></tr>
+        <tr><td><code>is_read</code></td><td>TINYINT(1)</td><td>0 shows the "New" pill and the unread badge.</td></tr>
+        <tr><td><code>ip_address</code></td><td>VARCHAR(45)</td><td>Sender address, for reference only.</td></tr>
+        <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Arrival time.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>admin_users</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>username</code></td><td>Unique login name.</td></tr>
+        <tr><td><code>password_hash</code></td><td>The password after <code>password_hash()</code>. It cannot be turned back into the password.</td></tr>
+        <tr><td><code>display_name</code></td><td>Name shown in the dashboard header.</td></tr>
+        <tr><td><code>must_change_password</code></td><td>1 while the account still uses the default password, which triggers the red warning.</td></tr>
+        <tr><td><code>last_login_at</code></td><td>Updated on each successful sign-in.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>site_settings</h3>
+    <p>
+      A key/value table, one row per text: <code>site_name</code>,
+      <code>site_tagline</code>, <code>site_intro</code>, <code>contact_email</code>,
+      <code>contact_phone</code>, <code>contact_address</code>.
+    </p>
+
+    <h3>Seeing the data yourself</h3>
+    <ul>
+      <li>Open <a href="http://localhost/phpmyadmin">http://localhost/phpmyadmin</a>, choose <code>scanvault</code> on the left, then a table.</li>
+      <li>Or use the command line: <code>C:\xampp\mysql\bin\mysql.exe -u root scanvault</code>, then <code>SELECT * FROM images;</code></li>
+    </ul>
+
+    <div class="good">
+      <p><strong>Running setup again is safe.</strong> Tables are created with
+      <code>IF NOT EXISTS</code>, existing rows are kept, the admin password is only
+      created when there is no account, and settings are only filled in when missing.
+      Setup also adds columns that an older database is missing — that is how the
+      gallery bug described in section 14 is repaired.</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <h2 id="walks"><span class="num">7</span>Three complete walkthroughs</h2>
+
+    <h3>Walkthrough A — a visitor opens the gallery</h3>
+    <ol>
+      <li>The browser loads <code>index.html</code> and the built JavaScript.</li>
+      <li>React Router sees <code>/gallery</code> and renders <code>Gallery.jsx</code>.</li>
+      <li><code>useEffect</code> calls <code>loadPhotos()</code>, which sets the status to <code>loading</code> and shows the spinner panel.</li>
+        <li><code>getGalleryImages()</code> in <code>services/api.js</code> calls <code>fetch("/api/v1/gallery")</code>.</li>
+      <li>Apache runs <code>images.php</code>. PHP connects to MySQL with PDO and selects visible rows.</li>
+      <li>PHP prints <code>{"images":[…]}</code> and exits.</li>
+        <li><code>services/api.js</code> parses the text and returns an array.</li>
+      <li><code>Gallery.jsx</code> maps each row with <code>toPhoto()</code>, saves the list with <code>setPhotos</code> and sets the status to <code>ready</code>.</li>
+      <li>React redraws the grid. Clicking a card opens the lightbox; arrow keys change photo and <span class="kbd">Esc</span> closes it.</li>
+    </ol>
+    <p>
+      If step 5 or 6 fails, the request throws, the status becomes <code>error</code>, and
+      the panel says <strong>Gallery images not found</strong> with a
+      <strong>Try again</strong> button. No stack trace, no broken layout.
+    </p>
+
+    <h3>Walkthrough B — someone sends a message</h3>
+    <ol>
+      <li>The visitor fills the form on <code>/contact</code> and presses Send.</li>
+      <li>The browser checks the fields. If something is wrong, it stops here.</li>
+      <li><code>sendContactMessage()</code> posts JSON to <code>/api/v1/contact</code>.</li>
+      <li>PHP reads the body, checks the honeypot, validates every field and checks the rate limit.</li>
+      <li>PHP inserts one row into <code>contact_messages</code>.</li>
+      <li>PHP answers <code>201 {"message":"Thanks! …"}</code>.</li>
+      <li>React clears the form and shows the green success box.</li>
+      <li>You open <code>/admin/messages</code>, see the new message and read it. Marking it read sets <code>is_read = 1</code>.</li>
+    </ol>
+
+    <h3>Walkthrough C — you change the site name</h3>
+    <ol>
+      <li>In the React admin's Site settings page you edit the field and save through <code>/api/v1/admin?action=save_settings</code>.</li>
+      <li>The PHP API validates the authenticated session and CSRF token.</li>
+      <li>PHP verifies the token, cleans the value and runs an
+      <code>INSERT … ON DUPLICATE KEY UPDATE</code> on <code>site_settings</code>.</li>
+      <li>The React page refreshes its settings from the API and shows the save result.</li>
+      <li>The next time any visitor loads the site, <code>site.php</code> returns the new value, and the pages that use it show it.</li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <h2 id="admin"><span class="num">8</span>The admin panel</h2>
+
+    <p>Open <a href="http://localhost:5173/admin">http://localhost:5173/admin</a>. The React dashboard uses the PHP JSON API and requires a sign-in. Apache and MySQL must also be running.</p>
+
+    <table>
+      <thead><tr><th>Page</th><th>What you can do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Setup</strong> (<code>/admin/setup</code>)</td><td>Create or upgrade the database, tables, first admin and default settings. Safe to repeat.</td></tr>
+        <tr><td><strong>Dashboard</strong></td><td>Photo and message counts, unread messages, recent uploads, quick links.</td></tr>
+        <tr><td><strong>Gallery</strong></td><td>Drag several images into the drop box (or click to browse), add an image by URL, edit title/alt/sort order in the card, toggle visible on site, delete.</td></tr>
+        <tr><td><strong>Messages</strong></td><td>Read submissions, reply by email, mark read/unread, delete, mark all read.</td></tr>
+        <tr><td><strong>Site settings</strong></td><td>Site name, tagline, intro, contact email, phone, address.</td></tr>
+        <tr><td><strong>Account</strong></td><td>Display name and password change.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The security that is already built in</h3>
+    <ul>
+      <li><strong>Session login</strong> — after signing in, PHP stores the user id in a session cookie; every admin API action checks the session.</li>
+      <li><strong>Hashed passwords</strong> — <code>password_hash()</code> and <code>password_verify()</code>; the real password is never stored.</li>
+      <li><strong>CSRF tokens</strong> — React sends a session token with each write request, so another site cannot submit it for you.</li>
+      <li><strong>Sign-in throttling</strong> — five wrong attempts per minute per session.</li>
+      <li><strong>Upload checks</strong> — size, real MIME type, real image data, random file name, and <code>.htaccess</code> in <code>uploads</code> blocks script execution.</li>
+      <li><strong>Safe rendering</strong> — React escapes displayed text; PHP returns JSON and validates write inputs.</li>
+    </ul>
+
+    <!-- ================================================================ -->
+    <h2 id="setup"><span class="num">9</span>Setup from zero</h2>
+
+    <h3>What must be installed</h3>
+    <ul>
+      <li><strong>XAMPP</strong> (Apache, MySQL/MariaDB, PHP 8.1 or newer) in <code>C:\xampp</code>.</li>
+      <li><strong>Node.js 20 or newer</strong> for the React dev server and build.</li>
+      <li>The project folder at <code>C:\xampp\htdocs\scanvault</code>.</li>
+    </ul>
+
+    <h3>Step 1 — start the servers</h3>
+    <p>Open the XAMPP Control Panel and click <strong>Start</strong> next to
+    <strong>Apache</strong> and <strong>MySQL</strong>. Both rows must turn green.</p>
+
+    <h3>Step 2 — create the database and first account</h3>
+    <p>Start the React app and open <a href="http://localhost:5173/admin/setup">http://localhost:5173/admin/setup</a>
+    and press <strong>Run setup</strong>. Or use the terminal:</p>
+
+<div class="pre-label">Command Prompt</div>
+<pre><code>cd C:\xampp\htdocs\scanvault
+C:\xampp\php\php.exe admin\install.php</code></pre>
+
+    <p>You should see the database tables applied, the admin account created and the
+    settings seeded. Sign in to <code>http://localhost:5173/admin</code> with
+    <code>admin</code> / <code>admin123</code>.</p>
+
+    <div class="warn">
+      <p>Change that password straight away on the <strong>Account</strong> page. Until you
+      do, the dashboard shows a warning on every page.</p>
+    </div>
+
+    <h3>Step 3 — add your first photos</h3>
+    <p>
+      Open <strong>Gallery</strong>, then drag the images into the dashed box (or click it to
+      browse). You can drop <strong>several images at once</strong>: JPEG, PNG, GIF or WebP, up to
+      5 MB each. The upload button shows how many files are waiting, and each new photo gets a
+      readable title taken from its file name.
+    </p>
+    <p>
+      You can also use <strong>Add by URL</strong> for a picture that already lives online, and
+      every card has an <strong>Edit details</strong> panel for the title, alt text, sort order
+      and a <strong>Visible on site</strong> switch.
+    </p>
+
+    <h3>Step 4 — run the React site while developing</h3>
+
+<div class="pre-label">Command Prompt</div>
+<pre><code>cd C:\xampp\htdocs\scanvault\frontend
+npm install
+npm run dev</code></pre>
+
+    <p>Open <a href="http://localhost:5173">http://localhost:5173</a>. Changes to any
+    <code>.jsx</code> or <code>.css</code> file appear immediately.</p>
+
+    <h3>Step 5 — keep the two servers separate</h3>
+
+    <p>There is nothing to build or copy. The project runs with two things at once:</p>
+    <table>
+      <thead><tr><th>Part</th><th>Started by</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr><td>React site + admin</td><td><code>npm run dev</code> in <code>frontend</code></td><td><code>http://localhost:5173</code> and <code>/admin</code></td></tr>
+        <tr><td>PHP API + MySQL</td><td>Apache and MySQL in XAMPP</td><td><code>http://localhost/scanvault/backend/</code></td></tr>
+        <tr><td>React setup</td><td>React app in Vite</td><td><code>http://localhost:5173/admin/setup</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <p><strong>Why the two ports?</strong> Vite is a development server for React, and PHP
+      only runs under Apache. The proxy in <code>vite.config.js</code> joins them, so you open
+      one address (<code>:5173</code>) and everything works. The React admin's
+      <strong>Open site</strong> button points at <code>:5173</code>; old admin PHP page URLs
+      redirect to the React UI.</p>
+    </div>
+
+    <p>
+      <code>npm run build</code> still exists if you later want a static bundle for another
+      host, but for normal work on this project you do not need it.
+    </p>
+
+    <h3>Step 6 — check that the connection works</h3>
+    <p>Open these addresses directly. They should show JSON, not an error page:</p>
+    <ul>
+      <li><code>http://localhost/scanvault/backend/site.php</code></li>
+      <li><code>http://localhost/scanvault/backend/images.php</code></li>
+    </ul>
+    <p>
+      If <code>images.php</code> answers <code>{"images":[]}</code>, the connection is fine
+      and the gallery is simply empty. Add a photo and reload.
+    </p>
+
+    <!-- ================================================================ -->
+    <h2 id="cookbook"><span class="num">10</span>Everyday tasks</h2>
+
+    <h3>Add, hide or delete a photo</h3>
+    <p>
+      Open <strong>admin → Gallery</strong> and drag the images onto the dashed box, or click the
+      box to pick files. Several files can be chosen in one go; the button reads
+      “Upload 4 images” and the thumbnails below the box show exactly what will be sent.
+      To change a photo afterwards, open <strong>Edit details</strong> on its card. Hide it with
+      the <strong>Visible on site</strong> switch, or use <strong>Delete image</strong> to remove
+      both the row and the uploaded file.
+    </p>
+
+    <h3>Change the email or phone shown on the site</h3>
+    <p><strong>admin → Site settings</strong>. The Contact page reads them through
+    <code>site.php</code>. An empty email falls back to the address written in
+    <code>Contact.jsx</code>.</p>
+
+    <h3>Add a new page to the React site</h3>
+    <ol>
+      <li>Create <code>frontend/src/pages/Team.jsx</code> exporting a component.</li>
+      <li>Import it in <code>App.jsx</code> and add <code>&lt;Route path="/team" element={&lt;Team /&gt;} /&gt;</code>.</li>
+      <li>Add a link in <code>src/components/Header.jsx</code> and <code>Footer.jsx</code>.</li>
+      <li>The Vite dev server reloads the page automatically; there is no build step for normal work.</li>
+    </ol>
+
+    <h3>Add a new API endpoint</h3>
+    <p>Three small steps, following the same shape as the existing files:</p>
+
+<div class="pre-label">backend/stats.php</div>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/config.php';
+
+scanvault_only_method('GET');
+
+try {
+    $count = (int) scanvault_pdo()-&gt;query('SELECT COUNT(*) FROM images')-&gt;fetchColumn();
+} catch (PDOException $exception) {
+    error_log('Stats error: ' . $exception-&gt;getMessage());
+    scanvault_json(500, ['error' =&gt; 'The stats could not be loaded.']);
+}
+
+scanvault_json(200, ['images' =&gt; $count]);</code></pre>
+
+<div class="pre-label">frontend/src/services/api.js (add one function)</div>
+<pre><code>export function getStats() {
+  return request("stats");
+}</code></pre>
+
+    <p>Also add the route to <code>frontend/vite.config.js</code> and the deployed
+    Apache <code>.htaccess</code> API rewrite. Then use <code>getStats()</code> inside a page the same way the gallery uses
+    <code>getGalleryImages()</code>.</p>
+
+    <h3>Add a column to a table</h3>
+    <ol>
+      <li>Add the column inside the right <code>CREATE TABLE</code> in <code>backend/schema.sql</code>.</li>
+      <li>Add the same column name and definition to the matching
+      <code>scanvault_add_missing_columns()</code> list in <code>admin/install.php</code>,
+      which upgrades databases that already exist.</li>
+      <li>Run setup again, then read or write the column in the endpoint and show it in React.</li>
+    </ol>
+
+    <div class="warn">
+      <p>Step 2 is easy to forget. Without it, a database created earlier never gets the
+      new column and the endpoint returns 500 — exactly the bug described in section 14.</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <h2 id="troubleshooting"><span class="num">11</span>Troubleshooting</h2>
+
+    <table>
+      <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Gallery shows <strong>Gallery images not found</strong></td>
+          <td>Apache or MySQL stopped, database missing, or the <code>images</code> table lacks a column the API selects.</td>
+          <td>Start both in XAMPP, then run setup. Test <code>/scanvault/backend/images.php</code> directly: a JSON error tells you it is the backend; a JSON list means React is fine.</td>
+        </tr>
+        <tr>
+          <td>Gallery shows <strong>No photos yet</strong></td>
+          <td>The connection works but nothing is visible.</td>
+          <td>Add a photo in admin → Gallery and tick "Visible on site".</td>
+        </tr>
+        <tr>
+          <td>One card says <strong>Image not found</strong></td>
+          <td>The stored URL does not point at a real image, or the other site blocks hotlinking.</td>
+          <td>Upload the file instead, or fix the URL in the gallery editor.</td>
+        </tr>
+        <tr>
+          <td><strong>localhost:5173</strong> does not open at all</td>
+          <td>The Vite dev server is not running, or its terminal was closed.</td>
+          <td>Run <code>npm run dev</code> in <code>frontend</code> and keep that terminal open while you use the site.</td>
+        </tr>
+        <tr>
+          <td>Contact form says the server is not reachable</td>
+          <td>Apache or MySQL is off, or the API path is wrong.</td>
+          <td>Start XAMPP and check <code>contact.php</code> by trying the form again; the PHP error log at <code>C:\xampp\apache\logs\error.log</code> has the reason.</td>
+        </tr>
+        <tr>
+          <td>Admin keeps redirecting to <code>install.php</code></td>
+          <td>One of the four tables is missing.</td>
+          <td>Run setup. If it fails, MySQL is probably stopped.</td>
+        </tr>
+        <tr>
+          <td>Admin shows <strong>MySQL is not available</strong></td>
+          <td>MySQL is stopped or the credentials in <code>config.php</code> are wrong.</td>
+          <td>Start MySQL; the page lists the exact error message from PDO.</td>
+        </tr>
+        <tr>
+          <td>Upload fails although the file is small</td>
+          <td><code>upload_max_filesize</code> or <code>post_max_size</code> in <code>php.ini</code> is below 5 MB.</td>
+          <td>Raise both to <code>8M</code>, restart Apache.</td>
+        </tr>
+        <tr>
+          <td><code>npm run dev</code> will not start</td>
+          <td>Port 5173 is already used.</td>
+          <td><code>npm run dev -- --port 5174</code>.</td>
+        </tr>
+        <tr>
+          <td>Admin photos do not change on the React site</td>
+          <td>The gallery request failed, or the photo is hidden.</td>
+          <td>Open <code>http://localhost/scanvault/backend/images.php</code>: it must list the photo. Then check the <strong>Visible on site</strong> switch.</td>
+        </tr>
+        <tr>
+          <td><code>php</code> is not recognised in the terminal</td>
+          <td>PHP is not on the PATH.</td>
+          <td>Use the full path: <code>C:\xampp\php\php.exe</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Where the errors are written</h3>
+    <ul>
+      <li>PHP: <code>C:\xampp\apache\logs\error.log</code></li>
+      <li>Apache: same folder, <code>access.log</code> and <code>error.log</code></li>
+      <li>MySQL: <code>C:\xampp\mysql\data\mysql_error.log</code></li>
+      <li>React: the browser's developer tools, Console tab, <span class="kbd">F12</span></li>
+    </ul>
+
+    <!-- ================================================================ -->
+    <h2 id="cheatsheet"><span class="num">12</span>One-page cheat sheet</h2>
+
+    <h3>Addresses</h3>
+    <table>
+      <thead><tr><th>What</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr><td>React dev site</td><td><code>http://localhost:5173</code></td></tr>
+        <tr><td>Admin panel</td><td><code>http://localhost:5173/admin</code></td></tr>
+        <tr><td>Setup</td><td><code>http://localhost:5173/admin/setup</code></td></tr>
+        <tr><td>phpMyAdmin</td><td><code>http://localhost/phpmyadmin</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>API</h3>
+    <table>
+      <thead><tr><th>Endpoint</th><th>Method</th><th>Answers</th></tr></thead>
+      <tbody>
+        <tr><td><code>/api/v1/gallery</code></td><td><span class="pill pill--get">GET</span></td><td>200 <code>{images:[…]}</code>, 405, 500</td></tr>
+        <tr><td><code>/api/v1/site</code></td><td><span class="pill pill--get">GET</span></td><td>200 <code>{settings:{…}}</code>, 405</td></tr>
+        <tr><td><code>/api/v1/contact</code></td><td><span class="pill pill--post">POST</span></td><td>201, 405, 422, 429, 500</td></tr>
+        <tr><td><code>/api/v1/admin?action=session</code></td><td><span class="pill pill--get">GET</span></td><td>Admin session and install status</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Commands</h3>
+    <table>
+      <thead><tr><th>Command</th><th>Where</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm install</code></td><td><code>frontend</code></td><td>Install React dependencies.</td></tr>
+        <tr><td><code>npm run dev</code></td><td><code>frontend</code></td><td>Dev server with proxy to PHP.</td></tr>
+        <tr><td><code>npm run build</code></td><td><code>frontend</code></td><td>Optional static build into <code>dist/</code>.</td></tr>
+        <tr><td><code>node scripts/generate-docs.mjs</code></td><td><code>frontend</code></td><td>Regenerate this guide's PDF when Chrome and puppeteer-core are available.</td></tr>
+        <tr><td><code>C:\xampp\php\php.exe admin\install.php</code></td><td>project root</td><td>Create or upgrade the database.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Files to open first</h3>
+    <ol>
+      <li><code>frontend/src/services/api.js</code> — public API calls.</li>
+      <li><code>frontend/src/admin/adminApi.js</code> — authenticated admin API calls.</li>
+      <li><code>backend/images.php</code> — a complete endpoint, start to finish.</li>
+      <li><code>backend/schema.sql</code> — the four tables.</li>
+      <li><code>frontend/src/pages/Gallery.jsx</code> — JSON turned into a page.</li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <h2 id="glossary"><span class="num">13</span>Glossary</h2>
+
+    <table>
+      <thead><tr><th>Term</th><th>Meaning in this project</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Apache</strong></td><td>The web server. It receives every browser request and either returns a file or runs a PHP script.</td></tr>
+        <tr><td><strong>API</strong></td><td>The PHP endpoints that validate requests, access MySQL and return JSON instead of pages.</td></tr>
+        <tr><td><strong>CSRF</strong></td><td>Cross-site request forgery. A secret token in each admin form proves the form came from the dashboard itself.</td></tr>
+        <tr><td><strong>Component</strong></td><td>A JavaScript function that returns part of the page.</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>Copying the built React files into the folder Apache serves.</td></tr>
+        <tr><td><strong>fetch</strong></td><td>The browser function used to call the PHP endpoints.</td></tr>
+        <tr><td><strong>Honeypot</strong></td><td>A hidden form field that people never fill but simple bots do.</td></tr>
+        <tr><td><strong>JSON</strong></td><td>Text format for data: objects in <code>{ }</code>, lists in <code>[ ]</code>.</td></tr>
+        <tr><td><strong>JSX</strong></td><td>HTML-like syntax inside JavaScript, used by React.</td></tr>
+        <tr><td><strong>MIME type</strong></td><td>The real type of a file, for example <code>image/png</code>, read from the file contents.</td></tr>
+        <tr><td><strong>PDO</strong></td><td>PHP's database library. It connects to MySQL and runs SQL safely.</td></tr>
+        <tr><td><strong>Prepared statement</strong></td><td>SQL with placeholders such as <code>:email</code>, where values are sent separately so they can never be executed as SQL.</td></tr>
+        <tr><td><strong>Proxy</strong></td><td>The Vite dev server forwarding <code>/api/v1/*</code> requests to PHP on Apache.</td></tr>
+        <tr><td><strong>Route</strong></td><td>One address in the React app, for example <code>/gallery</code>.</td></tr>
+        <tr><td><strong>Session</strong></td><td>The browser cookie that keeps you signed in to the admin panel.</td></tr>
+        <tr><td><strong>SPA</strong></td><td>Single-page application: React swaps pages in the browser, Apache always serves <code>index.html</code>.</td></tr>
+        <tr><td><strong>State</strong></td><td>Data a component remembers, such as the photo list or the form errors.</td></tr>
+        <tr><td><strong>Vite</strong></td><td>The tool that runs the React dev server and builds <code>dist/</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================================================================ -->
+    <h2 id="changelog"><span class="num">14</span>What was fixed in this version</h2>
+
+    <p>
+      The gallery was showing <strong>Gallery images not found</strong> even with Apache and
+      MySQL running. The cause was not React: the <code>images</code> table in the live
+      database had been created by an older version of the schema and was missing the
+      <code>url</code> column. <code>images.php</code> asked for that column, MySQL refused,
+      PHP answered 500, and the page correctly displayed its error panel.
+    </p>
+
+    <p>The repairs and clean-ups in this version:</p>
+
+    <table>
+      <thead><tr><th>Change</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Setup adds missing columns again, and <code>backend/schema.sql</code> is now the only place the tables are defined.</td>
+          <td>One source of truth; an old database is repaired by running setup instead of by hand-editing SQL.</td>
+        </tr>
+        <tr>
+          <td>The live database was upgraded (the <code>images.url</code> column was added).</td>
+          <td>This is the actual fix for the failing gallery request.</td>
+        </tr>
+        <tr>
+          <td>New <code>backend/helpers.php</code> with <code>scanvault_json()</code>, <code>scanvault_only_method()</code> and <code>scanvault_request_body()</code>.</td>
+          <td>The same three helpers were copied into every endpoint before; now they exist once.</td>
+        </tr>
+        <tr>
+          <td><code>backend/images-service.php</code> replaced by <code>backend/image-upload.php</code>, returning <code>['id']</code> or <code>['error']</code>.</td>
+          <td>A class and two exception types were more machinery than a student project needs.</td>
+        </tr>
+        <tr>
+          <td>Public requests use <code>frontend/src/services/api.js</code>; admin actions use <code>frontend/src/admin/adminApi.js</code>.</td>
+          <td>One obvious place to see how React talks to PHP, and one place to change the address.</td>
+        </tr>
+        <tr>
+          <td>The React site and admin UI run on Vite (<code>http://localhost:5173</code>); PHP provides the database-backed APIs and installer.</td>
+          <td>One place for the frontend, one place for PHP. There is no second build to keep in sync and no stale copy to open by mistake.</td>
+        </tr>
+        <tr>
+          <td>The admin console was redesigned: icon sidebar, user chip, stat cards, quick actions, message avatars and a consistent dark theme.</td>
+          <td>A dashboard should look trustworthy and be scannable at a glance, not like a database form.</td>
+        </tr>
+        <tr>
+          <td>Gallery upload is now drag and drop with thumbnails and <strong>multi-file</strong> support; each card has an <strong>Edit details</strong> panel and a visible/hidden switch.</td>
+          <td>Adding photos is the most common job, so it should take one gesture. Titles are filled in from the file name automatically.</td>
+        </tr>
+        <tr>
+          <td>All 13 existing screenshots were imported through the admin gallery.</td>
+          <td>The React gallery now shows real project images instead of the empty state.</td>
+        </tr>
+        <tr>
+          <td>This guide, in HTML and PDF.</td>
+          <td>One beginner-friendly document that explains the connection, the structure and the fixes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="good">
+      <p><strong>Checked after the changes:</strong> every PHP file passes
+      <code>php -l</code>; <code>images.php</code> and <code>site.php</code> answer 200 with
+      JSON; <code>contact.php</code> rejects a GET with 405 and a valid POST with 201 and a
+      stored row; signing in, uploading a photo, editing it and deleting it all work from the
+      dashboard; the React gallery on <code>:5173</code> loads the uploaded photos and the
+      contact form posts successfully; and <code>npm run build</code> still succeeds.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    ScanVault — complete beginner guide. Generated from
+    <code>docs/ScanVault-Guide.html</code> with <code>node scripts/generate-docs.mjs</code> (Chrome and puppeteer-core required).
+    Keep this file with the project so the next person can pick it up.
+  </footer>
+</div>
+</body>
+</html>
