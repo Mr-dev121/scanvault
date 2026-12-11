@@ -11,6 +11,7 @@ vendor/
 dist/
 build/
 *.log
+.vite/
 
 # User uploads
 backend/uploads/
@@ -47,11 +48,24 @@ temp/
 # Logs
 logs/
 *.log
+npm-debug.log*
 
 # Test coverage
 coverage/
 .nyc_output/
 
+# Team working copies, hand-in documents and shared manifests
+team/
+
+# Presentation decks, generated slides and exported documents
+docs/presentation/
+*.ppt
+*.pptx
+*.pdf
+
 # Misc
 *.bak
 *.orig
+
+# Allow example env files
+!.env.example

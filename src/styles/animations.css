@@ -1,0 +1,109 @@
+/* ============================================================
+   ScanVault — motion and scroll reveal
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 0.68, 0, 1),
+    transform 0.75s cubic-bezier(0.22, 0.68, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--left {
+  transform: translateX(-28px);
+}
+
+.reveal--right {
+  transform: translateX(28px);
+}
+
+.reveal--scale {
+  transform: scale(0.96);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 176, 46, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(245, 176, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 176, 46, 0);
+  }
+}
+
+.page-hero h1,
+.page-hero p,
+.page-hero .eyebrow {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.page-hero p {
+  animation-delay: 0.08s;
+}
+
+.hero__inner > * {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.hero__visual {
+  animation-delay: 0.12s;
+}
+
+.hero__badge .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
