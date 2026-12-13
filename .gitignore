@@ -1,5 +1,21 @@
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+.vite/
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,42 +23,56 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# User uploads (runtime files served by the PHP API) — keep the guard file
+backend/uploads/*
+!backend/uploads/.htaccess
+admin/uploads/
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
+*.swp
+*.swo
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Local site-check / temp files
-.site-check.mjs
-.tmp-chrome2/
-
-# Env files (keep .env.example tracked)
-.env
-.env.*
-!.env.example
-
 # OS files
+.DS_Store
 Thumbs.db
 Desktop.ini
 
-# Docs / info files (keep local only, do not push)
-docs/
-doc/
-*.doc
+# Local site-check / temp files
+.site-check.mjs
+.tmp-chrome2/
+.freebuff/
+*.cache
+tmp/
+temp/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Large binary files / hand-in documents (keep local only, do not push)
 *.docx
 *.ppt
 *.pptx
 *.pdf
-*.xls
-*.xlsx
+*.zip
+*.tar.gz
+docs/presentation/
+
+# Database
+*.sqlite
+*.db
+
+# Team working copies and shared manifests
+team/
+
+# Misc
+*.bak
+*.orig
