@@ -14,8 +14,9 @@
   --line: #262b37;
   --line-strong: #353c4b;
   --ink: #f4f5f7;
-  --text: #b7becc;
-  --muted: #8a93a5;
+  /* Lighter text colours: easier to read on the dark background. */
+  --text: #c6ccd8;
+  --muted: #a2abbb;
   --cyan: #67e8f9;
   --cyan-soft: rgba(245, 176, 46, 0.14);
   --teal: #fbbf24;

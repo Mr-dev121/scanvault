@@ -1,16 +1,10 @@
-import { useState } from "react";
 import Button from "../components/Button.jsx";
 import CTA from "../components/CTA.jsx";
 import PageHero from "../components/PageHero.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import { publicAsset } from "../utils/helpers.js";
-import {
-  features,
-  featureTags,
-  captureSteps,
-  capabilities,
-} from "../data/content.js";
+import { features, captureSteps, capabilities } from "../data/content.js";
 
 /* ------------------------------------------------------------------
    FEATURES PAGE
@@ -49,59 +43,26 @@ function CapabilityCell({ value }) {
 }
 
 export default function Features() {
-  const [activeTag, setActiveTag] = useState("All");
-
-  const filteredFeatures =
-    activeTag === "All" ? features : features.filter((feature) => feature.tag === activeTag);
-
   return (
     <>
       <PageHero
-        eyebrow="Features overview"
-        title="The capabilities that hold the document workflow together"
-        text="ScanVault is more than one screen. It connects a mobile scanner with two portal roles, so documents stay organised from capture to review."
+        eyebrow="Features"
+        title="Everything you need to go paperless"
+        text="More than one screen: a phone scanner connected to manager and admin dashboards, so files stay organised from scan to check."
         breadcrumb={[{ label: "Features" }]}
-        note="Explained from the live Laravel + Flutter build."
+        note="From the live ScanVault app and dashboards."
       />
 
       <section className="section">
         <div className="container-vault">
-          <div className="feature-toolbar">
-            <div className="filter-row" role="group" aria-label="Filter features by theme">
-              {featureTags.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  className={`filter-btn ${activeTag === tag ? "is-active" : ""}`}
-                  aria-pressed={activeTag === tag}
-                  onClick={() => setActiveTag(tag)}
-                >
-                  {tag}
-                  <span className="filter-btn__count">
-                    {tag === "All"
-                      ? features.length
-                      : features.filter((feature) => feature.tag === tag).length}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <p className="feature-toolbar__count" aria-live="polite">
-              Showing <strong>{filteredFeatures.length}</strong> of {features.length} capabilities
-            </p>
-          </div>
-
           <div className="grid-3">
-            {filteredFeatures.map((feature, index) => (
+            {features.map((feature, index) => (
               <Reveal key={feature.id} delay={index * 55}>
                 <FeatureCard {...feature} />
               </Reveal>
             ))}
           </div>
 
-          <p className="text-muted-vault mt-32" style={{ fontSize: "0.76rem", marginBottom: 0 }}>
-            <i className="bi bi-funnel" aria-hidden="true" /> Filtering happens instantly in your
-            browser. No page reload and no server request.
-          </p>
         </div>
       </section>
 
@@ -110,9 +71,9 @@ export default function Features() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Inside the capture flow"
-                title="A document's journey from camera to dashboard"
-                text="Four simple steps. No file exists outside a folder, and no folder exists outside a company."
+                eyebrow="How scanning works"
+                title="From camera to dashboard in 4 steps"
+                text="Every file belongs to a folder. Every folder belongs to a company. No exceptions."
               />
               <div className="workflow">
                 {captureSteps.map((step, index) => (
@@ -135,7 +96,7 @@ export default function Features() {
                 />
               </div>
               <p className="text-muted-vault center" style={{ fontSize: "0.76rem", marginTop: "14px" }}>
-                Real app screenshot · upload confirmation
+                Real screenshot · confirming an upload
               </p>
             </Reveal>
           </div>
@@ -146,9 +107,9 @@ export default function Features() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Role capability matrix"
-              title="Who can do what, without confusion"
-              text="This table shows the permission model of the Laravel build. It is also the fastest way to explain the three modules in a presentation."
+              eyebrow="Who can do what"
+              title="Clear rules, no confusion"
+              text="This table shows exactly what each role can do — the fastest way to understand ScanVault."
             />
           </Reveal>
 
@@ -188,15 +149,6 @@ export default function Features() {
               </table>
             </div>
           </Reveal>
-
-          <Reveal className="demo-note mt-32">
-            <i className="bi bi-info-circle" aria-hidden="true" />
-            <p>
-              <strong>Accuracy note:</strong> this website explains the ScanVault product. It does
-              not scan, log in or store files. Screenshots in the gallery are real captures from the
-              app and portal.
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -204,9 +156,9 @@ export default function Features() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Feature deep dives"
-              title="Two surfaces with their own detail pages"
-              text="The mobile app and the admin dashboard deserve a closer look than a card can give them."
+              eyebrow="Go deeper"
+              title="Two pages worth a closer look"
+              text="The phone app and the admin dashboard deserve more than a small card — here they are, up close."
               center
             />
           </Reveal>
@@ -217,13 +169,13 @@ export default function Features() {
                 <div className="feature-card__icon">
                   <i className="bi bi-phone" aria-hidden="true" />
                 </div>
-                <h3>Mobile application features</h3>
+                <h3>The phone app, screen by screen</h3>
                 <p>
-                  A screen-by-screen walkthrough of the Flutter app: home, scanner, document
-                  preview, folders, search and profile.
+                  See every screen of the app: welcome, sign-in, folders, scanning, search and
+                  profile — in order.
                 </p>
                 <Button to="/features/mobile-app" variant="outline" iconRight="bi-arrow-right">
-                  Open mobile app page
+                  See the phone app
                 </Button>
               </div>
             </Reveal>
@@ -232,13 +184,13 @@ export default function Features() {
                 <div className="feature-card__icon">
                   <i className="bi bi-speedometer2" aria-hidden="true" />
                 </div>
-                <h3>Admin dashboard features</h3>
+                <h3>The dashboard, up close</h3>
                 <p>
-                  A guided tour of the portal dashboard, including the capacity rule that blocks
-                  account creation once a limit is reached.
+                  A guided tour of the admin dashboard — including the limit rule that stops new
+                  accounts when a manager is full. Try the demo!
                 </p>
                 <Button to="/features/admin-dashboard" variant="outline" iconRight="bi-arrow-right">
-                  Open dashboard page
+                  See the dashboard
                 </Button>
               </div>
             </Reveal>
@@ -250,11 +202,11 @@ export default function Features() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="See the features working inside each module"
-              text="The module pages connect every capability to the role that owns it, with real screenshots and a clear workflow."
+              title="See each feature at work in its module"
+              text="Every feature belongs to a role. Open a module to see real screens and the full story."
               actions={[
-                { to: "/modules", label: "Explore modules", icon: "bi-layers" },
-                { to: "/gallery", label: "Browse screenshots", variant: "ghost", icon: "bi-images" },
+                { to: "/modules", label: "Meet the modules", icon: "bi-layers" },
+                { to: "/gallery", label: "Browse real screenshots", variant: "ghost", icon: "bi-images" },
               ]}
             />
           </Reveal>

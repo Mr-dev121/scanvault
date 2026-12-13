@@ -6,69 +6,69 @@ import Reveal from "../components/Reveal.jsx";
 import { publicAsset } from "../utils/helpers.js";
 
 const responsibilities = [
-  "Configure the company workspace and its operating boundaries.",
-  "Create manager accounts and allocate a maximum user limit to each.",
-  "Create company users or assign existing accounts to the organisation.",
-  "Monitor every document uploaded inside the company.",
-  "Review activity, usage and storage reports before reporting upward.",
-  "Control permissions, backups and destructive actions.",
+  "Set up your company workspace and its rules.",
+  "Create manager accounts and set a user limit for each.",
+  "Add company users, or move existing accounts here.",
+  "See every document uploaded in the company.",
+  "Check activity, usage and storage before reporting up.",
+  "Control permissions, backups and deletions.",
 ];
 
 const tiers = [
   {
-    tier: "Tier 01",
+    tier: "Level 1",
     role: "Company admin",
-    scope: "Company restricted",
+    scope: "Company only",
     icon: "bi-buildings",
     points: [
-      "Manage assigned managers and company users",
-      "Browse folders, preview and download any company image",
-      "See organisation totals for users, photos and storage",
-      "Cannot access or manage adjacent company nodes",
+      "Manage managers and company users",
+      "Open, view and download any company file",
+      "See company totals: users, photos, storage",
+      "Can never open another company",
     ],
   },
   {
-    tier: "Tier 02",
+    tier: "Level 2",
     role: "Manager",
-    scope: "Group restricted",
+    scope: "Team only",
     icon: "bi-people",
     points: [
-      "Provision assigned operational staff",
-      "Review uploads from their own users",
-      "See metrics for their sub-tenant only",
-      "No access to other managers' panels",
+      "Add their team members",
+      "Check uploads from their users",
+      "See only their team's numbers",
+      "Never sees other managers' panels",
     ],
   },
   {
-    tier: "Tier 03",
-    role: "Application user",
-    scope: "Device specific",
+    tier: "Level 3",
+    role: "App user",
+    scope: "Phone only",
     icon: "bi-phone",
     points: [
-      "Mobile application access only",
-      "Browse assigned folders and subfolders",
-      "Capture or batch-upload media",
-      "No visibility of admin endpoints",
+      "Phone app only — no website login",
+      "Open assigned folders and sub-folders",
+      "Scan or upload photos and PDFs",
+      "No admin screens, ever",
     ],
   },
 ];
 
 const settings = [
-  { icon: "bi-shield-lock", title: "Delete permissions", text: "Destructive actions are separated from ordinary browsing and can be restricted." },
-  { icon: "bi-calendar-check", title: "Backup photos", text: "Scheduled copies of uploaded media before any cleanup operation." },
-  { icon: "bi-trash3", title: "Delete photos", text: "Bulk removal is guarded, audited and never mixed with normal review." },
-  { icon: "bi-link-45deg", title: "Folder link page", text: "Controlled sharing links that stay inside the authenticated workspace." },
-  { icon: "bi-person-check", title: "Assign user to company", text: "Existing accounts move between tenant scopes without losing their records." },
-  { icon: "bi-sliders", title: "Workspace settings", text: "Company-level configuration for limits, storage and operational policy." },
+  { icon: "bi-shield-lock", title: "Delete permission", text: "Deleting is separate from browsing — admins can limit who may delete." },
+  { icon: "bi-calendar-check", title: "Back up photos", text: "Scheduled copies of uploads before any cleanup." },
+  { icon: "bi-trash3", title: "Delete photos", text: "Bulk delete is guarded and logged — never mixed with normal checking." },
+  { icon: "bi-link-45deg", title: "Folder links", text: "Share links that only work inside the signed-in workspace." },
+  { icon: "bi-person-check", title: "Move user to company", text: "Existing accounts can switch companies without losing their files." },
+  { icon: "bi-sliders", title: "Company settings", text: "Limits, storage and rules for the whole company." },
 ];
 
 export default function AdminModule() {
   return (
     <>
       <PageHero
-        eyebrow="Admin module · Tier 01"
-        title="The top of the chain, inside a hard company boundary"
-        text="The company admin configures the workspace, creates managers, allocates capacity and audits every document — without ever seeing another company's data."
+        eyebrow="For admins · Level 1"
+        title="Full control — inside your company only"
+        text="The admin runs the company: creates managers, sets limits and checks every document. Other companies stay completely invisible."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "Admin Module" }]}
         note="Route: /modules/admin"
       />
@@ -78,9 +78,9 @@ export default function AdminModule() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Responsibilities"
-                title="Governance rather than day-to-day capture"
-                text="Admins do not scan documents. They decide who can, how many accounts may exist, and what happens to the data afterwards."
+                eyebrow="Your job"
+                title="You govern, you don't scan"
+                text="Admins don't scan documents. They decide who can, how many accounts exist, and what happens to the data."
               />
               <ul className="check-list">
                 {responsibilities.map((item) => (
@@ -95,7 +95,7 @@ export default function AdminModule() {
                   <i className="bi bi-speedometer2" aria-hidden="true" /> Owns the limits
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-clipboard-data" aria-hidden="true" /> Full audit view
+                  <i className="bi bi-clipboard-data" aria-hidden="true" /> Full company view
                 </span>
               </div>
             </Reveal>
@@ -117,9 +117,9 @@ export default function AdminModule() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Access model"
-              title="Three tiers, three scopes, no leakage"
-              text="Role-based authentication limits the interface, and company-level isolation limits the data. Both are required; either alone would be insufficient."
+              eyebrow="How access works"
+              title="3 levels, 3 boundaries, zero leaks"
+              text="Login roles limit the screens. Company separation limits the data. You need both — and ScanVault has both."
             />
           </Reveal>
 
@@ -153,9 +153,9 @@ export default function AdminModule() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="User & manager management"
-              title="Creating an account is a controlled event"
-              text="Name, email, password and role are validated, and the remaining allowance is shown on the form itself so the admin knows the cost of the action."
+              eyebrow="Creating accounts"
+              title="New accounts are a controlled step"
+              text="Name, email, password and role are checked — and the form shows how many slots are left, so the cost is always clear."
             />
           </Reveal>
 
@@ -182,10 +182,8 @@ export default function AdminModule() {
 
           <Reveal className="callout mt-32">
             <p>
-              <strong>Observed guardrail:</strong> the portal displays “Total Max Limit” and “Available
-              Max Limit” beside the form. Once the available limit reaches zero, the create screen
-              explains that the user creation limit is reached and asks the admin to contact the super
-              admin.
+              <strong>Good to know:</strong> the form shows “Total limit” and “Slots left”. At
+              zero, creation stops with a clear message asking you to contact the super admin.
             </p>
           </Reveal>
         </div>
@@ -196,18 +194,18 @@ export default function AdminModule() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Document monitoring"
-                title="From company totals down to one folder"
-                text="The photo explorer starts with user cards, then drills into that user's folder tree. Admins can inspect directories and batch-download media for an audit."
+                eyebrow="Checking documents"
+                title="From whole company down to one folder"
+                text="Start with user cards, open a user's folders, and check or download files for audit — all inside your company."
               />
               <ul className="check-list">
-                <li>Per-user photo totals appear before opening a folder.</li>
-                <li>Folder search filters the tree instead of paginating everything.</li>
-                <li>Download and backup actions are explicit, never automatic.</li>
-                <li>Every view stays inside the company's tenant boundary.</li>
+                <li>Photo totals per user show before you open any folder.</li>
+                <li>Folder search jumps straight to the right place.</li>
+                <li>Download and backup are always your explicit choice — never automatic.</li>
+                <li>Every view stays inside your company's boundary.</li>
               </ul>
               <Button to="/features/admin-dashboard" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
-                Open the dashboard feature page
+                See the dashboard demo
               </Button>
             </Reveal>
 
@@ -228,9 +226,9 @@ export default function AdminModule() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Settings & controls"
-              title="The actions that deserve friction"
-              text="Deleting documents, backing up media and assigning tenants are separated from everyday browsing so they cannot be triggered by accident."
+              eyebrow="Safety controls"
+              title="Important actions get an extra check"
+              text="Deleting, backing up and moving users are kept apart from everyday browsing — so nothing happens by accident."
               center
             />
           </Reveal>
@@ -255,17 +253,17 @@ export default function AdminModule() {
           <div className="split split--wide-right">
             <Reveal>
               <SectionTitle
-                eyebrow="Overall system workflow"
+                eyebrow="The full loop"
                 title="How the admin closes the loop"
-                text="The admin both starts and audits the chain: creates the manager, receives the usage report, and decides when capacity changes."
+                text="You start the chain and audit it: create managers, watch usage, adjust limits when needed."
               />
               <div className="workflow">
                 {[
-                  { title: "Configure company", text: "Workspace, storage policy and limits are set for the organisation." },
-                  { title: "Create managers", text: "Each manager receives an account and a maximum user allowance." },
-                  { title: "Monitor uploads", text: "Photos and folders from every user are visible inside the company scope." },
-                  { title: "Review activity", text: "Account changes, validation failures and uploads are auditable." },
-                  { title: "Adjust capacity", text: "Limits are increased or reduced deliberately, with the effect visible immediately." },
+                  { title: "Set up company", text: "Workspace, storage rules and limits for your organisation." },
+                  { title: "Create managers", text: "Each manager gets an account and a maximum user limit." },
+                  { title: "Watch uploads", text: "Every user's photos and folders, visible in one place." },
+                  { title: "Review activity", text: "Account changes, failed sign-ins and uploads — all logged." },
+                  { title: "Adjust limits", text: "Raise or lower limits deliberately; changes show instantly." },
                 ].map((step, index) => (
                   <div className="workflow-step" key={step.title}>
                     <span className="workflow-step__index">0{index + 1}</span>
@@ -299,9 +297,8 @@ export default function AdminModule() {
           <Reveal className="demo-note mt-44">
             <i className="bi bi-info-circle" aria-hidden="true" />
             <p>
-              <strong>Scope note:</strong> the screenshots are real captures from the ScanVault portal.
-              The interactive demos elsewhere on this site use sample data. This website cannot create
-              accounts, download documents or change limits on the live system.
+              <strong>Note:</strong> screenshots are real. Demos elsewhere use sample data. This
+              website can't create accounts or change the live system.
             </p>
           </Reveal>
         </div>
@@ -311,8 +308,8 @@ export default function AdminModule() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="That is the whole ecosystem"
-              text="From a manager's quota to a field user's scan, every surface is now documented. Browse the gallery for the complete visual record."
+              title="That's the whole system"
+              text="From a manager's limit to a user's scan — now you've seen it all. Browse the gallery for every screen."
               actions={[
                 { to: "/gallery", label: "Open the gallery", icon: "bi-images" },
                 { to: "/modules", label: "Back to modules", variant: "ghost", icon: "bi-layers" },

@@ -641,7 +641,11 @@
 }
 
 .mobile-nav__footer {
-  flex-shrink: 0;
+  /* Shrinks and scrolls instead of clipping the social row on short screens. */
+  flex-shrink: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -664,6 +668,39 @@
 
 .mobile-nav__footer .btn-vault {
   width: 100%;
+}
+
+/* Social links row: its own line, below the button. */
+.mobile-nav__social {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-top: 12px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.mobile-nav__social-label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.mobile-nav__social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mobile-nav__social .social-link {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.05rem;
 }
 
 /* Feature filter toolbar ------------------------------------ */
@@ -1277,7 +1314,7 @@
   width: min(248px, 100%);
   margin-inline: auto;
   transform-style: preserve-3d;
-  transform: rotateX(2.5deg) rotateY(-9deg);
+  transform: rotateX(2deg) rotateY(-5deg);
   animation: deviceFloat 9s ease-in-out infinite;
   will-change: transform;
 }
@@ -1285,10 +1322,10 @@
 @keyframes deviceFloat {
   0%,
   100% {
-    transform: rotateX(2.5deg) rotateY(-9deg) translateY(0);
+    transform: rotateX(2deg) rotateY(-5deg) translateY(0);
   }
   50% {
-    transform: rotateX(2.5deg) rotateY(-9deg) translateY(-10px);
+    transform: rotateX(2deg) rotateY(-5deg) translateY(-6px);
   }
 }
 
@@ -1431,8 +1468,10 @@
 .hero-visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 
 .hero-stage {
@@ -1445,36 +1484,16 @@
   perspective: 1700px;
 }
 
-/* Soft studio halo behind the device */
+/* Soft light behind the phone, so the hero looks calm and finished. */
 .hero-stage::before {
   content: "";
   position: absolute;
-  width: min(520px, 100%);
-  aspect-ratio: 1;
+  inset: 4% -6% 0;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 52% 44%, rgba(124, 92, 252, 0.34), transparent 62%),
-    radial-gradient(circle at 64% 30%, rgba(245, 176, 46, 0.18), transparent 58%);
-  filter: blur(46px);
-  opacity: 0.9;
-  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 48%, rgba(245, 176, 46, 0.16), transparent 70%);
+  filter: blur(36px);
   z-index: 0;
-}
-
-/* Concentric studio ring */
-.hero-stage::after {
-  content: "";
-  position: absolute;
-  width: min(440px, 92%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.055), transparent 66%);
-  box-shadow:
-    inset 0 0 70px rgba(124, 92, 252, 0.12),
-    0 0 0 22px rgba(255, 255, 255, 0.015);
   pointer-events: none;
-  z-index: 1;
 }
 
 .hero-visual__phone {
@@ -1492,117 +1511,39 @@
   height: 42px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.62), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
   filter: blur(14px);
   z-index: -1;
   pointer-events: none;
 }
 
-/* Floating glass cards around the device */
-.hero-float {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(9, 17, 30, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow:
-    0 22px 40px -26px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px);
-  color: #eef3fa;
-  animation: floatSoft 8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.hero-float strong {
-  display: block;
+.hero__caption {
+  margin: 16px 0 0;
+  text-align: center;
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: rgba(160, 180, 208, 0.78);
 }
 
-.hero-float small {
-  display: block;
-  font-size: 0.68rem;
-  color: rgba(163, 186, 214, 0.85);
-  margin-top: 2px;
-  line-height: 1.2;
-}
-
-.hero-float__icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(150deg, rgba(245, 176, 46, 0.22), rgba(124, 92, 252, 0.24));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fcd34d;
-  font-size: 0.88rem;
-}
-
-.hero-float {
-  left: 0;
-  bottom: 21%;
+.hero__caption i {
+  color: var(--amber);
+  margin-right: 6px;
+  vertical-align: -1px;
 }
 
 /* Hero ------------------------------------------------------- */
 
 .hero {
   position: relative;
-  padding: calc(var(--header-height) + 58px) 0 92px;
+  padding: calc(var(--header-height) + 72px) 0 96px;
   background:
-    radial-gradient(940px 560px at 78% 2%, rgba(124, 92, 252, 0.2), transparent 62%),
-    radial-gradient(720px 440px at 96% 84%, rgba(245, 176, 46, 0.1), transparent 60%),
-    radial-gradient(760px 480px at 2% 26%, rgba(56, 189, 248, 0.07), transparent 62%),
-    linear-gradient(180deg, #04070d 0%, #070c16 46%, #0a1120 100%);
+    radial-gradient(880px 520px at 78% 2%, rgba(245, 176, 46, 0.1), transparent 62%),
+    radial-gradient(780px 560px at 6% 14%, rgba(109, 91, 208, 0.13), transparent 66%),
+    radial-gradient(1100px 520px at 50% 118%, rgba(24, 35, 58, 0.85), transparent 72%),
+    linear-gradient(180deg, #060910 0%, #080d16 46%, #0b111c 100%);
   color: rgba(203, 220, 240, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
-}
-
-/* Faint brand watermark, kept behind the hero content */
-.hero__watermark {
-  position: absolute;
-  top: 7%;
-  right: 0;
-  width: clamp(240px, 26vw, 430px);
-  height: auto;
-  z-index: 0;
-  opacity: 0.16;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 0 34px rgba(245, 176, 46, 0.14));
-  mask-image: linear-gradient(115deg, #000 26%, transparent 92%);
-  animation: heroLogoSlide 18s ease-in-out infinite;
-}
-
-@keyframes heroLogoSlide {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.09;
-  }
-  50% {
-    transform: translate3d(-64px, 16px, 0);
-    opacity: 0.17;
-  }
-}
-
-@keyframes heroLogoSlideSoft {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translate3d(-18px, 8px, 0);
-    opacity: 0.28;
-  }
 }
 
 .hero::before {
@@ -1610,10 +1551,11 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(circle at 62% 10%, #000, transparent 70%);
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 0%, #000 20%, transparent 74%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 0%, #000 20%, transparent 74%);
   pointer-events: none;
 }
 
@@ -1623,8 +1565,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 140px;
-  background: linear-gradient(180deg, transparent, rgba(3, 6, 12, 0.55));
+  height: 120px;
+  background: linear-gradient(180deg, transparent, rgba(4, 6, 10, 0.8));
   pointer-events: none;
 }
 
@@ -1633,17 +1575,21 @@
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(36px, 4.5vw, 84px);
+  gap: clamp(40px, 5vw, 88px);
   align-items: center;
+}
+
+.hero__content {
+  min-width: 0;
 }
 
 .hero h1 {
   color: #ffffff;
-  font-size: clamp(2.45rem, 4.7vw, 3.55rem);
-  line-height: 1.1;
+  font-size: clamp(2.55rem, 4.8vw, 3.85rem);
+  line-height: 1.08;
   font-weight: 800;
-  letter-spacing: -0.028em;
-  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
   text-wrap: balance;
 }
 
@@ -1652,129 +1598,44 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  white-space: nowrap;
 }
 
 .hero__lead {
-  font-size: 1.06rem;
-  color: rgba(199, 218, 240, 0.88);
-  max-width: 520px;
-  line-height: 1.65;
-  margin-bottom: 30px;
+  font-size: 1.09rem;
+  color: rgba(201, 218, 240, 0.86);
+  max-width: 56ch;
+  line-height: 1.7;
+  margin-bottom: 32px;
   font-weight: 400;
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 15px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(8px);
-  color: #dbe7f6;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 24px;
-}
-
-.hero__badge b {
-  color: #ffffff;
-  font-weight: 700;
-}
-
 .hero .btn-row {
-  margin-bottom: 30px;
+  gap: 12px;
+  margin-bottom: 34px;
 }
 
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 10px 24px;
   margin: 0;
-  padding: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
   list-style: none;
-  font-size: 0.8rem;
-  color: rgba(174, 197, 224, 0.85);
+  font-size: 0.84rem;
+  color: rgba(183, 203, 228, 0.88);
 }
 
 .hero__meta li {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin-bottom: 0;
 }
 
 .hero__meta i {
-  color: var(--teal);
-  font-size: 0.92rem;
-}
-
-.phone-shot--video {
-  width: 300px;
-  max-width: 100%;
-}
-
-.phone-shot {
-
-  width: 252px;
-  max-width: 100%;
-  border-radius: 30px;
-  overflow: hidden;
-  border: 8px solid #0d1726;
-  background: #0d1726;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
-}
-
-.phone-shot img,
-.phone-shot video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hero__panel {
-  padding: 24px;
-  border-radius: var(--radius);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(6px);
-}
-
-.hero__panel h3 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(184, 207, 232, 0.75);
-  margin-bottom: 16px;
-}
-
-.hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.hero-metric {
-  padding: 14px;
-  border-radius: 12px;
-  background: rgba(5, 11, 24, 0.5);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.hero-metric strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  color: #ffffff;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.hero-metric span {
-  font-size: 0.7rem;
-  color: rgba(160, 186, 216, 0.8);
+  color: var(--amber);
+  font-size: 0.95rem;
 }
 
 /* Gallery --------------------------------------------------- */
@@ -2875,7 +2736,6 @@
 .accordion-vault,
 .doc-item,
 .mockup-frame,
-.hero__panel,
 .demo-control,
 .table-wrap,
 .shot,
@@ -2889,7 +2749,6 @@
 }
 
 /* Small inner surfaces */
-.hero-metric,
 .module-card__tier,
 .doc-item__icon,
 .contact-info-item i,

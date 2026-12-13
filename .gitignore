@@ -63,6 +63,17 @@ docs/presentation/
 *.pptx
 *.pdf
 
+# Docs / info files (keep local only, do not push)
+docs/
+doc/
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+*.xls
+*.xlsx
+
 # Misc
 *.bak
 *.orig

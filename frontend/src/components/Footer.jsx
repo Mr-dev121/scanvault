@@ -47,8 +47,8 @@ export default function Footer() {
                 </span>
               </Link>
               <p>
-                Scan documents with the mobile app, organise them in clear folders, and let
-                managers and admins review everything from one secure workspace.
+                Scan papers with your phone, save them in folders, and let your manager and
+                admin check everything in one safe place.
               </p>
               <div className="chip-row" style={{ marginBottom: "16px" }}>
                 <span className="chip">
@@ -101,8 +101,8 @@ export default function Footer() {
               <h4>Contact</h4>
               <ul className="list-unstyled mb-0">
                 <li>
-                  <a href="mailto:info@Techstrota.com">
-                    <i className="bi bi-envelope" aria-hidden="true" /> info@Techstrota.com
+                  <a href="mailto:info@techstrota.com">
+                    <i className="bi bi-envelope" aria-hidden="true" /> info@techstrota.com
                   </a>
                 </li>
                 <li>
@@ -112,7 +112,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link to="/faq">
-                    <i className="bi bi-question-circle" aria-hidden="true" /> Read the FAQ
+                    <i className="bi bi-question-circle" aria-hidden="true" /> Quick answers (FAQ)
                   </Link>
                 </li>
               </ul>
@@ -172,7 +172,7 @@ export default function Footer() {
             </p>
             <div className="footer-bottom__meta">
               <div className="footer-bottom__links">
-                <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
+                <a href="mailto:info@techstrota.com">info@techstrota.com</a>
               </div>
             </div>
           </div>

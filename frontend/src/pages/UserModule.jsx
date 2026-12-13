@@ -7,19 +7,19 @@ import Reveal from "../components/Reveal.jsx";
 import { publicAsset } from "../utils/helpers.js";
 
 const categoryCards = [
-  { icon: "bi-receipt", label: "Invoices", count: 24, note: "Purchase orders and billing documents" },
-  { icon: "bi-clipboard-data", label: "Site reports", count: 18, note: "Progress, foundation and handover records" },
-  { icon: "bi-shield-exclamation", label: "Safety", count: 11, note: "Briefings and inspection sheets" },
-  { icon: "bi-patch-check", label: "Approvals", count: 9, note: "Signed client approvals" },
+  { icon: "bi-receipt", label: "Invoices", count: 24, note: "Bills and billing papers" },
+  { icon: "bi-clipboard-data", label: "Site reports", count: 18, note: "Progress and handover records" },
+  { icon: "bi-shield-exclamation", label: "Safety", count: 11, note: "Safety talks and check sheets" },
+  { icon: "bi-patch-check", label: "Approvals", count: 9, note: "Papers signed by clients" },
 ];
 
 const responsibilities = [
-  "Sign in to the mobile app with credentials issued by a manager.",
-  "Browse only the folders assigned to their company and team.",
-  "Capture documents with the camera or upload existing media.",
-  "Create subfolders so new documents stay organised.",
-  "Search, preview, download and share their own documents.",
-  "Manage profile, auto-upload preference and session settings.",
+  "Sign in with the account your manager gave you.",
+  "See only the folders for your company and team.",
+  "Scan with the camera, or upload a photo or PDF.",
+  "Make sub-folders so new files stay tidy.",
+  "Search, view, download and share your own documents.",
+  "Update your profile and upload settings.",
 ];
 
 export default function UserModule() {
@@ -27,9 +27,9 @@ export default function UserModule() {
   return (
     <>
       <PageHero
-        eyebrow="User module · Tier 03"
-        title="A calm personal workspace for captured documents"
-        text="The user module is the mobile-first side of ScanVault: everything a field user needs to capture, organise and find their own documents, and nothing they should not see."
+        eyebrow="For users · Level 3"
+        title="Your own document space, on your phone"
+        text="Everything a field user needs: scan, organise and find your documents — and nothing you shouldn't see."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "User Module" }]}
         note="Route: /modules/user"
       />
@@ -39,9 +39,9 @@ export default function UserModule() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Responsibilities"
-                title="What a user can and cannot do"
-                text="The user scope is deliberately small. Access is issued by a manager, and administrative surfaces are never exposed on the device."
+                eyebrow="Your job in ScanVault"
+                title="What you can (and can't) do"
+                text="Your space is deliberately small and safe. Your manager gives you access — admin screens never appear on your phone."
               />
               <ul className="check-list">
                 {responsibilities.map((item) => (
@@ -71,7 +71,7 @@ export default function UserModule() {
                 </div>
               </div>
               <p className="text-muted-vault center" style={{ fontSize: "0.76rem", margin: "16px 0 0" }}>
-                Real app screenshot · folder navigator. More screens are in the{" "}
+                Real screenshot · your folders. More screens in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
@@ -84,8 +84,8 @@ export default function UserModule() {
           <Reveal>
             <SectionTitle
               eyebrow="Document types"
-              title="Documents grouped by purpose"
-              text="Categories group documents by purpose; folders group them by project or team. A document can be found from either direction."
+              title="Grouped by what they're for"
+              text="Categories group by purpose; folders group by project or team. Find any file either way."
               center
             />
           </Reveal>
@@ -107,7 +107,7 @@ export default function UserModule() {
             ))}
           </div>
           <p className="text-muted-vault center mt-32" style={{ fontSize: "0.78rem" }}>
-            Counts are sample data used to demonstrate the user workspace.
+            Counts here are sample data, just to show how it looks.
           </p>
         </div>
       </section>
@@ -118,8 +118,8 @@ export default function UserModule() {
             <Reveal>
               <SectionTitle
                 eyebrow="Profile & settings"
-                title="The few settings a field user actually changes"
-                text="Profile screens stay short: company context, upload behaviour and session control."
+                title="Only the settings you'll actually use"
+                text="Short and simple: your company, how uploads work, and signing out safely."
               />
               <div className="panel panel--flat">
                 <div className="settings-row">
@@ -138,7 +138,7 @@ export default function UserModule() {
                   <span>
                     <i className="bi bi-box-arrow-right" aria-hidden="true" /> Log out
                   </span>
-                  <strong>Ends session</strong>
+                  <strong>Signs you out</strong>
                 </div>
               </div>
             </Reveal>
@@ -146,10 +146,10 @@ export default function UserModule() {
             <Reveal variant="right" delay={90}>
               <div className="workflow">
                 {[
-                  { title: "Account issued", text: "A manager creates the user inside a company and shares credentials." },
-                  { title: "Login with token", text: "The app receives a token and loads only the folders in scope." },
-                  { title: "Capture & organise", text: "Scan or upload documents into a chosen folder." },
-                  { title: "Upload confirmed", text: "The queued media is pushed to storage and visible to the manager." },
+                  { title: "Account ready", text: "Your manager creates your account inside the company and shares your sign-in details." },
+                  { title: "Secure sign-in", text: "The app checks your sign-in and loads only your folders." },
+                  { title: "Scan & sort", text: "Scan or upload into the folder you picked." },
+                  { title: "Uploaded & visible", text: "Your file reaches the vault and your manager can see it." },
                 ].map((step, index) => (
                   <div className="workflow-step" key={step.title}>
                     <span className="workflow-step__index">0{index + 1}</span>
@@ -169,11 +169,11 @@ export default function UserModule() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Next: the manager who issued that account"
-              text="See how a manager provisions users, watches uploads and stays inside their assigned quota."
+              title="Next: meet your manager"
+              text="See how managers create accounts, check uploads and stay within their limit."
               actions={[
                 { to: "/modules/manager", label: "Open manager module", icon: "bi-people" },
-                { to: "/features/mobile-app", label: "Mobile screens", variant: "ghost", icon: "bi-phone" },
+                { to: "/features/mobile-app", label: "See app screens", variant: "ghost", icon: "bi-phone" },
               ]}
             />
           </Reveal>

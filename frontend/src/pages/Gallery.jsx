@@ -9,7 +9,7 @@ import SectionTitle from "../components/SectionTitle.jsx";
 /* ------------------------------------------------------------------
    GALLERY PAGE
    Every photo comes from the admin panel through backend/api/images.php.
-   The request itself lives in src/api.js (getGalleryImages), so this
+   The request itself lives in src/services/api.js (getGalleryImages), so this
    file only worries about what the visitor sees.
 
    Nothing is hardcoded here, so hiding or deleting a photo in the
@@ -22,17 +22,17 @@ import SectionTitle from "../components/SectionTitle.jsx";
 const SECTIONS = [
   {
     key: "mobile",
-    title: "Mobile app",
-    note: "Screens from the ScanVault mobile app, from sign-in to uploads.",
+    title: "Phone app",
+    note: "Real screens from the app — sign-in to upload.",
   },
   {
     key: "admin",
     title: "Admin panel",
-    note: "Screens from the PHP admin dashboard behind the site.",
+    note: "Real screens from the team dashboard behind this site.",
   },
   {
     key: "other",
-    title: "Other images",
+    title: "Other photos",
     note: "Everything else the team shared.",
   },
 ];
@@ -50,9 +50,9 @@ function toPhoto(image) {
       : "other",
     caption:
       image.source === "url"
-        ? "Linked from an external image URL in the admin panel."
-        : "Uploaded through the admin panel.",
-    kind: image.source === "url" ? "Linked image" : "Uploaded image",
+        ? "Shared via a web link in the admin panel."
+        : "Uploaded via the admin panel.",
+    kind: image.source === "url" ? "Web photo" : "Uploaded photo",
     isVideo: /^video\//.test(image.mimeType || ""),
   };
 }
@@ -136,17 +136,17 @@ export default function Gallery() {
     status === "loading"
       ? "Loading the latest photos…"
       : status === "error"
-        ? "Gallery currently unavailable"
+        ? "Photos are unavailable right now"
         : photos.length === 0
-          ? "No photos yet"
-          : `${photos.length} ${photos.length === 1 ? "photo" : "photos"} · click any card to open the lightbox`;
+          ? "No photos yet — check back soon"
+          : `${photos.length} ${photos.length === 1 ? "photo" : "photos"} · tap any photo to view it bigger`;
 
   return (
     <>
       <PageHero
         eyebrow="Gallery"
-        title="Photos shared by the ScanVault team"
-        text="This gallery is managed from the ScanVault admin panel. Every photo you see here was added there — nothing is fixed in the site code."
+        title="Real photos, straight from the app"
+        text="Every photo here is added by the team in the admin panel — nothing is built into the site. Add or hide a photo there, and it changes here too."
         breadcrumb={[{ label: "Gallery" }]}
         note={heroNote}
       />
@@ -159,7 +159,7 @@ export default function Gallery() {
                 <i className="bi bi-arrow-repeat" aria-hidden="true" />
               </span>
               <h2>Loading photos…</h2>
-              <p>Fetching the latest photos from the admin panel.</p>
+              <p>Getting the latest photos for you…</p>
             </div>
           )}
 
@@ -168,10 +168,10 @@ export default function Gallery() {
               <span className="gallery-state__icon">
                 <i className="bi bi-image" aria-hidden="true" />
               </span>
-              <h2>Gallery images not found</h2>
+              <h2>Photos couldn't load</h2>
               <p>
-                We could not reach the photo gallery right now. If the site server was just
-                restarted, give it a moment and try again.
+                Sorry — we couldn't reach the gallery just now. Give it a moment and tap
+                "Try again".
               </p>
               <Button variant="outline" icon="bi-arrow-clockwise" onClick={loadPhotos}>
                 Try again
@@ -185,7 +185,7 @@ export default function Gallery() {
                 <i className="bi bi-images" aria-hidden="true" />
               </span>
               <h2>No photos yet</h2>
-              <p>Photos added in the admin panel will appear here automatically.</p>
+              <p>The team hasn't shared photos yet. Check back soon!</p>
             </div>
           )}
 
@@ -221,12 +221,12 @@ export default function Gallery() {
                               <span className={mediaClass}>
                                 <span className="gallery-card__missing">
                                   <i className="bi bi-image" aria-hidden="true" />
-                                  <span>Image not found</span>
+                                  <span>Photo can't be shown</span>
                                 </span>
                               </span>
                               <span className="gallery-card__body">
                                 <span className="gallery-card__title">{photo.title}</span>
-                                <span className="gallery-card__cat">This photo could not be loaded</span>
+                                <span className="gallery-card__cat">This photo couldn't load.</span>
                               </span>
                             </div>
                           ) : (
@@ -270,7 +270,7 @@ export default function Gallery() {
                   <i className="bi bi-images" aria-hidden="true" />
                   {photos.length} {photos.length === 1 ? "photo" : "photos"}
                 </span>
-                <p>Every photo here is managed in the admin panel.</p>
+                <p>All photos are managed by the team in the admin panel.</p>
               </div>
             </>
           )}
@@ -282,42 +282,42 @@ export default function Gallery() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Managed gallery"
-                title="One place to manage every photo"
-                text="The admin panel is the single source for this page. Add a photo, hide it, or remove it, and the gallery here follows."
+                eyebrow="Always up to date"
+                title="One place manages every photo"
+                text="This gallery reads directly from the admin panel. Add, hide or delete a photo there — this page updates itself."
               />
               <p>
-                Photos can be uploaded as a file or added with an image URL, and each one is filed
-                under Mobile app, Admin panel or Other images — so the page stays tidy as it grows.
+                Photos can be uploaded as a file or added with a web link, and each one is filed
+                under Phone app, Admin panel or Other photos — so the page stays tidy as it grows.
               </p>
               <p>
-                The interactive demos elsewhere on the site still use sample data and are labelled
-                as demos. They are not presented as live gallery photos.
+                Demos elsewhere on the site use sample data and say so clearly. They are never
+                mixed in with these real gallery photos.
               </p>
             </Reveal>
 
             <Reveal delay={90}>
               <div className="panel">
-                <h3 style={{ fontSize: "1.05rem" }}>How this gallery works</h3>
+                <h3 style={{ fontSize: "1.05rem" }}>How it works</h3>
                 <div className="stat-band" style={{ marginBottom: "20px" }}>
                   <div className="stat-band__item">
                     <div className="stat-band__value">
                       {status === "ready" ? photos.length : "—"}
                     </div>
-                    <div className="stat-band__label">Photos live now</div>
+                    <div className="stat-band__label">Photos showing now</div>
                   </div>
                   <div className="stat-band__item">
                     <div className="stat-band__value">Admin</div>
-                    <div className="stat-band__label">Managed from</div>
+                    <div className="stat-band__label">Managed in</div>
                   </div>
                 </div>
                 <ul className="check-list">
-                  <li>Add photos in the dashboard under Gallery.</li>
-                  <li>Only photos marked visible are shown here.</li>
-                  <li>Hidden or deleted photos disappear on the next visit.</li>
+                  <li>The team adds photos in the dashboard's Gallery section.</li>
+                  <li>Only photos marked "visible" appear here.</li>
+                  <li>Hide or delete one there — it's gone here on the next visit.</li>
                 </ul>
                 <Button to="/contact" variant="outline" iconRight="bi-arrow-right" className="mt-32">
-                  Ask about the gallery
+                  Ask us about photos
                 </Button>
               </div>
             </Reveal>
@@ -329,11 +329,11 @@ export default function Gallery() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="See what the ScanVault system can do"
-              text="The gallery shows the photos the team shares. The feature and module pages explain the scanning, storage and access model behind them."
+              title="Want to see it in action?"
+              text="These photos show the real system. Feature and module pages explain how scanning, storage and access work behind them."
               actions={[
-                { to: "/features", label: "Explore features", icon: "bi-stars" },
-                { to: "/contact", label: "Talk to the team", variant: "ghost", icon: "bi-envelope" },
+                { to: "/features", label: "See features", icon: "bi-stars" },
+                { to: "/contact", label: "Talk to us", variant: "ghost", icon: "bi-envelope" },
               ]}
             />
           </Reveal>
@@ -396,7 +396,7 @@ export default function Gallery() {
 
           <div className="lightbox__foot">
             <p style={{ margin: "0 0 4px" }}>{activeItem.caption}</p>
-            {activeIndex + 1} / {photos.length} · Use arrow keys to navigate, Esc to close
+            {activeIndex + 1} / {photos.length} · Arrow keys to move · Esc to close
           </div>
         </div>
       )}

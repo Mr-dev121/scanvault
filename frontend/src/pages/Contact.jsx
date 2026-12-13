@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { sendContactMessage } from "../services/api.js";
+import "./Contact.css";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -16,15 +17,15 @@ const emptyForm = {
   name: "",
   email: "",
   phone: "",
-  subject: "General enquiry",
+  subject: "General question",
   message: "",
   website: "",
 };
 
 const subjects = [
-  "General enquiry",
-  "Documentation question",
-  "Module question",
+  "General question",
+  "Question about ScanVault",
+  "Question about a module",
   "Website feedback",
 ];
 
@@ -32,19 +33,19 @@ function validate(form) {
   const errors = {};
 
   if (form.name.trim().length < 2) {
-    errors.name = "Please enter your name (at least 2 characters).";
+    errors.name = "Please enter your name.";
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
-    errors.email = "Please enter a valid email address, for example name@example.com.";
+    errors.email = "Please enter a valid email, like name@example.com.";
   }
 
   if (!form.subject) {
-    errors.subject = "Please choose a subject.";
+    errors.subject = "Please pick a subject.";
   }
 
   if (form.message.trim().length < 20) {
-    errors.message = "Please write at least 20 characters so the team can respond usefully.";
+    errors.message = "Please write a little more (at least 20 characters).";
   }
 
   return errors;
@@ -141,7 +142,7 @@ export default function Contact() {
       setErrors(nextErrors);
       setStatus({
         type: "error",
-        text: "The form was not submitted. Please fix the highlighted fields and try again.",
+        text: "Please fix the highlighted fields and try again.",
       });
       return;
     }
@@ -169,14 +170,14 @@ export default function Contact() {
         setErrors(error.fieldErrors);
         setStatus({
           type: "error",
-          text: error.message || "Your message could not be sent. Please try again in a moment.",
+          text: error.message || "Couldn't send your message. Please try again in a moment.",
         });
         return;
       }
 
       setStatus({
         type: "error",
-        text: "The message could not be sent because the site server is not reachable. Please try again in a moment.",
+        text: "Couldn't reach the server. Please try again in a moment — or email info@techstrota.com directly.",
       });
     } finally {
       setSubmitting(false);
@@ -189,10 +190,10 @@ export default function Contact() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Talk to the team behind ScanVault"
-        text="Questions about ScanVault, the role modules or the documentation? Send a message below and we will get back to you."
+        title="Talk to us — we're happy to help"
+        text="Questions about ScanVault, the modules or the guides? Send a message and we'll reply by email."
         breadcrumb={[{ label: "Contact" }]}
-        note="Your details are only used to reply to your enquiry"
+        note="We only use your details to reply to you."
       />
 
       <section className="section">
@@ -201,9 +202,9 @@ export default function Contact() {
             <Reveal>
               <div className="panel">
                 <SectionTitle
-                  eyebrow="Project enquiry"
+                  eyebrow="Write to us"
                   title="Send a message"
-                  text="Fields marked with an asterisk are required. We will reply to the email address you provide."
+                  text="Fields with * are needed. We'll reply to the email you give us."
                 />
 
                 <div className="form-vault">
@@ -231,7 +232,7 @@ export default function Contact() {
                           className={`form-control ${errors.name ? "is-invalid" : ""}`}
                           value={form.name}
                           onChange={handleChange}
-                          placeholder="Your full name"
+                          placeholder="Your name"
                           maxLength="120"
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? "name-error" : undefined}
@@ -316,7 +317,7 @@ export default function Contact() {
                           className={`form-control ${errors.message ? "is-invalid" : ""}`}
                           value={form.message}
                           onChange={handleChange}
-                          placeholder="Tell us what you would like to know…"
+                          placeholder="Tell us what you'd like to know…"
                           maxLength="5000"
                           aria-invalid={Boolean(errors.message)}
                           aria-describedby={errors.message ? "message-error" : undefined}
@@ -327,7 +328,7 @@ export default function Contact() {
                           </span>
                         )}
                         <span className="text-muted-vault" style={{ fontSize: "0.75rem" }}>
-                          {form.message.trim().length} characters · minimum 20
+                          {form.message.trim().length} characters · at least 20 needed
                         </span>
                       </div>
 
@@ -350,7 +351,7 @@ export default function Contact() {
                         {submitting ? "Sending…" : "Send message"}
                       </Button>
                       <span className="text-muted-vault" style={{ fontSize: "0.78rem" }}>
-                        We will get back to you by email.
+                        We'll reply to your email.
                       </span>
                     </div>
                   </form>
@@ -387,13 +388,13 @@ export default function Contact() {
               </svg>
             </div>
 
-            <p className="contact-success__eyebrow">Message received</p>
+            <p className="contact-success__eyebrow">Message sent</p>
             <h2 id="contact-success-title">
               Thank you{receiptFirstName ? `, ${receiptFirstName}` : ""}!
             </h2>
             <p className="contact-success__lead" id="contact-success-description">
-              Your message is safely with the ScanVault team. We will reply to{" "}
-              <strong>{receipt?.email || "the email you provided"}</strong>.
+              Your message is with the ScanVault team. We'll reply to{" "}
+              <strong>{receipt?.email || "the email you gave us"}</strong>.
             </p>
 
             <dl className="contact-success__details">
@@ -417,7 +418,7 @@ export default function Contact() {
               )}
               <div>
                 <dt>Subject</dt>
-                <dd>{receipt?.subject || "General enquiry"}</dd>
+                <dd>{receipt?.subject || "General question"}</dd>
               </div>
               <div>
                 <dt>Sent</dt>
@@ -433,7 +434,7 @@ export default function Contact() {
             <div className="contact-success__progress" aria-hidden="true">
               <span />
             </div>
-            <p className="contact-success__hint">This confirmation closes automatically in 8 seconds.</p>
+            <p className="contact-success__hint">This popup closes itself in 8 seconds.</p>
           </div>
         </div>
       )}

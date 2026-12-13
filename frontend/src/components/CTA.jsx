@@ -2,13 +2,13 @@ import Button from "./Button.jsx";
 
 export default function CTA({
   eyebrow = "Ready when you are",
-  title = "Explore the complete ScanVault experience",
-  text = "Browse the product pages, open each role workspace, and review the real portal screenshots that back up the story.",
+  title = "See ScanVault in action",
+  text = "Browse the features, meet each role, and check real screenshots — no stock photos, no fluff.",
   actions = [
-    { to: "/features", label: "Explore features", icon: "bi-grid" },
-    { to: "/modules", label: "View modules", variant: "ghost", icon: "bi-layers" },
+    { to: "/features", label: "See features", icon: "bi-grid" },
+    { to: "/modules", label: "Meet the modules", variant: "ghost", icon: "bi-layers" },
   ],
-  meta = ["12 focused routes", "3 role workspaces", "Honest demo labelling"],
+  meta = ["9 simple features", "3 access levels", "Real screenshots only"],
 }) {
   return (
     <div className="cta-panel">

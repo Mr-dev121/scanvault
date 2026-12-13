@@ -10,42 +10,42 @@ import { publicAsset } from "../utils/helpers.js";
 const dashboardSections = [
   {
     icon: "bi-speedometer2",
-    title: "Used versus remaining capacity",
-    text: "A clear summary compares consumed capacity with what is left, so the state of a workspace is visible before any table is read.",
+    title: "Used vs. left",
+    text: "One clear view of used capacity and what's still available — no table-reading needed.",
   },
   {
     icon: "bi-table",
-    title: "Manager usage list",
-    text: "Every manager appears with a maximum limit, used count and remaining count in a searchable table.",
+    title: "Manager list",
+    text: "Every manager with their limit, used spots and spots left — searchable.",
   },
   {
     icon: "bi-person-plus",
     title: "Create users",
-    text: "A single form creates a manager or a user, with role, password and max limit validated on the server.",
+    text: "One form makes a manager or a user, with checks on role, password and limit.",
   },
   {
     icon: "bi-images",
     title: "Photo explorer",
-    text: "Per-user cards lead into the folder tree, where uploaded media can be inspected and downloaded.",
+    text: "Tap a user card to open their folders, view files and download.",
   },
   {
     icon: "bi-shield-lock",
     title: "Permissions",
-    text: "Delete permissions and backup actions are separated from ordinary browsing to reduce accidental data loss.",
+    text: "Delete and backup actions stay separate from browsing, to prevent accidents.",
   },
   {
     icon: "bi-diagram-3",
-    title: "Tenant assignment",
-    text: "Existing accounts can be assigned to a company without recreating the user or losing their uploads.",
+    title: "Move users between companies",
+    text: "Assign an existing account to a company — no recreating, no lost files.",
   },
 ];
 
 const activityRows = [
-  { event: "Manager created", detail: "exmanager1 · max limit 4", time: "09:30" },
-  { event: "User account created", detail: "field.ops · role user", time: "09:12" },
+  { event: "Manager created", detail: "exmanager1 · limit 4", time: "09:30" },
+  { event: "User account created", detail: "field.ops · role: user", time: "09:12" },
   { event: "Photos uploaded", detail: "3 files · Site A · Foundation", time: "08:55" },
-  { event: "Password rejected", detail: "Validation blocked weak password", time: "08:40" },
-  { event: "Company assignment", detail: "user assigned to company", time: "Yesterday" },
+  { event: "Weak password blocked", detail: "Password too weak — rejected", time: "08:40" },
+  { event: "User moved to company", detail: "Account reassigned", time: "Yesterday" },
 ];
 
 export default function AdminDashboardFeatures() {
@@ -64,8 +64,8 @@ export default function AdminDashboardFeatures() {
     <>
       <PageHero
         eyebrow="Admin dashboard"
-        title="A control centre that tells you where capacity went"
-        text="The Filament dashboard is the first screen an admin sees after login: usage totals, the manager table and direct actions for creating accounts."
+        title="Your control centre at a glance"
+        text="The first screen after admin sign-in: totals, the manager table, and one-tap account creation."
         breadcrumb={[
           { label: "Features", to: "/features" },
           { label: "Admin Dashboard" },
@@ -78,16 +78,16 @@ export default function AdminDashboardFeatures() {
           <div className="split split--wide-right">
             <Reveal>
               <SectionTitle
-                eyebrow="Dashboard overview"
-                title="A clear summary, no guesswork"
-                text="The dashboard answers three questions immediately: how many people are in the workspace, how much storage they use, and whether any manager has run out of allowance."
+                eyebrow="Overview"
+                title="Three answers, instantly"
+                text="How many people? How much storage? Has any manager hit their limit? The dashboard answers all three at a glance."
               />
               <ul className="check-list">
-                <li>Total users and managers inside the company boundary.</li>
-                <li>Documents uploaded, grouped by manager and by user.</li>
-                <li>Storage used versus the assigned allowance.</li>
-                <li>Recent activity that affects capacity.</li>
-                <li>Direct links to user management and reports.</li>
+                <li>All users and managers in your company.</li>
+                <li>Documents uploaded, by manager and by user.</li>
+                <li>Storage used vs. your allowance.</li>
+                <li>Recent changes that affect limits.</li>
+                <li>Quick links to people and reports.</li>
               </ul>
               <div className="chip-row mt-32">
                 <span className="chip chip--demo">
@@ -107,7 +107,7 @@ export default function AdminDashboardFeatures() {
                 />
               </figure>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                Real capture from the Filament portal. More screens are in the{" "}
+                Real screenshot from the dashboard. More screens in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
@@ -119,9 +119,9 @@ export default function AdminDashboardFeatures() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Key metrics"
-              title="What the dashboard is measuring"
-              text="Each figure is scoped to the admin's own company. The super admin is the only role with a wider view."
+              eyebrow="Key numbers"
+              title="What the dashboard measures"
+              text="Every number belongs to your company only. (The super admin is the only role who sees more.)"
               center
             />
           </Reveal>
@@ -129,11 +129,11 @@ export default function AdminDashboardFeatures() {
           <Reveal className="stat-band">
             <div className="stat-band__item">
               <div className="stat-band__value">24</div>
-              <div className="stat-band__label">Total users in the company</div>
+              <div className="stat-band__label">People in the company</div>
             </div>
             <div className="stat-band__item">
               <div className="stat-band__value">06</div>
-              <div className="stat-band__label">Managers provisioned</div>
+              <div className="stat-band__label">Managers added</div>
             </div>
             <div className="stat-band__item">
               <div className="stat-band__value">1,284</div>
@@ -141,11 +141,11 @@ export default function AdminDashboardFeatures() {
             </div>
             <div className="stat-band__item">
               <div className="stat-band__value">68%</div>
-              <div className="stat-band__label">Storage allowance used</div>
+              <div className="stat-band__label">Storage used</div>
             </div>
           </Reveal>
           <p className="text-muted-vault center" style={{ fontSize: "0.78rem", marginTop: "14px" }}>
-            Demonstration figures. The live portal calculates these from real records.
+            Demo numbers — the live dashboard calculates these from real records.
           </p>
         </div>
       </section>
@@ -155,20 +155,19 @@ export default function AdminDashboardFeatures() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Capacity guardrail"
-                title="Try the limit that blocks account creation"
-                text="The real portal refuses to create a user once the available limit is zero. This interactive panel reproduces that rule with local state only."
+                eyebrow="Try it: the limit demo"
+                title="Hit the limit. See what happens."
+                text="The real portal refuses new users at zero slots left. Try it here — safely, with pretend data."
               />
               <p>
-                Move the slider to change the maximum allowance, then simulate creating accounts. When
-                the allowance is exhausted, the primary action is disabled and the dashboard explains
-                why — exactly the behaviour visible in the “limit reached” screenshot.
+                Drag the slider to change the maximum, then add pretend users. At zero slots the
+                button disables itself and explains why — just like the real "limit reached"
+                screen.
               </p>
               <div className="demo-note">
                 <i className="bi bi-laptop" aria-hidden="true" />
                 <p>
-                  Front-end demonstration. Nothing is written to a database and no real account is
-                  created.
+                  Just a demo in your browser — nothing is saved and no real account is created.
                 </p>
               </div>
             </Reveal>
@@ -177,7 +176,7 @@ export default function AdminDashboardFeatures() {
               <div className="demo-control">
                 <div className="demo-control__row">
                   <label htmlFor="limit-range" style={{ fontSize: "0.82rem", fontWeight: 600, color: "#fff" }}>
-                    Maximum user limit
+                    Maximum users
                   </label>
                   <span className="demo-control__value">{limit}</span>
                 </div>
@@ -211,8 +210,8 @@ export default function AdminDashboardFeatures() {
                   <i className={`bi ${blocked ? "bi-exclamation-triangle" : "bi-check-circle"}`} aria-hidden="true" />
                   <span>
                     {blocked
-                      ? "Limit reached. Cannot create more users. Contact the super admin to increase the allowance."
-                      : `${available} account slot${available === 1 ? "" : "s"} still available in this workspace.`}
+                      ? "Limit reached — no more users can be created. Ask the super admin for more slots."
+                      : `${available} slot${available === 1 ? "" : "s"} still available.`}
                   </span>
                 </div>
 
@@ -223,7 +222,7 @@ export default function AdminDashboardFeatures() {
                     disabled={blocked}
                     onClick={() => setCreated((current) => Math.min(current + 1, limit))}
                   >
-                    Simulate create user
+                    Add a user (demo)
                   </Button>
                   <Button
                     size="sm"
@@ -248,8 +247,8 @@ export default function AdminDashboardFeatures() {
           <Reveal>
             <SectionTitle
               eyebrow="Dashboard sections"
-              title="Everything reachable from the sidebar"
-              text="The Filament sidebar groups admin work into users, photos, folder management and maintenance actions."
+              title="Everything in the sidebar"
+              text="Users, photos, folders and maintenance — grouped neatly in the left menu."
               center
             />
           </Reveal>
@@ -275,15 +274,15 @@ export default function AdminDashboardFeatures() {
             <Reveal>
               <SectionTitle
                 eyebrow="Recent activity"
-                title="A record of changes, not a live feed of everything"
-                text="Activity entries focus on account changes and uploads, because those are the events that affect capacity and audit expectations."
+                title="Important changes, logged"
+                text="Account changes and uploads are recorded here, because those are the events that affect limits and audits."
               />
               <p>
-                The dashboard also carries a system status area for storage and queue health. On this
-                website, status values are illustrative; they are not connected to the production portal.
+                The dashboard also shows system health (storage, backups). On this website those
+                values are just for show — they're not connected to the live portal.
               </p>
               <Button to="/modules/admin" variant="outline" iconRight="bi-arrow-right" className="mt-32">
-                Continue to the admin module
+                Meet the admin module
               </Button>
             </Reveal>
 
@@ -314,11 +313,11 @@ export default function AdminDashboardFeatures() {
                   </table>
                 </div>
 
-                <h3 style={{ fontSize: "0.95rem", marginTop: "26px" }}>System status</h3>
+                <h3 style={{ fontSize: "0.95rem", marginTop: "26px" }}>System health</h3>
                 {[
-                  { label: "Document storage", value: "68% used" },
-                  { label: "Monthly upload quota", value: "42% used" },
-                  { label: "Backup coverage", value: "91% covered" },
+                  { label: "File storage", value: "68% used" },
+                  { label: "Monthly uploads", value: "42% used" },
+                  { label: "Backups done", value: "91% covered" },
                 ].map((item) => (
                   <div className="settings-row" key={item.label}>
                     <span>{item.label}</span>
@@ -335,11 +334,11 @@ export default function AdminDashboardFeatures() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="The dashboard is only half of the admin story"
-              text="The admin module page covers responsibilities, role access, tenant isolation and the overall system workflow."
+              title="The dashboard is only half the story"
+              text="The admin module page covers the full job: access rules, company separation and the complete workflow."
               actions={[
                 { to: "/modules/admin", label: "Open admin module", icon: "bi-buildings" },
-                { to: "/gallery", label: "Real portal screenshots", variant: "ghost", icon: "bi-images" },
+                { to: "/gallery", label: "Real dashboard photos", variant: "ghost", icon: "bi-images" },
               ]}
             />
           </Reveal>

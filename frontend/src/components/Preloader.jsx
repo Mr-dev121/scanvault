@@ -5,8 +5,8 @@ export default function Preloader() {
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHidden(true), 1200); // show for 1.2s
-    const removeTimer = setTimeout(() => setRemoved(true), 1900); // after fade-out
+    const timer = setTimeout(() => setHidden(true), 600); // brief brand flash, then lift
+    const removeTimer = setTimeout(() => setRemoved(true), 1300); // after fade-out
     return () => {
       clearTimeout(timer);
       clearTimeout(removeTimer);

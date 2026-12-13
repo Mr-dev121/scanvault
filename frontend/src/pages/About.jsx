@@ -9,123 +9,123 @@ import Reveal from "../components/Reveal.jsx";
 // (there is no separate aboutMessage.jsx).
 const objectives = [
   {
-    title: "Make your documents digital",
-    text: "Capture paper documents with a phone camera and keep them in one central place, so no invoice or signed handover is lost when a device or an employee leaves.",
+    title: "Turn paper into digital files",
+    text: "Take a photo of any paper document and keep it in one safe place. Bills, signed forms and handovers are never lost when a phone or team member leaves.",
   },
   {
-    title: "Organise everything in folders",
-    text: "Every scan is saved into a company, manager and user folder that mirrors how the team really works, instead of being scattered across personal phone galleries.",
+    title: "Everything in its place",
+    text: "Every scan goes into a folder — company, team, user — so files are easy to find and never scattered across personal phones.",
   },
   {
-    title: "Keep each company private",
-    text: "Role-based access and company isolation mean each person sees only the documents they are allowed to see, and one organisation can never read another's files.",
+    title: "Private for every company",
+    text: "Each person sees only the files they are allowed to see. One company can never open another company's documents.",
   },
 ];
 
 const inScope = [
-  "Flutter mobile capture, folder navigation and upload confirmation.",
-  "Laravel Filament portal with admin and manager dashboards.",
-  "Role-based access control with company-level isolation.",
-  "Capacity guardrails and per-manager usage reporting.",
-  "This React showcase website with documentation and presentation assets.",
-  "Android app published and available on Google Play.",
+  "Phone app: scan, folders, search and upload.",
+  "Online dashboards for admins and managers.",
+  "Safe access: users, managers and admins each see only their work.",
+  "User limits and usage reports for every manager.",
+  "This website, with guides and presentation files.",
+  "Android app live on Google Play.",
 ];
 
 const outOfScope = [
-  "OCR text extraction from scanned pages.",
-  "Real payment, billing or subscription handling.",
-  "Production email delivery from this website's contact form.",
-  "Native desktop or offline-first synchronisation.",
+  "No automatic text reading (OCR) from scanned pages yet.",
+  "No payments or subscriptions inside ScanVault.",
+  "No desktop app — phone and web only.",
+  "No offline mode yet.",
 ];
 
 const stackRows = [
   {
-    layer: "Mobile application",
+    layer: "Phone app",
     tech: "Flutter (Dart)",
-    why: "One Flutter codebase drives the Android build, with direct access to camera and file storage.",
+    why: "One app code that works on Android phones, with easy access to the camera and files.",
   },
   {
     layer: "Web portal",
     tech: "Laravel + Filament",
-    why: "Filament generates admin resources, tables and forms quickly while keeping Laravel policies in control.",
+    why: "Builds the admin and manager dashboards quickly, with strong safety checks.",
   },
   {
     layer: "Database",
     tech: "MySQL",
-    why: "Relational structure fits users, companies, folders and document ownership cleanly.",
+    why: "Keeps users, companies, folders and files neatly organised.",
   },
   {
-    layer: "API",
+    layer: "Connection",
     tech: "Laravel REST API",
-    why: "The mobile app talks to the same domain logic the portal uses, through JSON endpoints.",
+    why: "The phone app and the dashboards talk to the same safe system.",
   },
   {
-    layer: "Authentication",
+    layer: "Safe sign-in",
     tech: "Laravel Sanctum",
-    why: "Issues tokens for the app and session guards for the portal without a separate auth service.",
+    why: "Safe sign-in for the app and the dashboards.",
   },
   {
     layer: "File storage",
     tech: "Laravel storage drivers",
-    why: "Uploaded media lives behind scoped URLs rather than public directories.",
+    why: "Uploaded files are kept private — only the right people can open them.",
   },
   {
-    layer: "Showcase website",
+    layer: "This website",
     tech: "React + Vite + Bootstrap 5",
-    why: "A fast static marketing site with real routing, separate from the Laravel deployment.",
+    why: "A fast showcase website, separate from the main ScanVault system.",
   },
 ];
 
 const references = [
   {
-    label: "ScanVault production portal (techstrota.cloud)",
+    label: "ScanVault live system (techstrota.cloud)",
     href: "https://techstrota.cloud",
-    note: "Live Laravel Filament deployment referenced by the project brief.",
+    note: "The live ScanVault system.",
   },
   {
-    label: "Flutter documentation",
+    label: "Flutter guide",
     href: "https://docs.flutter.dev",
-    note: "Framework reference for the mobile application.",
+    note: "Guide for building the phone app.",
   },
   {
-    label: "Laravel documentation",
+    label: "Laravel guide",
     href: "https://laravel.com/docs",
-    note: "Framework reference for the API and portal.",
+    note: "Guide for the online system.",
   },
   {
-    label: "Filament documentation",
+    label: "Filament guide",
     href: "https://filamentphp.com/docs",
-    note: "Admin panel resources, forms and tables.",
+    note: "Guide for the admin dashboards.",
   },
   {
     label: "Laravel Sanctum",
     href: "https://laravel.com/docs/sanctum",
-    note: "Token authentication used by the mobile app.",
+    note: "How safe sign-in works in the app.",
   },
   {
-    label: "MySQL reference manual",
+    label: "MySQL guide",
     href: "https://dev.mysql.com/doc",
-    note: "Relational database engine.",
+    note: "The database that stores everything.",
   },
   {
-    label: "React documentation",
+    label: "React guide",
     href: "https://react.dev",
-    note: "Library used for this showcase website.",
+    note: "Used to build this website.",
   },
   {
     label: "Vite guide",
     href: "https://vite.dev/guide",
-    note: "Development server and production build tool.",
+    note: "Builds this website fast.",
   },
   {
-    label: "Bootstrap 5 documentation",
+    label: "Bootstrap 5 guide",
     href: "https://getbootstrap.com/docs/5.3",
-    note: "Responsive grid and base components.",
+    note: "Helps make the website look good on phones.",
   },
   {
-    label: "Netlify documentation",
+    label: "Netlify guide",
     href: "https://docs.netlify.com",
-    note: "Static hosting and SPA redirect configuration.",
+    note: "Hosts this showcase website.",
   },
 ];
 
@@ -133,11 +133,11 @@ export default function About() {
   return (
     <>
       <PageHero
-        eyebrow="About the project"
-        title="A document vault for teams that still work on paper"
-        text="ScanVault is a hybrid solution combining a mobile application and a web dashboard for structured, secure and scalable image management. This page explains why it exists and how it is built."
+        eyebrow="Why we built it"
+        title="Paper documents, in one safe place"
+        text="ScanVault pairs a phone scanner with an online dashboard — simple folders, clear access, and everything backed up in the cloud. Here's why it exists and how it's built."
         breadcrumb={[{ label: "About" }]}
-        note="ScanVault is developed and operated by Techstrota."
+        note="Made and run by Techstrota."
       />
 
       <section className="section">
@@ -145,24 +145,22 @@ export default function About() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Project background"
-                title="Captured documents were leaving no usable record"
-                text="Site teams, field staff and office coordinators often photograph documents on personal phones. The image exists, but the structure does not."
+                eyebrow="The problem"
+                title="Photos on phones are not a system"
+                text="Site teams snap photos of documents on personal phones. The photo exists — but there's no order, and no control."
               />
               <p>
-                A scanned invoice might sit in one person's gallery, a signed handover in another
-                person's chat thread, and the office copy in a shared drive nobody updates. When a
-                client asks for proof, someone has to search three devices. When a staff member leaves,
-                their folder leaves with them.
+                One bill sits in someone's gallery. A signed form hides in a chat thread. The
+                office copy lives in a shared drive nobody updates. When a client asks for proof,
+                someone hunts through three phones. And when a team member leaves, their files
+                leave with them.
               </p>
               <p>
-                ScanVault was designed to move that capture into a controlled structure: a folder
-                hierarchy that mirrors the organisation, a central store that survives device changes,
-                and role boundaries that decide who may see which document.
+                ScanVault replaces all that with one tidy vault: folders that match how your team
+                works, storage that survives phone changes, and clear rules for who can see what.
               </p>
               <div className="quote-block">
-                “Structured, secure and scalable image management — with the mobile app for capture and
-                the dashboard for control.”
+                “Scan from your phone. Control everything from the dashboard.”
               </div>
             </Reveal>
 
@@ -172,24 +170,24 @@ export default function About() {
                 <div className="stat-band" style={{ background: "rgba(148,178,214,.14)", border: 0 }}>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">380K+</div>
-                    <div className="stat-band__label">Images managed on the platform</div>
+                    <div className="stat-band__label">Files managed</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">99.9%</div>
-                    <div className="stat-band__label">Target uptime</div>
+                    <div className="stat-band__label">Uptime target</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">3</div>
-                    <div className="stat-band__label">Access tiers</div>
+                    <div className="stat-band__label">Access levels</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">100%</div>
-                    <div className="stat-band__label">Tenant isolation target</div>
+                    <div className="stat-band__label">Company privacy goal</div>
                   </div>
                 </div>
                 <p style={{ fontSize: "0.82rem", margin: "18px 0 0" }}>
-                  Figures come from the ScanVault product brief. They describe the live platform, not
-                  traffic measured by this website.
+                  Numbers from the ScanVault product plan — they describe the live system, not
+                  traffic on this website.
                 </p>
               </div>
             </Reveal>
@@ -202,40 +200,40 @@ export default function About() {
           <div className="grid-2">
             <Reveal>
               <div className="panel">
-                <span className="eyebrow">Problem statement</span>
-                <h3>Unstructured capture creates three real risks</h3>
+                <span className="eyebrow">The problem</span>
+                <h3>Messy scans cause 3 real risks</h3>
                 <ul className="check-list" style={{ marginTop: "16px" }}>
                   <li>
-                    <strong>No central record.</strong> Documents live on individual devices and
-                    disappear when a device or employee leaves.
+                    <strong>Files get lost.</strong> Documents live on single phones and vanish
+                    when a device breaks or someone leaves.
                   </li>
                   <li>
-                    <strong>No access boundary.</strong> A shared gallery link gives a whole folder to
-                    anyone who receives it.
+                    <strong>Anyone can see them.</strong> One shared gallery link hands your
+                    whole folder to whoever taps it.
                   </li>
                   <li>
-                    <strong>No reporting.</strong> Nobody can state how many documents a team captured,
-                    or which folders are being used.
+                    <strong>No one knows the totals.</strong> Nobody can say how many documents
+                    a team scanned — or which folders are active.
                   </li>
                 </ul>
               </div>
             </Reveal>
             <Reveal delay={90}>
               <div className="panel">
-                <span className="eyebrow">Proposed solution</span>
-                <h3>A vault with a hierarchy and a role model</h3>
+                <span className="eyebrow">The fix</span>
+                <h3>One tidy vault, clear roles</h3>
                 <ul className="check-list" style={{ marginTop: "16px" }}>
                   <li>
-                    <strong>Capture in context.</strong> The app saves every document into a chosen
-                    folder before it uploads.
+                    <strong>Scan into place.</strong> Every document is saved to a folder
+                    before it uploads — nothing floats around.
                   </li>
                   <li>
-                    <strong>Own the boundary.</strong> Admins, managers and users each receive a scoped
-                    view of the same data.
+                    <strong>Clear boundaries.</strong> Admins, managers and users each see
+                    only their own work.
                   </li>
                   <li>
-                    <strong>Measure the workspace.</strong> Dashboards report users, photos and capacity
-                    usage per manager.
+                    <strong>Know your numbers.</strong> Dashboards show users, photos and
+                    storage use for every manager.
                   </li>
                 </ul>
               </div>
@@ -248,9 +246,9 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Project objectives"
-              title="What the project set out to achieve"
-              text="Three clear messages guided the design of ScanVault: capture, organise and protect."
+              eyebrow="Our 3 goals"
+              title="What ScanVault set out to do"
+              text="Capture easily. Organise neatly. Protect everyone's files."
               center
             />
           </Reveal>
@@ -287,9 +285,9 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Project scope"
-              title="What is included, and what is honestly not"
-              text="A clear scope protects the project during evaluation: everything listed on the left is part of the build, everything on the right is future work."
+              eyebrow="What is included"
+              title="What is ready — and what is not yet"
+              text="No surprises: the left list is built and working. The right list is work for the future."
             />
           </Reveal>
 
@@ -299,7 +297,7 @@ export default function About() {
               <Reveal className="h-100">
                 <div className="panel h-100">
                   <h3 style={{ color: "var(--teal)" }}>
-                    <i className="bi bi-check2-circle" aria-hidden="true" /> In scope
+                    <i className="bi bi-check2-circle" aria-hidden="true" /> Ready now
                   </h3>
                   <ul className="check-list list-unstyled">
                     {inScope.map((item) => (
@@ -313,7 +311,7 @@ export default function About() {
               <Reveal delay={80} className="h-100">
                 <div className="panel h-100">
                   <h3 style={{ color: "var(--muted)" }}>
-                    <i className="bi bi-circle" aria-hidden="true" /> Out of scope
+                    <i className="bi bi-circle" aria-hidden="true" /> Not yet
                   </h3>
                   <ul className="check-list list-unstyled">
                     {outOfScope.map((item) => (
@@ -321,7 +319,7 @@ export default function About() {
                     ))}
                   </ul>
                   <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: 0 }}>
-                    These items are intentionally excluded. The website never pretends they exist.
+                    We only list here what is truly not built yet.
                   </p>
                 </div>
               </Reveal>
@@ -334,9 +332,9 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Technology stack"
-              title="Each layer has a job, and a reason"
-              text="The live platform and this showcase website are separate builds. Both are listed so the distinction stays clear."
+              eyebrow="How it is built"
+              title="Simple tools, each with one job"
+              text="The live ScanVault system and this website are two separate builds. The table shows both."
             />
           </Reveal>
 
@@ -372,25 +370,25 @@ export default function About() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="How this site is built"
-                title="One design system, one source of truth"
-                text="Every page shares the same header, footer, buttons, cards and content data. Nothing is copied per section, so a change to the theme reaches the whole site."
+                eyebrow="How this site works"
+                title="One design, everywhere"
+                text="Every page shares the same header, footer, buttons and content — so one small change updates the whole site at once."
               />
               <ul className="check-list">
-                <li>React pages mounted by a single router in <code>src/App.jsx</code>.</li>
-                <li>Content data for features, modules, gallery and FAQ in <code>src/data</code>.</li>
-                <li>Shared components in <code>src/components</code>.</li>
-                <li>One dark ScanVault theme in <code>src/styles</code>.</li>
+                <li>All pages connected by one simple router in <code>src/App.jsx</code>.</li>
+                <li>Features, modules, gallery and FAQ text in one place: <code>src/data</code>.</li>
+                <li>Shared building blocks in <code>src/components</code>.</li>
+                <li>One dark theme for the whole site in <code>src/styles</code>.</li>
               </ul>
             </Reveal>
             <Reveal variant="right" delay={90}>
               <div className="panel panel--navy">
-                <h3>Visitors can</h3>
+                <h3>You can</h3>
                 <ul className="check-list">
-                  <li>Explore every product role and workflow.</li>
-                  <li>Filter sample documents and browse the gallery.</li>
-                  <li>Simulate capacity limits in the live portal demo.</li>
-                  <li>Read the full documentation from the project.</li>
+                  <li>Meet every role and see how they connect.</li>
+                  <li>Try sample documents and browse real photos.</li>
+                  <li>Play with the user-limit demo.</li>
+                  <li>Read the full project guides.</li>
                 </ul>
               </div>
             </Reveal>
@@ -402,9 +400,9 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="References & sources"
-              title="Where the technical information comes from"
-              text="Only the production portal URL comes from the project reference file. The rest are official technology documentation used to build the platform."
+              eyebrow="Sources"
+              title="Where the information comes from"
+              text="The first link is the live ScanVault system. The other links are the official guides for the tools we used."
             />
           </Reveal>
 
@@ -435,8 +433,7 @@ export default function About() {
             ))}
           </div>
           <p className="text-muted-vault mt-32" style={{ fontSize: "0.82rem" }}>
-            The source URL list is also maintained in <code>docs/reference-sources.md</code> and in the
-            original <code>image/text.txt</code> reference file.
+            Full source list lives in <code>docs/reference-sources.md</code>.
           </p>
         </div>
       </section>
@@ -445,17 +442,17 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Now see how those decisions look in the product"
-              text="The features and module pages translate this background into screens, roles and workflows."
+              title="Now see it in the product"
+              text="Features and module pages turn this story into real screens — tap through and see for yourself."
               actions={[
-                { to: "/features", label: "Explore features", icon: "bi-grid" },
-                { to: "/modules", label: "Open modules", variant: "ghost", icon: "bi-layers" },
+                { to: "/features", label: "See features", icon: "bi-grid" },
+                { to: "/modules", label: "Meet the modules", variant: "ghost", icon: "bi-layers" },
               ]}
             />
           </Reveal>
           <div className="center mt-44">
             <Button to="/contact" variant="outline" icon="bi-envelope">
-              Ask the team a question
+              Ask us anything
             </Button>
           </div>
         </div>

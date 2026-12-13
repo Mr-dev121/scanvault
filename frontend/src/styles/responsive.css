@@ -2,13 +2,6 @@
    ScanVault — responsive layout rules
    ============================================================ */
 
-@media (max-width: 1280px) {
-  .hero-visual__card--one,
-  .hero-visual__card--three {
-    left: 0;
-  }
-}
-
 @media (max-width: 1180px) {
   :root {
     --container: 1040px;
@@ -23,10 +16,6 @@
     width: 330px;
   }
 
-  .hero-visual__dash {
-    right: -2%;
-    width: 340px;
-  }
 }
 
 @media (max-width: 1080px) {
@@ -77,30 +66,6 @@
     padding: 22px 0 46px;
   }
 
-  .hero-stage::after {
-    width: min(400px, 96%);
-  }
-
-  .hero-float {
-    display: none;
-  }
-
-  /* Tablet: keep the mark in the empty top-right corner of the stacked hero */
-  .hero__watermark {
-    display: block;
-    top: calc(var(--header-height) + 12px);
-    right: 0;
-    bottom: auto;
-    left: auto;
-    width: min(34vw, 260px);
-    transform: none;
-    opacity: 0.2;
-    -webkit-mask-image: radial-gradient(72% 72% at 50% 50%, #000 34%, transparent 86%);
-    mask-image: radial-gradient(72% 72% at 50% 50%, #000 34%, transparent 86%);
-    filter: drop-shadow(0 0 26px rgba(245, 176, 46, 0.14));
-    animation: none;
-  }
-
   .hero-visual__phone {
     perspective: 1100px;
     transform: none;
@@ -113,17 +78,6 @@
 
   .hero-phone {
     width: min(240px, 74vw);
-  }
-
-  .hero-visual__dash {
-    position: static;
-    width: 100%;
-    max-width: 560px;
-    transform: none;
-  }
-
-  .hero-visual__card {
-    display: none;
   }
 
   .split,
@@ -261,19 +215,6 @@
     font-size: 0.98rem;
   }
 
-  /* Phone: the mark becomes a static backdrop behind the top of the device */
-  .hero__watermark {
-    top: auto;
-    bottom: 43%;
-    left: 50%;
-    right: auto;
-    width: min(68vw, 300px);
-    transform: translateX(-50%);
-    opacity: 0.24;
-    -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 34%, transparent 86%);
-    mask-image: radial-gradient(70% 70% at 50% 50%, #000 34%, transparent 86%);
-  }
-
   .device {
     --device-radius: 36px;
     --device-bezel: 7px;
@@ -307,12 +248,34 @@
 
   .footer-bottom {
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
 
+  .footer-bottom__links {
+    justify-content: center;
+  }
+
+  /* Social icons stay visible on mobile — big, easy-to-tap targets */
   .footer-contact__social {
-    display: none;
+    display: flex;
+    margin-top: 18px;
+  }
+
+  .footer-contact__social .social-link {
+    width: 44px;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .footer-col li a {
+    display: inline-block;
+    padding-block: 5px;
+  }
+
+  .footer-col a:hover {
+    padding-left: 0;
   }
 
 
@@ -397,12 +360,6 @@
     height: 46px;
   }
 
-  .hero__watermark {
-    bottom: 43%;
-    width: min(74vw, 280px);
-    opacity: 0.24;
-  }
-
   .device {
     --device-radius: 34px;
     --device-bezel: 7px;
@@ -420,20 +377,6 @@
   .cta-panel .btn-row .btn-vault {
     width: auto;
     flex: 1 1 100%;
-  }
-
-  .hero__trust {
-    gap: 8px 18px;
-    font-size: 0.74rem;
-  }
-
-  .hero-metrics {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .hero-metric strong {
-    font-size: 1.25rem;
   }
 
   .section--surface .panel {
@@ -464,5 +407,20 @@
 
   .mobile-nav__footer {
     padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Short screens (most phones): keep the menu and social links usable. */
+@media (max-width: 767px) and (max-height: 780px) {
+  .mobile-nav__footer-text {
+    display: none;
+  }
+
+  .mobile-nav__footer {
+    gap: 8px;
+  }
+
+  .mobile-nav__social {
+    padding-top: 10px;
   }
 }
