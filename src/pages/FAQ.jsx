@@ -86,7 +86,7 @@ export default function FAQ() {
     <>
       <PageHero
         eyebrow="Questions"
-        title="Quick answers, no jargon"
+        title="Quick answers"
         text="What ScanVault does, how the 3 roles differ, and what's real vs demo on this site — in plain words."
         breadcrumb={[{ label: "FAQ" }]}
       />
@@ -105,14 +105,6 @@ export default function FAQ() {
                 and lets you try a few fun demos. The real app and dashboards live at
                 techstrota.cloud.
               </p>
-              <div className="demo-note">
-                <i className="bi bi-info-circle" aria-hidden="true" />
-                <p>
-                  Heads-up: this website doesn't scan documents or log you in. It shows real
-                  screenshots and simple demos that run in your browser. The contact form is the
-                  only thing that talks to a server.
-                </p>
-              </div>
               <div className="btn-row mt-32">
                 <Button to="/contact" icon="bi-chat-dots">Ask a question</Button>
                 <Button to="/about" variant="outline" iconRight="bi-arrow-right">

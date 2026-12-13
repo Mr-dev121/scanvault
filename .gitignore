@@ -35,3 +35,14 @@ dist-ssr
 # OS files
 Thumbs.db
 Desktop.ini
+
+# Docs / info files (keep local only, do not push)
+docs/
+doc/
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+*.xls
+*.xlsx
