@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { sendContactMessage } from "../services/api.js";
+import "./Contact.css";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -6,57 +8,24 @@ import Button from "../components/Button.jsx";
 
 /* ------------------------------------------------------------------
    CONTACT PAGE
-   The demo inbox helpers live here because only this page uses them.
+   Messages are posted to backend/api/contact.php and stored in database,
+   so they show up under "Contact" in the PHP admin panel. The request
+   lives in src/services/api.js: sendContactMessage().
 ------------------------------------------------------------------- */
 
-const MESSAGE_KEY = "scan-vault-demo-messages";
-
-function readDemoMessages() {
-  try {
-    const stored = window.localStorage.getItem(MESSAGE_KEY);
-    const parsed = stored ? JSON.parse(stored) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function saveDemoMessage(message) {
-  try {
-    const messages = readDemoMessages();
-    const next = [{ ...message, savedAt: new Date().toISOString() }, ...messages].slice(0, 5);
-    window.localStorage.setItem(MESSAGE_KEY, JSON.stringify(next));
-    return next;
-  } catch (error) {
-    return null;
-  }
-}
-
-function clearDemoMessages() {
-  try {
-    window.localStorage.removeItem(MESSAGE_KEY);
-  } catch (error) {
-    /* Storage can be blocked by browser privacy settings. */
-  }
-}
-
-function formatSavedDate(isoDate) {
-  if (!isoDate) return "";
-  return new Date(isoDate).toLocaleString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-const emptyForm = { name: "", email: "", subject: "General enquiry", message: "" };
+const emptyForm = {
+  name: "",
+  email: "",
+  phone: "",
+  subject: "General question",
+  message: "",
+  website: "",
+};
 
 const subjects = [
-  "General enquiry",
-  "Documentation question",
-  "Module question",
+  "General question",
+  "Question about ScanVault",
+  "Question about a module",
   "Website feedback",
 ];
 
@@ -64,43 +33,99 @@ function validate(form) {
   const errors = {};
 
   if (form.name.trim().length < 2) {
-    errors.name = "Please enter your name (at least 2 characters).";
+    errors.name = "Please enter your name.";
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
-    errors.email = "Please enter a valid email address, for example name@example.com.";
+    errors.email = "Please enter a valid email, like name@example.com.";
   }
 
   if (!form.subject) {
-    errors.subject = "Please choose a subject.";
+    errors.subject = "Please pick a subject.";
   }
 
   if (form.message.trim().length < 20) {
-    errors.message = "Please write at least 20 characters so the team can respond usefully.";
+    errors.message = "Please write a little more (at least 20 characters).";
   }
 
   return errors;
+}
+
+function formatReceiptDate(value) {
+  if (!value) {
+    return "Just now";
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return date.toLocaleString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 export default function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
-  const [messages, setMessages] = useState([]);
-  const [storageAvailable, setStorageAvailable] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [showThanks, setShowThanks] = useState(false);
+  const [receipt, setReceipt] = useState(null);
+  const thanksRef = useRef(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
-    const stored = readDemoMessages();
-    setMessages(stored);
-
-    try {
-      const probe = "__scan_vault_probe__";
-      window.localStorage.setItem(probe, "1");
-      window.localStorage.removeItem(probe);
-    } catch (error) {
-      setStorageAvailable(false);
+    if (!showThanks) {
+      return undefined;
     }
-  }, []);
+
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocusedElement = document.activeElement;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowThanks(false);
+        setReceipt(null);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const buttons = thanksRef.current?.querySelectorAll("button:not(:disabled)");
+        const firstButton = buttons?.[0];
+        const lastButton = buttons?.[buttons.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstButton) {
+          event.preventDefault();
+          lastButton?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastButton) {
+          event.preventDefault();
+          firstButton?.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    const timer = window.setTimeout(() => {
+      setShowThanks(false);
+      setReceipt(null);
+    }, 8000);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocusedElement?.focus();
+    };
+  }, [showThanks]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -109,67 +134,77 @@ export default function Contact() {
     setStatus(null);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const nextErrors = validate(form);
 
+    const nextErrors = validate(form);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setStatus({
         type: "error",
-        text: "The form was not submitted. Please fix the highlighted fields and try again.",
+        text: "Please fix the highlighted fields and try again.",
       });
       return;
     }
 
-    const saved = saveDemoMessage({
-      name: form.name.trim(),
-      email: form.email.trim(),
-      subject: form.subject,
-      message: form.message.trim(),
-    });
+    setSubmitting(true);
+    setStatus(null);
 
-    if (saved) {
-      setMessages(saved);
-      setStatus({
-        type: "success",
-        text: `Thanks, ${form.name.trim()}. This is a demonstration form with no backend: nothing was emailed to anyone. Your message was saved in this browser's localStorage only.`,
+    try {
+      const result = await sendContactMessage({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        subject: form.subject,
+        message: form.message.trim(),
+        website: form.website,
       });
+
       setForm(emptyForm);
       setErrors({});
-    } else {
+      setStatus(null);
+      setReceipt(result?.submission || null);
+      setShowThanks(true);
+    } catch (error) {
+      if (error?.fieldErrors && Object.keys(error.fieldErrors).length > 0) {
+        setErrors(error.fieldErrors);
+        setStatus({
+          type: "error",
+          text: error.message || "Couldn't send your message. Please try again in a moment.",
+        });
+        return;
+      }
+
       setStatus({
         type: "error",
-        text: "Your browser blocked local storage, so the demonstration message could not be saved. Nothing was sent.",
+        text: "Couldn't reach the server. Please try again in a moment — or email info@Techstrota.com directly.",
       });
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const handleClear = () => {
-    clearDemoMessages();
-    setMessages([]);
-    setStatus(null);
-  };
+  const receiptFirstName = receipt?.name ? receipt.name.trim().split(/\s+/)[0] : "";
 
   return (
     <>
       <PageHero
         eyebrow="Contact"
-        title="Talk to the team behind ScanVault"
-        text="Questions about ScanVault, the role modules or the documentation? Use the demonstration form below or review the project references."
+        title="Talk to us — we're happy to help"
+        text="Questions about ScanVault, the modules or the guides? Send a message and we'll reply by email."
         breadcrumb={[{ label: "Contact" }]}
-        note="Demo form · no backend, no email delivery"
+        note="We only use your details to reply to you."
       />
 
       <section className="section">
         <div className="container-vault">
-          <div className="grid-2" style={{ alignItems: "start" }}>
+          <div className="contact-form-wrap">
             <Reveal>
               <div className="panel">
                 <SectionTitle
-                  eyebrow="Project enquiry"
+                  eyebrow="Write to us"
                   title="Send a message"
-                  text="Fields marked with an asterisk are required. Validation runs entirely in your browser."
+                  text="Fields with * are needed. We'll reply to the email you give us."
                 />
 
                 <div className="form-vault">
@@ -197,7 +232,8 @@ export default function Contact() {
                           className={`form-control ${errors.name ? "is-invalid" : ""}`}
                           value={form.name}
                           onChange={handleChange}
-                          placeholder="Your full name"
+                          placeholder="Your name"
+                          maxLength="120"
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? "name-error" : undefined}
                           autoComplete="name"
@@ -219,6 +255,7 @@ export default function Contact() {
                           value={form.email}
                           onChange={handleChange}
                           placeholder="name@example.com"
+                          maxLength="180"
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? "email-error" : undefined}
                           autoComplete="email"
@@ -230,7 +267,29 @@ export default function Contact() {
                         )}
                       </div>
 
-                      <div className="col-12">
+                      <div className="col-md-6">
+                        <label htmlFor="phone">Phone (optional)</label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          className={`form-control ${errors.phone ? "is-invalid" : ""}`}
+                          value={form.phone}
+                          onChange={handleChange}
+                          placeholder="+91 90000 00000"
+                          maxLength="40"
+                          aria-invalid={Boolean(errors.phone)}
+                          aria-describedby={errors.phone ? "phone-error" : undefined}
+                          autoComplete="tel"
+                        />
+                        {errors.phone && (
+                          <span className="field-error" id="phone-error">
+                            {errors.phone}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="col-md-6">
                         <label htmlFor="subject">Subject *</label>
                         <select
                           id="subject"
@@ -258,7 +317,8 @@ export default function Contact() {
                           className={`form-control ${errors.message ? "is-invalid" : ""}`}
                           value={form.message}
                           onChange={handleChange}
-                          placeholder="Tell us what you would like to know…"
+                          placeholder="Tell us what you'd like to know…"
+                          maxLength="5000"
                           aria-invalid={Boolean(errors.message)}
                           aria-describedby={errors.message ? "message-error" : undefined}
                         />
@@ -268,163 +328,116 @@ export default function Contact() {
                           </span>
                         )}
                         <span className="text-muted-vault" style={{ fontSize: "0.75rem" }}>
-                          {form.message.trim().length} characters · minimum 20
+                          {form.message.trim().length} characters · at least 20 needed
                         </span>
+                      </div>
+
+                      <div className="col-12" aria-hidden="true" style={{ display: "none" }}>
+                        <label htmlFor="website">Website</label>
+                        <input
+                          type="text"
+                          id="website"
+                          name="website"
+                          value={form.website}
+                          onChange={handleChange}
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
                       </div>
                     </div>
 
                     <div className="btn-row" style={{ marginTop: "22px" }}>
-                      <Button type="submit" icon="bi-send">
-                        Save demonstration message
+                      <Button type="submit" icon="bi-send" disabled={submitting}>
+                        {submitting ? "Sending…" : "Send message"}
                       </Button>
                       <span className="text-muted-vault" style={{ fontSize: "0.78rem" }}>
-                        No data leaves this browser.
+                        We'll reply to your email.
                       </span>
                     </div>
                   </form>
                 </div>
-
-                <div className="demo-note" style={{ marginTop: "26px" }}>
-                  <i className="bi bi-shield-exclamation" aria-hidden="true" />
-                  <p>
-                    <strong>Honest limitation:</strong> this static React site has no server, mail
-                    service or database. The form validates input and stores a demo copy in
-                    localStorage. It is not a working contact channel.
-                  </p>
-                </div>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
 
-            <div>
-              <Reveal delay={80}>
-                <div className="panel" style={{ marginBottom: "24px" }}>
-                  <SectionTitle eyebrow="Direct information" title="Where the project lives" />
-                  <div className="contact-info-item">
-                    <i className="bi bi-envelope" aria-hidden="true" />
-                    <div>
-                      <strong>Email</strong>
-                      <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
-                      <span style={{ display: "block" }}>
-                        For project, documentation and module questions.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="contact-info-item">
-                    <i className="bi bi-folder2-open" aria-hidden="true" />
-                    <div>
-                      <strong>Documentation</strong>
-                      <span>
-                        Master documentation, HTML manual and workflow PDF are inside the{" "}
-                        <code>docs/</code> folder of the project repository.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="contact-info-item">
-                    <i className="bi bi-clock-history" aria-hidden="true" />
-                    <div>
-                      <strong>Response window</strong>
-                      <span>Use the subject “Documentation question” for project enquiries.</span>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
+      {showThanks && (
+        <div
+          className="contact-success"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-success-title"
+          aria-describedby="contact-success-description"
+        >
+          <div className="contact-success__card" ref={thanksRef}>
+            <button
+              ref={closeRef}
+              type="button"
+              className="contact-success__close"
+              aria-label="Close confirmation"
+              onClick={() => { setShowThanks(false); setReceipt(null); }}
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
 
-              <Reveal delay={140}>
-                <div className="panel panel--flat">
-                  <div className="d-flex justify-content-between align-items-center" style={{ gap: "10px" }}>
-                    <h3 style={{ fontSize: "1rem", marginBottom: 0 }}>
-                      Demo inbox{" "}
-                      <span className="badge-soft" style={{ marginLeft: "6px" }}>
-                        localStorage
-                      </span>
-                    </h3>
-                    {messages.length > 0 && (
-                      <button type="button" className="filter-btn" onClick={handleClear}>
-                        Clear
-                      </button>
-                    )}
-                  </div>
-
-                  {!storageAvailable && (
-                    <p className="text-muted-vault" style={{ fontSize: "0.82rem", marginTop: "12px" }}>
-                      Local storage is blocked in this browser, so demo messages cannot be shown.
-                    </p>
-                  )}
-
-                  {storageAvailable && messages.length === 0 && (
-                    <p className="text-muted-vault" style={{ fontSize: "0.82rem", marginTop: "12px", marginBottom: 0 }}>
-                      No demonstration messages stored yet. Submit the form to see one appear here.
-                    </p>
-                  )}
-
-                  {messages.length > 0 && (
-                    <ul className="saved-messages list-unstyled" style={{ marginTop: "12px", marginBottom: 0 }}>
-                      {messages.map((item) => (
-                        <li key={`${item.email}-${item.savedAt}`}>
-                          <strong style={{ fontSize: "0.82rem" }}>{item.subject}</strong>
-                          <span style={{ display: "block" }}>
-                            {item.name} · {item.email}
-                          </span>
-                          <span style={{ display: "block", color: "var(--muted)" }}>
-                            Saved {formatSavedDate(item.savedAt)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </Reveal>
+            <div className="contact-success__tick" aria-hidden="true">
+              <svg viewBox="0 0 52 52" focusable="false">
+                <circle className="contact-success__tick-circle" cx="26" cy="26" r="24" />
+                <path className="contact-success__tick-check" d="M15 27.5l7 7 15-16" />
+              </svg>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="section section--surface">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Before you write"
-              title="Three questions we get most often"
-              text="If your question is about scope or honesty of the demo, the FAQ already answers it."
-              center
-            />
-          </Reveal>
-          <div className="grid-3">
-            {[
-              {
-                icon: "bi-download",
-                title: "Is the app downloadable?",
-                text: "No store release exists. The screenshots are from the working build.",
-              },
-              {
-                icon: "bi-database",
-                title: "Is my message stored online?",
-                text: "No. It stays in your browser and can be cleared at any time.",
-              },
-              {
-                icon: "bi-code-slash",
-                title: "Can I run the site locally?",
-                text: "Yes — npm install, then npm run dev. See the README for details.",
-              },
-            ].map((item, index) => (
-              <Reveal key={item.title} delay={index * 70}>
-                <div className="feature-card">
-                  <div className="feature-card__icon">
-                    <i className={`bi ${item.icon}`} aria-hidden="true" />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+            <p className="contact-success__eyebrow">Message sent</p>
+            <h2 id="contact-success-title">
+              Thank you{receiptFirstName ? `, ${receiptFirstName}` : ""}!
+            </h2>
+            <p className="contact-success__lead" id="contact-success-description">
+              Your message is with the ScanVault team. We'll reply to{" "}
+              <strong>{receipt?.email || "the email you gave us"}</strong>.
+            </p>
+
+            <dl className="contact-success__details">
+              <div>
+                <dt>Reference</dt>
+                <dd>{receipt?.reference || "—"}</dd>
+              </div>
+              <div>
+                <dt>Name</dt>
+                <dd>{receipt?.name || "—"}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>{receipt?.email || "—"}</dd>
+              </div>
+              {receipt?.phone && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>{receipt.phone}</dd>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="center mt-44">
-            <Button to="/faq" variant="outline" iconRight="bi-arrow-right">
-              Read all FAQs
-            </Button>
+              )}
+              <div>
+                <dt>Subject</dt>
+                <dd>{receipt?.subject || "General question"}</dd>
+              </div>
+              <div>
+                <dt>Sent</dt>
+                <dd>{formatReceiptDate(receipt?.created_at)}</dd>
+              </div>
+            </dl>
+
+            <div className="contact-success__actions">
+              <Button type="button" icon="bi-check2" onClick={() => { setShowThanks(false); setReceipt(null); }}>
+                Done
+              </Button>
+            </div>
+            <div className="contact-success__progress" aria-hidden="true">
+              <span />
+            </div>
+            <p className="contact-success__hint">This popup closes itself in 8 seconds.</p>
           </div>
         </div>
-      </section>
+      )}
     </>
   );
 }

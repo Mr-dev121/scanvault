@@ -14,62 +14,57 @@ const faqs = [
   {
     question: "What is ScanVault?",
     answer:
-      "ScanVault is a document scanning and management system. It has two parts: a Flutter mobile app for capturing and uploading documents, and a Laravel Filament web portal for managing them. It is built for teams that need folder-based storage with clear role separation.",
+      "ScanVault helps teams get rid of paper chaos. You scan documents with your phone, save them in neat folders, and your manager and admin can check them in one safe place online.",
   },
   {
     question: "What problem does ScanVault solve?",
     answer:
-      "Field teams often keep paper documents and photos on personal phones. That leaves no central record, no folder structure and no control over who can see what. ScanVault stores those captures in one organised vault and limits access by role and company.",
+      "Paper documents usually end up as messy photos on personal phones — 'IMG_2041' with no folder, no owner and no control over who sees them. When someone leaves, their files leave too. ScanVault puts every scan in one organised place, with clear folders and clear access.",
   },
   {
     question: "What does document scanning mean here?",
     answer:
-      "Scanning means using the mobile camera to capture a document, checking the image or PDF, and saving it into a chosen folder. The saved file becomes a document record that can be previewed, downloaded or shared from the app.",
+      "Point your phone camera at a paper document, take the photo, check it looks clear, and save it into a folder. That's it — the paper is now a safe digital file you can search, download and share.",
   },
   {
     question: "What is the User Module?",
     answer:
-      "The User Module is the mobile app experience. A user signs in, opens their allowed folders, scans or uploads documents, searches their own library and manages their profile. Users cannot open admin or manager screens.",
+      "This is the phone app. A user signs in, opens their folders, scans or uploads documents, searches their own files and updates their profile. Users never see admin screens.",
   },
   {
     question: "What is the Manager Module?",
     answer:
-      "The Manager Module is a portal workspace for team leads. A manager creates accounts for field staff within an assigned limit, then reviews the documents those users upload. Managers only see their own team, not other managers' teams.",
+      "This is the team lead's online workspace. A manager creates accounts for their team (up to their limit) and checks the documents their team uploads. Managers only ever see their own team.",
   },
   {
     question: "What is the Admin Module?",
     answer:
-      "The Admin Module is the top level of the portal. A company admin creates managers, sets limits, assigns users to companies and reviews every document inside that company. The admin cannot enter another company's data.",
+      "This is the top level — the company boss's workspace. The admin creates managers, sets limits, adds users to the company and can check every document. They still cannot see other companies.",
   },
   {
     question: "Which technologies are used?",
     answer:
-      "The mobile app uses Flutter for Android. The portal and API use Laravel with Filament, MySQL for data, Sanctum for token login and Laravel storage for files. This showcase website is a separate React, Vite and Bootstrap 5 project.",
+      "The phone app is built with Flutter (for Android). The online dashboards use Laravel, with MySQL for data and safe sign-in tokens. This website is built separately with React.",
   },
   {
     question: "How does the system work end to end?",
     answer:
-      "An admin creates a manager with a user limit. The manager creates user accounts. A user signs into the mobile app, captures documents into folders and uploads them. The manager and admin portals then read the same data through role-scoped queries.",
+      "Simple chain: the admin adds a manager and sets a limit → the manager adds team users → a user scans documents into folders on their phone → everything uploads to the vault → manager and admin see the files in their dashboards, each only their own.",
   },
   {
-    question: "Is the mobile application available for download?",
+    question: "Is the mobile app available on Google Play?",
     answer:
-      "The Flutter app is a working internal build, not a store release. The screenshots on this website are real captures from the app and portal. No store link is claimed because none exists.",
-  },
-  {
-    question: "How is this website deployed?",
-    answer:
-      "The showcase is a static React build deployed to Netlify with an SPA redirect, so every route works on refresh. The Laravel portal needs PHP hosting, MySQL and file storage. Netlify cannot run it, so the two deployments are kept separate.",
+      "Yes! ScanVault is live on Google Play for Android. Search 'ScanVault' by Techstrota, or tap the Google Play button on this site. Sign in with the account your manager gave you. All screenshots here are real photos of the app.",
   },
   {
     question: "Are the dashboard numbers on this website real?",
     answer:
-      "The marketing figures come from the ScanVault product brief. The interactive demos use sample data and say so clearly. The screenshots in the gallery are real captures from the actual portal and app.",
+      "The big numbers on this site come from the ScanVault product plan. Anything you can click and try (like the limit demo) uses sample data and says so. Every product photo is a real screenshot of the app or dashboard.",
   },
   {
     question: "Does the contact form send an email?",
     answer:
-      "No. This is a static website with no backend mail service. The form checks your input and stores a demo message in your own browser using localStorage. It then tells you clearly that nothing was sent to a server. You can clear the stored messages at any time.",
+      "Yes — when the server is running. Your message lands in the team inbox, and you get a confirmation email. If the server is down, the page tells you right away so nothing gets lost silently.",
   },
 ];
 
@@ -87,11 +82,10 @@ export default function FAQ() {
   return (
     <>
       <PageHero
-        eyebrow="Frequently asked questions"
-        title="Straight answers about ScanVault"
-        text="What the system does, how the roles differ, which tools are used, and which parts of this website are only demonstrations."
+        eyebrow="Questions"
+        title="Quick answers, no jargon"
+        text="What ScanVault does, how the 3 roles differ, and what's real vs demo on this site — in plain words."
         breadcrumb={[{ label: "FAQ" }]}
-        note={`${faqs.length} questions · open any one for the full answer`}
       />
 
       <section className="section">
@@ -99,26 +93,27 @@ export default function FAQ() {
           <div className="split split--wide-right split--start">
             <Reveal>
               <SectionTitle
-                eyebrow="Before you ask"
-                title="Read this if you only have one minute"
-                text="ScanVault is a document scanning system, not a photo gallery with a login screen. It has three role boundaries, a folder hierarchy and enforced capacity limits."
+                eyebrow="In a hurry?"
+                title="The 1-minute version"
+                text="Scan on phone → neat folders → manager checks → admin controls. Three access levels, one safe vault."
               />
               <p>
-                This website is the presentation layer. It explains the product, shows real
-                screenshots of the app and portal, and rebuilds a few key screens as interactive
-                demos.
+                This website is the tour guide: it explains the product, shows real screenshots,
+                and lets you try a few fun demos. The real app and dashboards live at
+                techstrota.cloud.
               </p>
               <div className="demo-note">
                 <i className="bi bi-info-circle" aria-hidden="true" />
                 <p>
-                  No live scanning, production login, cloud upload or email delivery happens on this
-                  domain. Anything interactive here runs only in your browser.
+                  Heads-up: this website doesn't scan documents or log you in. It shows real
+                  screenshots and simple demos that run in your browser. The contact form is the
+                  only thing that talks to a server.
                 </p>
               </div>
               <div className="btn-row mt-32">
-                <Button to="/contact" icon="bi-chat-dots">Ask something else</Button>
+                <Button to="/contact" icon="bi-chat-dots">Ask a question</Button>
                 <Button to="/about" variant="outline" iconRight="bi-arrow-right">
-                  Project background
+                  Read our story
                 </Button>
               </div>
             </Reveal>
@@ -198,11 +193,11 @@ export default function FAQ() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Still have a question for the team?"
-              text="Send a demo message from the contact page, or open the documentation files included with the project."
+              title="Still curious?"
+              text="Send us a quick message — or browse real screenshots in the gallery while you're here."
               actions={[
-                { to: "/contact", label: "Contact the team", icon: "bi-envelope" },
-                { to: "/gallery", label: "See the screenshots", variant: "ghost", icon: "bi-images" },
+                { to: "/contact", label: "Message us", icon: "bi-envelope" },
+                { to: "/gallery", label: "See the gallery", variant: "ghost", icon: "bi-images" },
               ]}
             />
           </Reveal>

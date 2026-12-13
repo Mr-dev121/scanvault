@@ -46,6 +46,25 @@
   --text-transition: color 0.3s ease, background 0.3s ease;
   --shadow-sm: 0 10px 30px -22px rgba(0, 0, 0, 0.6);
   --shadow-md: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+
+  /* Glassmorphism -------------------------------------------------- */
+  --glass-bg: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.022)
+  );
+  --glass-bg-strong: linear-gradient(
+    150deg,
+    rgba(32, 38, 52, 0.72),
+    rgba(13, 16, 23, 0.58)
+  );
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-soft: rgba(255, 255, 255, 0.07);
+  --glass-blur: blur(20px) saturate(150%);
+  --glass-shadow: 0 26px 60px -32px rgba(0, 0, 0, 0.82);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-glow-a: rgba(245, 176, 46, 0.06);
+  --glass-glow-b: rgba(109, 91, 208, 0.08);
 }
 
 *,
@@ -875,4 +894,37 @@ body{
     background: var(--bg);
   color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glass ambience ------------------------------------------------ */
+
+/* Soft colour washes behind the glass panels. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 480px at 8% -4%, rgba(245, 176, 46, 0.08), transparent 64%),
+    radial-gradient(820px 560px at 96% 10%, rgba(109, 91, 208, 0.1), transparent 66%),
+    radial-gradient(760px 620px at 50% 108%, rgba(56, 189, 248, 0.05), transparent 66%);
+}
+
+/* Every section gets a faint colour bloom so translucent cards have
+   something to refract through their blur. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 380px at 8% 6%, var(--glass-glow-a), transparent 66%),
+    radial-gradient(720px 460px at 94% 94%, var(--glass-glow-b), transparent 68%);
+}
+
+.section > .container-vault {
+  position: relative;
+  z-index: 1;
 }

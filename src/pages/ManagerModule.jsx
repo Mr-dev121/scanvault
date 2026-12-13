@@ -4,14 +4,15 @@ import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
+import { publicAsset } from "../utils/helpers.js";
 
 const responsibilities = [
-  "Sign in to the portal with manager credentials issued by the company admin.",
-  "Create field user accounts, up to the limit assigned by the admin.",
-  "Review folders and documents uploaded by their own team.",
-  "Monitor photo, user and storage totals for the group.",
-  "Report activity upward without seeing other managers' teams.",
-  "Keep their own profile and password secure.",
+  "Sign in with the manager account the admin gave you.",
+  "Create team accounts — up to the limit the admin set.",
+  "Check the folders and documents your team uploads.",
+  "Watch photo, user and storage totals for your team.",
+  "Send reports upward — without seeing other teams.",
+  "Keep your profile and password safe.",
 ];
 
 const team = [
@@ -37,20 +38,20 @@ const activity = [
 ];
 
 const managerWorkflow = [
-  { title: "Admin assigns the manager", text: "Company scope and a maximum user limit are set in the admin portal." },
-  { title: "Manager creates users", text: "Each new field account consumes one unit of the assigned limit." },
-  { title: "Users upload documents", text: "Captures arrive in folders that belong to the manager's group." },
-  { title: "Manager reviews", text: "Documents are checked, downloaded or flagged for correction." },
-  { title: "Reports roll upward", text: "Usage totals feed the admin dashboard without exposing unrelated data." },
+  { title: "Admin adds you", text: "Your company space and user limit are set by the admin." },
+  { title: "You add your team", text: "Each new account uses one spot of your limit." },
+  { title: "Team uploads scans", text: "Files land in folders that belong to your group." },
+  { title: "You check them", text: "View, download, or flag anything that needs fixing." },
+  { title: "Reports go up", text: "Your totals feed the admin dashboard — your data stays yours." },
 ];
 
 export default function ManagerModule() {
   return (
     <>
       <PageHero
-        eyebrow="Manager module · Tier 02"
-        title="Run a field team without losing sight of the paper"
-        text="The manager module is the middle layer of ScanVault: enough control to provision staff and review their documents, and strict limits so one manager never sees another team."
+        eyebrow="For managers · Level 2"
+        title="Run your team. Never lose a document again."
+        text="The middle layer of ScanVault: enough control to add staff and check their work — with strict limits so you only ever see your own team."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "Manager Module" }]}
         note="Route: /modules/manager"
       />
@@ -60,9 +61,9 @@ export default function ManagerModule() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Responsibilities"
-                title="Provision, review, report — and stop there"
-                text="A manager's workspace is scoped to their own group. The portal never renders another manager's panel or another company's folders."
+                eyebrow="Your job"
+                title="Add people. Check work. Report up."
+                text="Your workspace covers only your group. You'll never see another manager's panel or another company's folders."
               />
               <ul className="check-list">
                 {responsibilities.map((item) => (
@@ -74,10 +75,10 @@ export default function ManagerModule() {
                   <i className="bi bi-people" aria-hidden="true" /> Own team only
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-speedometer2" aria-hidden="true" /> Assigned quota
+                  <i className="bi bi-speedometer2" aria-hidden="true" /> Your user limit
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-clipboard2-data" aria-hidden="true" /> Scoped reports
+                  <i className="bi bi-clipboard2-data" aria-hidden="true" /> Team reports only
                 </span>
               </div>
             </Reveal>
@@ -85,12 +86,12 @@ export default function ManagerModule() {
             <Reveal variant="right" delay={100}>
               <figure className="shot shot--dark">
                 <img
-                  src="/assets/images/admin-module/admin-manager-list.jpeg"
+                  src={publicAsset("/uploads/admin-manager-list.jpeg")}
                   alt="Real ScanVault portal screenshot of the manager list where user limits are assigned"
                 />
               </figure>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                The admin sets each manager's limit here. More portal captures are in the{" "}
+                The admin sets each manager's limit here. More screens in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
@@ -102,9 +103,9 @@ export default function ManagerModule() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="User overview"
-              title="Capacity is visible before it becomes a problem"
-              text="The admin assigns a maximum number of users. The manager panel shows how much of that allowance is left and blocks new accounts when it reaches zero."
+              eyebrow="Your team limit"
+              title="See your limit before it stops you"
+              text="The admin sets your maximum users. Your panel shows what's left — and blocks new accounts at zero. No nasty surprises."
             />
           </Reveal>
 
@@ -119,14 +120,14 @@ export default function ManagerModule() {
                   <span className="meter__fill" style={{ width: "100%" }} />
                 </div>
                 <p className="text-muted-vault" style={{ fontSize: "0.82rem", marginTop: "10px" }}>
-                  Allocated by the company admin. A manager cannot raise this limit.
+                  Set by the company admin. Only the admin can raise it.
                 </p>
 
                 <div className="demo-alert" style={{ marginTop: "4px" }}>
                   <i className="bi bi-exclamation-triangle" aria-hidden="true" />
                   <span>
-                    <strong>Limit reached.</strong> Creating another user is blocked until the admin
-                    increases the allowance.
+                    <strong>Limit reached.</strong> New users are blocked until the admin raises
+                    your limit.
                   </span>
                 </div>
 
@@ -140,7 +141,7 @@ export default function ManagerModule() {
                 </div>
 
                 <p className="text-muted-vault" style={{ fontSize: "0.74rem", marginTop: "14px", marginBottom: 0 }}>
-                  Demonstration of the guardrail. Buttons are disabled on purpose.
+                  Demo only — buttons are disabled on purpose.
                 </p>
               </div>
             </Reveal>
@@ -185,7 +186,7 @@ export default function ManagerModule() {
                   </table>
                 </div>
                 <p className="text-muted-vault" style={{ fontSize: "0.74rem", marginBottom: 0 }}>
-                  Sample demonstration data.
+                  Sample data for demo.
                 </p>
               </div>
             </Reveal>
@@ -198,16 +199,16 @@ export default function ManagerModule() {
           <div className="split split--wide-right">
             <Reveal>
               <SectionTitle
-                eyebrow="Document management"
-                title="A review queue instead of a folder hunt"
-                text="Uploaded documents are grouped by user and folder. A manager can open an item, check the scan quality and download it for the office record."
+                eyebrow="Checking documents"
+                title="A tidy review queue, not a folder hunt"
+                text="Files arrive grouped by user and folder. Open one, check the scan looks clear, and download it for the office record."
               />
               <p>
-                Documents remain owned by the user who captured them. Reviewing does not copy the file
-                into a manager folder, which keeps the audit trail intact.
+                Files stay owned by the person who scanned them. Checking a file doesn't copy it
+                — so the full history stays intact.
               </p>
               <Button to="/features/admin-dashboard" variant="outline" iconRight="bi-arrow-right" className="mt-32">
-                See how admins audit the same data
+                See how the admin checks everything
               </Button>
             </Reveal>
 
@@ -264,9 +265,9 @@ export default function ManagerModule() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Activity overview"
-                title="A short, readable audit trail"
-                text="Activity is filtered to the manager's own group, so the feed stays useful instead of becoming a company-wide log."
+                eyebrow="Recent activity"
+                title="A short, readable history"
+                text="Activity shows only your group's work — useful updates, not a company-wide noise feed."
               />
               <ul className="timeline" style={{ borderColor: "rgba(148,178,214,.2)" }}>
                 {activity.map((item) => (
@@ -284,7 +285,7 @@ export default function ManagerModule() {
                 <div className="stat-band" style={{ background: "rgba(148,178,214,.14)", border: 0 }}>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">04</div>
-                    <div className="stat-band__label">Team users</div>
+                    <div className="stat-band__label">Team members</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">318</div>
@@ -292,18 +293,18 @@ export default function ManagerModule() {
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">07</div>
-                    <div className="stat-band__label">Awaiting review</div>
+                    <div className="stat-band__label">Waiting for review</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
                     <div className="stat-band__value">1.2 GB</div>
-                    <div className="stat-band__label">Storage in use</div>
+                    <div className="stat-band__label">Storage used</div>
                   </div>
                 </div>
                 <div className="meter" style={{ marginTop: "22px", background: "rgba(148,178,214,.18)" }}>
                   <span className="meter__fill" style={{ width: "64%" }} />
                 </div>
                 <p style={{ fontSize: "0.8rem", marginTop: "10px" }}>
-                  64% of the assigned storage allowance. Figures are demonstration values.
+                  64% of your storage allowance. Sample numbers for demo.
                 </p>
               </div>
             </Reveal>
@@ -315,9 +316,9 @@ export default function ManagerModule() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Manager workflow"
-              title="How a manager fits into the chain"
-              text="Five steps, all inside one scope boundary."
+              eyebrow="How you fit in"
+              title="Your place in the chain"
+              text="Five steps, all inside your own safe boundary."
               center
             />
           </Reveal>
@@ -341,8 +342,8 @@ export default function ManagerModule() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Follow the chain to the top"
-              text="The admin module explains company-wide controls, tenant isolation and the capacity system that every manager inherits."
+              title="Meet the boss: the admin"
+              text="Admins control the whole company and set every manager's limit. See how it all connects."
               actions={[
                 { to: "/modules/admin", label: "Open admin module", icon: "bi-buildings" },
                 { to: "/modules/user", label: "Back to user module", variant: "ghost", icon: "bi-phone" },

@@ -3,96 +3,100 @@ import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
+import { publicAsset } from "../utils/helpers.js";
 
 /* ------------------------------------------------------------------
    MOBILE APP FEATURES PAGE
    All screen data and page copy live in this file.
-   The images below are real captures from the Flutter app.
+   The images below are real captures from the live Flutter app.
 ------------------------------------------------------------------- */
+
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.techstrota.scanvault.business";
 
 const screens = [
   {
     id: "welcome",
-    image: "/assets/images/mobile-app/mobile-welcome-screen.jpeg",
+    image: publicAsset("/uploads/mobile-welcome-screen.jpeg"),
     title: "Welcome screen",
-    text: "A short branded welcome screen with the ScanVault identity and one sign-in button.",
+    text: "A friendly welcome screen with the ScanVault logo and one big sign-in button.",
   },
   {
     id: "login",
-    image: "/assets/images/mobile-app/mobile-login-screen.jpeg",
+    image: publicAsset("/uploads/mobile-login-screen.jpeg"),
     title: "Secure sign-in",
-    text: "The user signs in with the account issued by a manager. The app receives a token before loading any folder.",
+    text: "Sign in with the account your manager gave you. The app checks you in, then loads your folders.",
   },
   {
     id: "folders",
-    image: "/assets/images/mobile-app/mobile-folder-list.jpeg",
-    title: "Folder navigator",
-    text: "Nested folders show image, video and PDF counts, with edit, share and delete actions on each card.",
+    image: publicAsset("/uploads/mobile-folder-list.jpeg"),
+    title: "Your folders",
+    text: "Folders inside folders, with photo, video and PDF counts. Edit, share or delete from each card.",
   },
   {
     id: "upload",
-    image: "/assets/images/mobile-app/mobile-upload-confirmation.jpeg",
-    title: "Upload confirmation",
-    text: "Before anything leaves the phone, the app asks the user to confirm the queued files and reports the result.",
+    image: publicAsset("/uploads/mobile-upload-confirmation.jpeg"),
+    title: "Confirm before upload",
+    text: "Nothing leaves your phone until you confirm. The app then tells you the result.",
   },
   {
     id: "selection",
-    image: "/assets/images/mobile-app/mobile-batch-selection.jpeg",
-    title: "Batch selection",
-    text: "Select several photos or PDFs in a folder, then upload the batch in one confirmed action.",
+    image: publicAsset("/uploads/mobile-batch-selection.jpeg"),
+    title: "Pick many at once",
+    text: "Select several photos or PDFs in a folder, then upload them together in one tap.",
   },
 ];
 
 const appFeatures = [
   {
     icon: "bi-camera",
-    title: "Camera capture",
-    text: "Capture a paper document into a preset folder, then review the result before saving it.",
+    title: "Scan with the camera",
+    text: "Scan a paper document into the folder you picked, then check the preview before saving.",
   },
   {
     icon: "bi-folder-plus",
-    title: "Subfolder creation",
-    text: "Create a subfolder while capturing so new work always lands in the right place.",
+    title: "Make sub-folders",
+    text: "Create a sub-folder while you scan, so new work always lands in the right place.",
   },
   {
     icon: "bi-images",
-    title: "Gallery upload",
-    text: "Select existing photos or PDFs and upload them in a batch instead of one at a time.",
+    title: "Upload from gallery",
+    text: "Choose existing photos or PDFs and upload them together — no one-by-one hassle.",
   },
   {
     icon: "bi-cloud-arrow-up",
     title: "Auto upload",
-    text: "A drawer toggle lets the app push finished captures automatically, with a confirmation step.",
+    text: "Turn on auto-upload and finished scans send themselves — after your confirmation.",
   },
   {
     icon: "bi-search",
-    title: "Folder search",
-    text: "Search folders and documents from the app bar without walking the tree manually.",
+    title: "Instant search",
+    text: "Find folders and files from the top bar — no manual digging.",
   },
   {
     icon: "bi-shield-check",
-    title: "Token login",
-    text: "Credentials are exchanged for a token, and no folder request succeeds without it.",
+    title: "Safe sign-in",
+    text: "Your sign-in turns into a secure token. No token, no folders.",
   },
 ];
 
 const appWorkflow = [
-  "Open the app and sign in with the account issued by a manager.",
-  "Select the company workspace and choose a folder or create a subfolder.",
-  "Capture with the camera, pick media from the device, or upload a PDF.",
-  "Review the preview and confirm the upload when prompted.",
-  "The manager and admin portals now show the document inside their scoped explorer.",
+  "Open the app and sign in with your manager-given account.",
+  "Pick your company space, then a folder — or make a new sub-folder.",
+  "Scan with the camera, pick from your gallery, or add a PDF.",
+  "Check the preview and confirm the upload.",
+  "Your manager and admin can now see the file in their dashboards.",
 ];
 
 export default function MobileAppFeatures() {
   return (
     <>
       <PageHero
-        eyebrow="Mobile application"
-        title="The capture app that starts the whole workflow"
-        text="Built with Flutter for Android, the ScanVault app is intentionally narrow: sign in, choose a folder, capture, confirm and upload."
-        breadcrumb={[{ label: "Features", to: "/features" }, { label: "Mobile App" }]}
-        note="Every screen on this page is a real capture from the Flutter app."
+        eyebrow="Phone app"
+        title="The app that starts it all"
+        text="The ScanVault phone app does one job really well: sign in → pick a folder → scan → confirm → upload."
+        breadcrumb={[{ label: "Features", to: "/features" }, { label: "Phone App" }]}
+        note="Live on Google Play · every screen here is a real photo of the app."
       />
 
       <section className="section">
@@ -101,19 +105,19 @@ export default function MobileAppFeatures() {
             <Reveal>
               <SectionTitle
                 eyebrow="Overview"
-                title="Designed for one hand and a stack of paper"
-                text="The app assumes the user is standing on site, not sitting at a desk. Every primary action is reachable from the bottom tab bar."
+                title="Built for one hand and a stack of paper"
+                text="You're standing on site, not sitting at a desk. So every main button sits within thumb reach at the bottom."
               />
               <p>
-                The home area repeats the four things a field user actually does: open a folder,
-                upload existing media, scan a new document or create a subfolder. Nothing else
-                competes for attention.
+                The home screen shows the four things you actually do: open a folder, upload a
+                photo, scan a new document, or make a sub-folder. Nothing else competes for
+                attention.
               </p>
               <ul className="check-list">
-                <li>An account is created by a manager — there is no public sign-up inside the app.</li>
-                <li>Every document inherits the company and folder scope of its owner.</li>
-                <li>Uploads are confirmed before they leave the device.</li>
-                <li>No administrative controls are exposed on the phone.</li>
+                <li>Your manager creates your account — there's no public sign-up in the app.</li>
+                <li>Every file belongs to your company and folder, automatically.</li>
+                <li>Uploads are confirmed before they leave your phone.</li>
+                <li>No admin controls on the phone — ever.</li>
               </ul>
               <div className="chip-row mt-32">
                 <span className="chip chip--cyan">
@@ -123,7 +127,10 @@ export default function MobileAppFeatures() {
                   <i className="bi bi-android2" aria-hidden="true" /> Android only
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-key" aria-hidden="true" /> Sanctum token
+                  <i className="bi bi-google-play" aria-hidden="true" /> On Google Play
+                </span>
+                <span className="chip chip--cyan">
+                  <i className="bi bi-key" aria-hidden="true" /> Safe sign-in
                 </span>
               </div>
             </Reveal>
@@ -132,7 +139,7 @@ export default function MobileAppFeatures() {
               <div style={{ display: "flex", justifyContent: "center" }}>
                 <div className="phone-shot">
                   <img
-                    src="/assets/images/mobile-app/mobile-folder-list.jpeg"
+                    src={publicAsset("/uploads/mobile-folder-list.jpeg")}
                     alt="Real ScanVault mobile app screenshot showing nested document folders"
                   />
                 </div>
@@ -149,9 +156,9 @@ export default function MobileAppFeatures() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Screen walkthrough"
-              title="Five real screens, five clear jobs"
-              text="Each screen exists to complete one task. These are real app captures, not generated mockups."
+              eyebrow="Screen tour"
+              title="5 real screens, 5 clear jobs"
+              text="Each screen does one task. These are real app photos — not mockups."
               center
             />
           </Reveal>
@@ -178,9 +185,9 @@ export default function MobileAppFeatures() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Feature explanations"
-              title="What the app does, without exaggerating"
-              text="These are the implemented interactions of the Flutter application as described by the working build."
+              eyebrow="What it does"
+              title="Real features, zero exaggeration"
+              text="Exactly how the live app works — in plain words."
               center
             />
           </Reveal>
@@ -205,9 +212,9 @@ export default function MobileAppFeatures() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Application workflow"
-                title="From sign-in to the review queue"
-                text="Five steps connect the phone to the portals. Nothing is uploaded before a folder is chosen."
+                eyebrow="Step by step"
+                title="From sign-in to your manager's screen"
+                text="Five steps from phone to portal. Nothing uploads before you pick a folder."
               />
               <div className="workflow">
                 {appWorkflow.map((step, index) => (
@@ -227,7 +234,7 @@ export default function MobileAppFeatures() {
               <div className="mockup-frame" style={{ display: "flex", justifyContent: "center" }}>
                 <div className="phone-shot">
                   <img
-                    src="/assets/images/mobile-app/mobile-create-subfolder.jpeg"
+                    src={publicAsset("/uploads/mobile-create-subfolder.jpeg")}
                     alt="Real ScanVault mobile app screenshot of the create subfolder dialog"
                   />
                 </div>
@@ -248,18 +255,17 @@ export default function MobileAppFeatures() {
           <Reveal className="demo-note">
             <i className="bi bi-info-circle" aria-hidden="true" />
             <p>
-              <strong>Real captures only:</strong> every phone image on this page comes from the
-              working Flutter build. The interactive demos elsewhere on the site use sample data and
-              are labelled as demonstrations.
+              <strong>Real photos only:</strong> every phone image here is from the live Android
+              app. Demos elsewhere use sample data and say so.
             </p>
           </Reveal>
 
           <div className="btn-row mt-32">
-            <Button to="/gallery" icon="bi-images">
-              View the full gallery
+            <Button href={PLAY_STORE_URL} icon="bi-google-play">
+              Get it on Google Play
             </Button>
-            <Button to="/modules/user" variant="outline" iconRight="bi-arrow-right">
-              Continue to the User Module
+            <Button to="/gallery" variant="outline" icon="bi-images">
+              See all photos
             </Button>
           </div>
         </div>
@@ -269,11 +275,11 @@ export default function MobileAppFeatures() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Follow a document from the phone into the portal"
-              text="The User Module page shows the workspace a capture lands in, with a working sample document filter."
+              title="Follow a scan into the portal"
+              text="See the workspace your scan lands in — and how managers check it."
               actions={[
                 { to: "/modules/user", label: "Open the user module", icon: "bi-person-badge" },
-                { to: "/modules/manager", label: "Manager review flow", variant: "ghost", icon: "bi-people" },
+                { to: "/modules/manager", label: "How managers check files", variant: "ghost", icon: "bi-people" },
               ]}
             />
           </Reveal>

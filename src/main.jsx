@@ -9,9 +9,11 @@ import "./styles/animations.css";
 import "./styles/responsive.css";
 import App from "./App.jsx";
 
+const routerBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase || undefined}>
       <App />
     </BrowserRouter>
   </StrictMode>,

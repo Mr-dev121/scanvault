@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Button from "./Button.jsx";
+import { publicAsset } from "../utils/helpers.js";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -12,14 +13,14 @@ const navLinks = [
       {
         to: "/features/mobile-app",
         icon: "bi-phone",
-        label: "Mobile application",
-        text: "Capture, folders, search and upload",
+        label: "Phone app",
+        text: "Scan, folders, search and upload",
       },
       {
         to: "/features/admin-dashboard",
         icon: "bi-speedometer2",
         label: "Admin dashboard",
-        text: "Metrics, guardrails and controls",
+        text: "Totals, limits and controls",
       },
     ],
     menuFoot: { to: "/features", label: "View all features" },
@@ -33,19 +34,19 @@ const navLinks = [
         to: "/modules/user",
         icon: "bi-person-badge",
         label: "User module",
-        text: "Tier 03 · mobile capture workspace",
+        text: "Level 3 · the phone app",
       },
       {
         to: "/modules/manager",
         icon: "bi-people",
         label: "Manager module",
-        text: "Tier 02 · team documents and quotas",
+        text: "Level 2 · team files and limits",
       },
       {
         to: "/modules/admin",
         icon: "bi-buildings",
         label: "Admin module",
-        text: "Tier 01 · company control centre",
+        text: "Level 1 · whole company control",
       },
     ],
     menuFoot: { to: "/modules", label: "View all modules" },
@@ -67,13 +68,13 @@ const mobileIcons = {
 };
 
 const mobileMeta = {
-  "/": "Product overview and workflow",
-  "/features": "Capabilities and deep dives",
-  "/modules": "Three role workspaces",
-  "/about": "Background and scope",
-  "/gallery": "Real app screenshots",
-  "/faq": "Straight answers",
-  "/contact": "Send a message to the team",
+  "/": "Start here",
+  "/features": "What ScanVault can do",
+  "/modules": "User · Manager · Admin",
+  "/about": "Our story",
+  "/gallery": "Real app photos",
+  "/faq": "Quick answers",
+  "/contact": "Talk to us",
 };
 
 const mobileMenu = navLinks.map((link) => ({
@@ -87,21 +88,6 @@ const mobileMenu = navLinks.map((link) => ({
 
 const matchesPath = (pathname, to) =>
   to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
-
-function BrandMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4.2 8.4V6.2A2 2 0 0 1 6.2 4.2h2.2M15.6 4.2h2.2a2 2 0 0 1 2 2v2.2M19.8 15.6v2.2a2 2 0 0 1-2 2h-2.2M8.4 19.8H6.2a2 2 0 0 1-2-2v-2.2"
-        stroke="#f5b02e"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="12" r="4.1" stroke="#fcd34d" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="1.3" fill="#f5b02e" />
-    </svg>
-  );
-}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -176,13 +162,11 @@ export default function Header() {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container-vault header-inner">
           <Link to="/" className="brand" aria-label="ScanVault home">
-            <span className="brand__mark">
-              <BrandMark />
-            </span>
-            <span className="brand__text">
-              <span className="brand__name">ScanVault</span>
-              <span className="brand__tag">Smart document vault</span>
-            </span>
+            <img
+              className="brand__logo"
+              src={publicAsset("/uploads/scan-vault-logo.png")}
+              alt="ScanVault — Smart document vault"
+            />
           </Link>
 
           <nav aria-label="Primary">
@@ -395,12 +379,30 @@ export default function Header() {
 
           <div className="mobile-nav__footer">
             <div className="mobile-nav__footer-text">
-              <strong>Ready to explore ScanVault?</strong>
-              <span>Open a role workspace or talk to the team.</span>
+              <strong>Ready to explore?</strong>
+              <span>Meet the modules, or talk to us.</span>
             </div>
             <Button to="/contact" icon="bi-arrow-up-right" onClick={() => setMenuOpen(false)}>
               Get started
             </Button>
+            <nav className="mobile-nav__social" aria-label="Techstrota social media">
+              <span className="mobile-nav__social-label">Follow us</span>
+              <a href="https://www.instagram.com/techstrota/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on Instagram">
+                <i className="bi bi-instagram" aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/people/Tech-Strota/61550062532070/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on Facebook">
+                <i className="bi bi-facebook" aria-hidden="true" />
+              </a>
+              <a href="https://www.linkedin.com/company/techstrota/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on LinkedIn">
+                <i className="bi bi-linkedin" aria-hidden="true" />
+              </a>
+              <a href="https://x.com/techstrota" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on X (Twitter)">
+                <i className="bi bi-twitter-x" aria-hidden="true" />
+              </a>
+              <a href="https://www.youtube.com/@techstrota" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on YouTube">
+                <i className="bi bi-youtube" aria-hidden="true" />
+              </a>
+            </nav>
           </div>
         </div>
       </div>

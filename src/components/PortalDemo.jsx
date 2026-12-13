@@ -156,9 +156,9 @@ export default function PortalDemo() {
         </aside>
 
         <div className="portal-demo__main">
-          <div className="portal-demo__heading">
+           <div className="portal-demo__heading">
             <div>
-              <span className="portal-demo__kicker">ExcelSource · {role}</span>
+              <span className="portal-demo__kicker">ScanVault · {role}</span>
               <h3>{role === "admin" ? "Dashboard" : role === "manager" ? "Team workspace" : "My documents"}</h3>
             </div>
             <span className="portal-demo__avatar" aria-hidden="true">

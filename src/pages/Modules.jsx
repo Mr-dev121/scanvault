@@ -13,47 +13,47 @@ import SectionTitle from "../components/SectionTitle.jsx";
 const modules = [
   {
     slug: "user",
-    tier: "Tier 03",
+    tier: "Level 3",
     name: "User Module",
     icon: "bi-phone",
-    preview: "Mobile capture workspace",
+    preview: "Phone app workspace",
     summary:
-      "The application user works from the mobile app: capture documents, build nested folders and upload media to the vault.",
+      "Works from the phone app: scan papers, make folders and upload files to the vault. Sees only their own files.",
     points: [
-      "Personal document list and folders",
-      "Camera capture and upload flow",
-      "Search, categories and previews",
-      "Profile, settings and secure access",
+      "My documents and folders",
+      "Scan with the camera or upload a file",
+      "Search by name, folder or date",
+      "Profile and settings",
     ],
   },
   {
     slug: "manager",
-    tier: "Tier 02",
+    tier: "Level 2",
     name: "Manager Module",
     icon: "bi-people",
     preview: "Team workspace",
     summary:
-      "Managers create their field staff, monitor uploaded documents and review activity inside their assigned team.",
+      "Creates accounts for the team, checks the documents they upload, and stays inside the limit set by the admin.",
     points: [
-      "Manager dashboard and usage totals",
-      "Create and manage users",
-      "Browse, review and download photos",
-      "Reports limited to their own scope",
+      "Team dashboard with usage",
+      "Create and manage team users",
+      "See, check and download photos",
+      "Reports for their own team only",
     ],
   },
   {
     slug: "admin",
-    tier: "Tier 01",
+    tier: "Level 1",
     name: "Admin Module",
     icon: "bi-buildings",
-    preview: "Organisation control",
+    preview: "Whole company control",
     summary:
-      "The company admin sets up managers, allocates creation capacity and checks the whole organisation from the Filament portal.",
+      "Runs the whole company: creates managers, sets limits and can check every document in the company.",
     points: [
-      "Company-wide dashboard and metrics",
-      "Create managers and assign limits",
-      "User photo explorer and backups",
-      "Permissions, settings and guardrails",
+      "Company dashboard and totals",
+      "Create managers and set limits",
+      "See all user photos and backups",
+      "Permissions and settings",
     ],
   },
 ];
@@ -61,24 +61,24 @@ const modules = [
 const comparison = [
   {
     role: "User",
-    access: "Mobile app only",
-    creates: "Nothing — a manager creates the account",
-    sees: "Own folders and documents",
-    boundary: "No admin or manager screens",
+    access: "Phone app only",
+    creates: "Nothing — manager adds them",
+    sees: "Own folders & files",
+    boundary: "No admin screens",
   },
   {
     role: "Manager",
-    access: "Portal, logged in as manager",
-    creates: "Field user accounts up to a quota",
-    sees: "Own team's users, folders and uploads",
-    boundary: "Cannot open another manager's panel",
+    access: "Online, as manager",
+    creates: "Team accounts (up to limit)",
+    sees: "Own team's files",
+    boundary: "Can't open other teams",
   },
   {
     role: "Admin",
-    access: "Portal, logged in as company admin",
-    creates: "Managers and company users",
-    sees: "Whole company: usage, users and media",
-    boundary: "Cannot cross into another company",
+    access: "Online, as admin",
+    creates: "Managers & users",
+    sees: "Whole company",
+    boundary: "Can't enter other companies",
   },
 ];
 
@@ -117,11 +117,11 @@ export default function Modules() {
   return (
     <>
       <PageHero
-        eyebrow="Modules overview"
-        title="Three roles, one connected document system"
-        text="ScanVault gives each person the right amount of control. The admin sets up the workspace, the manager runs a team, and the user captures documents from the field."
+        eyebrow="Modules"
+        title="3 roles, one connected system"
+        text="Everyone gets the right amount of control: the admin sets up, the manager runs the team, and the user scans on the phone."
         breadcrumb={[{ label: "Modules" }]}
-        note="Each card opens a full module page with real screenshots and workflows."
+        note="Tap any card for the full page with real screenshots."
       />
 
       <section className="section">
@@ -141,8 +141,8 @@ export default function Modules() {
           <Reveal>
             <SectionTitle
               eyebrow="Side by side"
-              title="What changes between the three modules"
-              text="The differences are deliberate. Capacity, visibility and creation rights all move upward with responsibility."
+              title="Same system, different powers"
+              text="More responsibility = more control. Limits, visibility and who-can-create all step up together."
             />
           </Reveal>
 
@@ -152,10 +152,10 @@ export default function Modules() {
                 <thead>
                   <tr>
                     <th scope="col">Role</th>
-                    <th scope="col">Where they work</th>
+                    <th scope="col">Works in</th>
                     <th scope="col">Can create</th>
-                    <th scope="col">Visibility</th>
-                    <th scope="col">Hard boundary</th>
+                    <th scope="col">Can see</th>
+                    <th scope="col">Hard limit</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -191,32 +191,32 @@ export default function Modules() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="How modules communicate"
-                title="Shared data, separate scopes"
-                text="All three modules use the same Laravel API and MySQL database. The backend decides what each role is allowed to see."
+                eyebrow="How they connect"
+                title="One system, safe boundaries"
+                text="All three roles use the same safe system. It checks every request and only shows each person their own files."
               />
               <ul className="check-list">
-                <li><strong>Admin creates a manager</strong> inside a company and gives the manager a user limit.</li>
-                <li><strong>Manager creates field users</strong>; the API refuses once the quota is used.</li>
-                <li><strong>User uploads a document</strong> into a folder; storage records the owner and folder path.</li>
-                <li><strong>Manager and admin read the same records</strong> through role-scoped queries, never through open table access.</li>
+                <li><strong>Admin adds a manager</strong> and sets how many users they can have.</li>
+                <li><strong>Manager adds team users</strong> — the system stops them at the limit.</li>
+                <li><strong>User uploads a scan</strong> — it is saved with its owner and folder.</li>
+                <li><strong>Manager and admin see the same files</strong> — each only their own, always.</li>
               </ul>
               <Button to="/modules/admin" iconRight="bi-arrow-right" className="mt-32">
-                Read the admin module
+                See the admin module
               </Button>
             </Reveal>
 
             <Reveal variant="right" delay={100}>
               <div className="panel panel--navy">
                 <h3 style={{ fontSize: "1rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>
-                  Module map
+                  Under the hood
                 </h3>
                 <div className="workflow">
                   {[
-                    { label: "Laravel REST API", text: "One entry point for every role" },
-                    { label: "MySQL relational data", text: "Users, folders, documents and limits" },
-                    { label: "File storage drivers", text: "Uploaded images and PDFs" },
-                    { label: "Sanctum token guard", text: "Authenticates app and portal requests" },
+                    { label: "One safe door for everyone", text: "The app and dashboards enter through the same checked gateway." },
+                    { label: "One database for all data", text: "Users, folders, documents and limits — all in one organised place." },
+                    { label: "Safe file storage", text: "Your photos and PDFs, kept private." },
+                    { label: "Safe sign-in checks", text: "Every request is checked before anything is shown." },
                   ].map((item, index) => (
                     <div className="workflow-step" key={item.label}>
                       <span className="workflow-step__index">0{index + 1}</span>
@@ -237,11 +237,11 @@ export default function Modules() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Not sure where to start?"
-              text="Begin with the user module to understand the app, then follow the data up through the manager and admin views."
+              title="Not sure where to begin?"
+              text="Start with the phone app (user), then follow your files up to manager and admin — it's a satisfying little journey."
               actions={[
                 { to: "/modules/user", label: "Start with the user module", icon: "bi-phone" },
-                { to: "/about", label: "Project background", variant: "ghost", icon: "bi-journal-text" },
+                { to: "/about", label: "Read our story", variant: "ghost", icon: "bi-journal-text" },
               ]}
             />
           </Reveal>

@@ -226,7 +226,7 @@ function FoldersScreen() {
           Search folders
         </div>
         <div className="phone__section-label">
-          <span>ExcelSource</span>
+          <span>Company</span>
           <span>3 folders</span>
         </div>
         <FolderRows />
@@ -308,7 +308,7 @@ function ProfileScreen() {
         <div className="phone__settings-row">
           <i className="bi bi-building" aria-hidden="true" />
           Company
-          <span>ExcelSource</span>
+          <span>ScanVault</span>
         </div>
         <div className="phone__settings-row">
           <i className="bi bi-cloud-arrow-up" aria-hidden="true" />

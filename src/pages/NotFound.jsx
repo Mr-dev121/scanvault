@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 
 const suggestions = [
-  { to: "/features", label: "Features overview", icon: "bi-grid" },
-  { to: "/modules", label: "Modules overview", icon: "bi-layers" },
-  { to: "/gallery", label: "Interface gallery", icon: "bi-images" },
-  { to: "/faq", label: "FAQ", icon: "bi-question-circle" },
+  { to: "/features", label: "See the features", icon: "bi-grid" },
+  { to: "/modules", label: "Meet the modules", icon: "bi-layers" },
+  { to: "/gallery", label: "Browse real photos", icon: "bi-images" },
+  { to: "/faq", label: "Read quick answers", icon: "bi-question-circle" },
 ];
 
 export default function NotFound() {
@@ -14,17 +14,17 @@ export default function NotFound() {
       <div className="container-vault" style={{ paddingBlock: "60px" }}>
         <div className="split">
           <div>
-            <div className="eyebrow">Error 404</div>
+            <div className="eyebrow">Page not found</div>
             <h1>
-              That page is not in the <span className="accent">vault</span>.
+              Oops — that page isn't in the <span className="accent">vault</span>.
             </h1>
             <p className="hero__lead">
-              The address you opened does not match any ScanVault route. Nothing is broken — the link
-              was probably mistyped or points to a page that was renamed.
+              The link might be mistyped, or the page moved. No worries — try one of these
+              instead:
             </p>
             <div className="btn-row">
               <Button to="/" icon="bi-house">
-                Back to home
+                Go home
               </Button>
               <Button to="/modules" variant="ghost" icon="bi-layers">
                 Browse modules

@@ -28,16 +28,6 @@
   transform: none;
 }
 
-@keyframes floatSoft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-13px);
-  }
-}
-
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -46,18 +36,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes pulseRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(245, 176, 46, 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 14px rgba(245, 176, 46, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(245, 176, 46, 0);
   }
 }
 
@@ -71,20 +49,38 @@
   animation-delay: 0.08s;
 }
 
-.hero__inner > * {
-  animation: fadeUp 0.8s cubic-bezier(0.22, 0.68, 0, 1) both;
-}
-
+/* Hero entrance starts as the preloader curtain lifts (see Preloader.jsx),
+   so the delays begin at 0.7s and the stagger is actually visible. */
 .hero__visual {
-  animation-delay: 0.12s;
+  animation: fadeUp 0.8s cubic-bezier(0.22, 0.68, 0, 1) both;
+  animation-delay: 0.95s;
 }
 
-.hero__badge .live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cyan);
-  animation: pulseRing 2.6s ease-out infinite;
+/* Staggered entrance for the hero copy block */
+.hero__content > * {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 0.68, 0, 1) both;
+  animation-delay: 0.7s;
+}
+
+.hero__content > *:nth-child(2) {
+  animation-delay: 0.78s;
+}
+
+.hero__content > *:nth-child(3) {
+  animation-delay: 0.86s;
+}
+
+.hero__content > *:nth-child(4) {
+  animation-delay: 0.94s;
+}
+
+.hero__content > *:nth-child(5) {
+  animation-delay: 1.02s;
+}
+
+.page-hero .breadcrumb-vault,
+.page-hero .page-hero__note {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 0.68, 0, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

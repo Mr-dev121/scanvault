@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getGalleryImages } from "../services/api.js";
 import Button from "../components/Button.jsx";
 import CTA from "../components/CTA.jsx";
 import PageHero from "../components/PageHero.jsx";
@@ -7,153 +8,109 @@ import SectionTitle from "../components/SectionTitle.jsx";
 
 /* ------------------------------------------------------------------
    GALLERY PAGE
-   Only real screenshots are shown here. There are no generated or
-   concept images. All image data lives in this file.
+   Every photo comes from the admin panel through backend/api/images.php.
+   The request itself lives in src/api.js (getGalleryImages), so this
+   file only worries about what the visitor sees.
+
+   Nothing is hardcoded here, so hiding or deleting a photo in the
+   dashboard removes it from this page too.
 ------------------------------------------------------------------- */
 
-const galleryCategories = ["All", "Mobile App", "Admin Portal"];
-
-const galleryGroups = [
+/* The three gallery sections. The admin panel stores one of these keys on
+   every image, so this page can show the mobile screens and the admin panel
+   screens separately instead of one long mixed grid. */
+const SECTIONS = [
   {
-    category: "Mobile App",
-    title: "Mobile app screens",
-    meta: "Captured from the Flutter build",
+    key: "mobile",
+    title: "Phone app",
+    note: "Real screens from the app — sign-in to upload.",
   },
   {
-    category: "Admin Portal",
-    title: "Admin portal screens",
-    meta: "Captured from the Laravel Filament portal",
-  },
-];
-
-const galleryItems = [
-  {
-    id: "mobile-welcome",
-    title: "Welcome screen",
-    category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-welcome-screen.jpeg",
-    caption:
-      "Real capture from the Flutter app: branded welcome screen with a single login entry point.",
-    credit: "Captured from the ScanVault mobile application",
+    key: "admin",
+    title: "Admin panel",
+    note: "Real screens from the team dashboard behind this site.",
   },
   {
-    id: "mobile-login",
-    title: "Token-based login",
-    category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-login-screen.jpeg",
-    caption:
-      "Real capture: email and password sign-in. The app exchanges the credentials for a Sanctum token before loading folders.",
-    credit: "Captured from the ScanVault mobile application",
-  },
-  {
-    id: "mobile-folders",
-    title: "Folder navigator",
-    category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-folder-list.jpeg",
-    caption:
-      "Real capture: nested folders with image, video and PDF counts. Edit, share and delete actions sit on each folder card.",
-    credit: "Captured from the ScanVault mobile application",
-  },
-  {
-    id: "mobile-upload",
-    title: "Upload confirmation",
-    category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-upload-confirmation.jpeg",
-    caption:
-      "Real capture: the app asks for confirmation before sending queued media to the server, then reports the result.",
-    credit: "Captured from the ScanVault mobile application",
-  },
-  {
-    id: "mobile-selection",
-    title: "Batch photo selection",
-    category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-batch-selection.jpeg",
-    caption:
-      "Real capture: several images selected inside a folder, ready to upload as one confirmed batch.",
-    credit: "Captured from the ScanVault mobile application",
-  },
-  {
-    id: "admin-create-user",
-    title: "Create user form",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-create-user-form.jpeg",
-    caption:
-      "Real portal capture: name, email, password, role and max limit fields, with the available limit shown below the form.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-manager-filled",
-    title: "Creating a manager account",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-create-manager-filled.jpeg",
-    caption:
-      "Real portal capture: the same form completed for a manager with a max limit of four users.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-limit",
-    title: "Creation limit reached",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-creation-limit-reached.jpeg",
-    caption:
-      "Real portal capture: when the available limit reaches zero, the guardrail blocks the form and asks the admin to contact the super admin.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-manager-list",
-    title: "Manager list",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-manager-list.jpeg",
-    caption:
-      "Real portal capture: searchable manager table with email, maximum limit, edit and delete actions.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-user-photos",
-    title: "User photo explorer",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-user-photos.jpeg",
-    caption:
-      "Real portal capture: user cards with photo totals and a folder search bar for opening a user's media.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-assign-user",
-    title: "Assign user to company",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-assign-user-company.jpeg",
-    caption:
-      "Real portal capture: tenant assignment screen used to move an existing account into a company workspace.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
+    key: "other",
+    title: "Other photos",
+    note: "Everything else the team shared.",
   },
 ];
+
+function toPhoto(image) {
+  const title = image.title || image.name || "Untitled media";
+
+  return {
+    id: `photo-${image.id}`,
+    title,
+    alt: image.alt || title,
+    src: image.url,
+    section: SECTIONS.some((section) => section.key === image.category)
+      ? image.category
+      : "other",
+    caption:
+      image.source === "url"
+        ? "Shared via a web link in the admin panel."
+        : "Uploaded via the admin panel.",
+    kind: image.source === "url" ? "Web photo" : "Uploaded photo",
+    isVideo: /^video\//.test(image.mimeType || ""),
+  };
+}
 
 export default function Gallery() {
-  const [category, setCategory] = useState("All");
+  const [photos, setPhotos] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [brokenIds, setBrokenIds] = useState([]);
   const [activeIndex, setActiveIndex] = useState(null);
   const closeRef = useRef(null);
+  const requestId = useRef(0);
 
-  const filtered =
-    category === "All" ? galleryItems : galleryItems.filter((item) => item.category === category);
+  const loadPhotos = useCallback(async () => {
+    const currentRequest = requestId.current + 1;
+    requestId.current = currentRequest;
 
-  const activeItem = activeIndex === null ? null : filtered[activeIndex];
-
-  useEffect(() => {
+    setStatus("loading");
     setActiveIndex(null);
-  }, [category]);
+
+    try {
+      const images = await getGalleryImages();
+      if (currentRequest !== requestId.current) return;
+
+      setPhotos(images.map(toPhoto));
+      setBrokenIds([]);
+      setStatus("ready");
+    } catch {
+      if (currentRequest !== requestId.current) return;
+
+      setPhotos([]);
+      setBrokenIds([]);
+      setStatus("error");
+    }
+  }, []);
 
   useEffect(() => {
-    if (activeIndex === null) return undefined;
+    loadPhotos();
+  }, [loadPhotos]);
+
+  const markBroken = useCallback((id) => {
+    setBrokenIds((current) => (current.includes(id) ? current : [...current, id]));
+    setActiveIndex(null);
+  }, []);
+
+  const activeItem = activeIndex === null ? null : photos[activeIndex];
+
+  useEffect(() => {
+    if (!activeItem) return undefined;
 
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") setActiveIndex(null);
       if (event.key === "ArrowRight") {
-        setActiveIndex((current) => (current + 1) % filtered.length);
+        setActiveIndex((current) => (current + 1) % photos.length);
       }
       if (event.key === "ArrowLeft") {
-        setActiveIndex((current) => (current - 1 + filtered.length) % filtered.length);
+        setActiveIndex((current) => (current - 1 + photos.length) % photos.length);
       }
     };
 
@@ -164,105 +121,159 @@ export default function Gallery() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIndex, filtered.length]);
+  }, [activeItem, photos.length]);
 
-  const countFor = (name) =>
-    name === "All" ? galleryItems.length : galleryItems.filter((item) => item.category === name).length;
+  // Add the position in the full list, so the lightbox can keep navigating
+  // with the arrow keys even though the grid is split into sections.
+  const groups = SECTIONS.map((section) => ({
+    ...section,
+    items: photos
+      .map((photo, index) => ({ photo, index }))
+      .filter(({ photo }) => photo.section === section.key),
+  })).filter((section) => section.items.length > 0);
+
+  const heroNote =
+    status === "loading"
+      ? "Loading the latest photos…"
+      : status === "error"
+        ? "Photos are unavailable right now"
+        : photos.length === 0
+          ? "No photos yet — check back soon"
+          : `${photos.length} ${photos.length === 1 ? "photo" : "photos"} · tap any photo to view it bigger`;
 
   return (
     <>
       <PageHero
-        eyebrow="Interface gallery"
-        title="Real screenshots from the app and the portal"
-        text="Every image on this page is a real capture from the ScanVault Flutter app or the Laravel Filament portal. No mockups, no generated previews."
+        eyebrow="Gallery"
+        title="Real photos, straight from the app"
+        text="Every photo here is added by the team in the admin panel — nothing is built into the site. Add or hide a photo there, and it changes here too."
         breadcrumb={[{ label: "Gallery" }]}
-        note={`${galleryItems.length} real screenshots · click any card to open the lightbox`}
+        note={heroNote}
       />
 
       <section className="section">
         <div className="container-vault">
-          <div className="filter-row" role="group" aria-label="Filter gallery by module">
-            {galleryCategories.map((name) => (
-              <button
-                key={name}
-                type="button"
-                className={`filter-btn ${category === name ? "is-active" : ""}`}
-                aria-pressed={category === name}
-                onClick={() => setCategory(name)}
-              >
-                {name}
-                <span className="filter-btn__count">{countFor(name)}</span>
-              </button>
-            ))}
-          </div>
+          {status === "loading" && (
+            <div className="gallery-state" role="status" aria-live="polite">
+              <span className="gallery-state__icon">
+                <i className="bi bi-arrow-repeat" aria-hidden="true" />
+              </span>
+              <h2>Loading photos…</h2>
+              <p>Getting the latest photos for you…</p>
+            </div>
+          )}
 
-          {galleryGroups
-            .filter((group) => category === "All" || category === group.category)
-            .map((group) => {
-              const items = filtered.filter((item) => item.category === group.category);
-              const isMobile = group.category === "Mobile App";
+          {status === "error" && (
+            <div className="gallery-state" role="status">
+              <span className="gallery-state__icon">
+                <i className="bi bi-image" aria-hidden="true" />
+              </span>
+              <h2>Photos couldn't load</h2>
+              <p>
+                Sorry — we couldn't reach the gallery just now. Give it a moment and tap
+                "Try again".
+              </p>
+              <Button variant="outline" icon="bi-arrow-clockwise" onClick={loadPhotos}>
+                Try again
+              </Button>
+            </div>
+          )}
 
-              return (
-                <section
-                  className="gallery-group"
-                  key={group.category}
-                  aria-label={group.title}
-                >
+          {status === "ready" && photos.length === 0 && (
+            <div className="gallery-state" role="status">
+              <span className="gallery-state__icon">
+                <i className="bi bi-images" aria-hidden="true" />
+              </span>
+              <h2>No photos yet</h2>
+              <p>The team hasn't shared photos yet. Check back soon!</p>
+            </div>
+          )}
+
+          {status === "ready" && photos.length > 0 && (
+            <>
+              {groups.map((group) => (
+                <section className="gallery-group" key={group.key} aria-labelledby={`gallery-${group.key}`}>
                   <div className="gallery-group__head">
-                    <h3 className="gallery-group__title">{group.title}</h3>
+                    <div>
+                      <h2 className="gallery-group__title" id={`gallery-${group.key}`}>
+                        {group.title}
+                      </h2>
+                      <p className="gallery-group__note">{group.note}</p>
+                    </div>
                     <span className="gallery-group__meta">
-                      {items.length} screens · {group.meta}
+                      {group.items.length} {group.items.length === 1 ? "image" : "images"}
                     </span>
                   </div>
 
                   <div
-                    className={`gallery-grid ${isMobile ? "gallery-grid--mobile" : "gallery-grid--portal"}`}
+                    className={`gallery-grid${group.key === "mobile" ? " gallery-grid--mobile" : ""}`}
                   >
-                    {items.map((item, index) => (
-                      <Reveal key={item.id} delay={(index % 4) * 60}>
-                        <button
-                          type="button"
-                          className="gallery-card"
-                          onClick={() =>
-                            setActiveIndex(filtered.findIndex((entry) => entry.id === item.id))
-                          }
-                          aria-label={`Open ${item.title} in the lightbox`}
-                        >
-                          <span
-                            className={`gallery-card__media ${
-                              isMobile
-                                ? "gallery-card__media--contain"
-                                : "gallery-card__media--wide"
-                            }`}
-                          >
-                            <img src={item.src} alt={item.caption} />
-                            <span className="gallery-card__zoom" aria-hidden="true">
-                              <i className="bi bi-arrows-fullscreen" />
-                            </span>
-                          </span>
-                          <span className="gallery-card__body">
-                            <span className="gallery-card__title">{item.title}</span>
-                            <span className="gallery-card__cat">{item.category}</span>
-                            <span className="gallery-card__tags">
-                              <span className="badge-soft badge-soft--real">
-                                <i className="bi bi-camera" aria-hidden="true" /> Real screenshot
+                    {group.items.map(({ photo, index }) => {
+                      const isBroken = brokenIds.includes(photo.id);
+                      const mediaClass = `gallery-card__media${
+                        group.key === "mobile" ? " gallery-card__media--contain" : ""
+                      }`;
+
+                      return (
+                        <Reveal key={photo.id} delay={(index % 4) * 60}>
+                          {isBroken ? (
+                            <div className="gallery-card gallery-card--missing">
+                              <span className={mediaClass}>
+                                <span className="gallery-card__missing">
+                                  <i className="bi bi-image" aria-hidden="true" />
+                                  <span>Photo can't be shown</span>
+                                </span>
                               </span>
-                            </span>
-                          </span>
-                        </button>
-                      </Reveal>
-                    ))}
+                              <span className="gallery-card__body">
+                                <span className="gallery-card__title">{photo.title}</span>
+                                <span className="gallery-card__cat">This photo couldn't load.</span>
+                              </span>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="gallery-card"
+                              onClick={() => setActiveIndex(index)}
+                              aria-label={`Open ${photo.title} in the lightbox`}
+                            >
+                              <span className={mediaClass}>
+                                {photo.isVideo ? (
+                                  <video src={photo.src} controls preload="metadata" />
+                                ) : (
+                                  <img
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={() => markBroken(photo.id)}
+                                  />
+                                )}
+                                <span className="gallery-card__zoom" aria-hidden="true">
+                                  <i className="bi bi-arrows-fullscreen" />
+                                </span>
+                              </span>
+                              <span className="gallery-card__body">
+                                <span className="gallery-card__title">{photo.title}</span>
+                                <span className="gallery-card__cat">{photo.kind}</span>
+                              </span>
+                            </button>
+                          )}
+                        </Reveal>
+                      );
+                    })}
                   </div>
                 </section>
-              );
-            })}
+              ))}
 
-          <div className="legend-row">
-            <span className="badge-soft badge-soft--real">
-              <i className="bi bi-camera" aria-hidden="true" /> Real screenshot
-            </span>
-            <p>Captured from the actual ScanVault mobile app or Laravel Filament portal.</p>
-          </div>
+              <div className="legend-row">
+                <span className="badge-soft">
+                  <i className="bi bi-images" aria-hidden="true" />
+                  {photos.length} {photos.length === 1 ? "photo" : "photos"}
+                </span>
+                <p>All photos are managed by the team in the admin panel.</p>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -271,41 +282,42 @@ export default function Gallery() {
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="Why this matters"
-                title="Real product images build real trust"
-                text="A portfolio gallery should show what exists. Every image here comes from the working app or portal, so you can compare the website story with the actual screens."
+                eyebrow="Always up to date"
+                title="One place manages every photo"
+                text="This gallery reads directly from the admin panel. Add, hide or delete a photo there — this page updates itself."
               />
               <p>
-                The refreshed mobile captures show the folder counts, the folder tabs and the real
-                upload dialog. The portal captures show the Filament sidebar, validation messages and
-                the “limit reached” state.
+                Photos can be uploaded as a file or added with a web link, and each one is filed
+                under Phone app, Admin panel or Other photos — so the page stays tidy as it grows.
               </p>
               <p>
-                The interactive demos elsewhere on the site use sample data. They are labelled as
-                demos, not presented as live product screenshots.
+                Demos elsewhere on the site use sample data and say so clearly. They are never
+                mixed in with these real gallery photos.
               </p>
             </Reveal>
 
             <Reveal delay={90}>
               <div className="panel">
-                <h3 style={{ fontSize: "1.05rem" }}>What is shown here</h3>
+                <h3 style={{ fontSize: "1.05rem" }}>How it works</h3>
                 <div className="stat-band" style={{ marginBottom: "20px" }}>
                   <div className="stat-band__item">
-                    <div className="stat-band__value">{galleryItems.length}</div>
-                    <div className="stat-band__label">Real screenshots</div>
+                    <div className="stat-band__value">
+                      {status === "ready" ? photos.length : "—"}
+                    </div>
+                    <div className="stat-band__label">Photos showing now</div>
                   </div>
                   <div className="stat-band__item">
-                    <div className="stat-band__value">0</div>
-                    <div className="stat-band__label">Generated previews</div>
+                    <div className="stat-band__value">Admin</div>
+                    <div className="stat-band__label">Managed in</div>
                   </div>
                 </div>
                 <ul className="check-list">
-                  <li>Mobile screens: real captures from the Flutter build.</li>
-                  <li>Portal screens: real captures from the Filament portal.</li>
-                  <li>No concept images or AI-generated mockups are used.</li>
+                  <li>The team adds photos in the dashboard's Gallery section.</li>
+                  <li>Only photos marked "visible" appear here.</li>
+                  <li>Hide or delete one there — it's gone here on the next visit.</li>
                 </ul>
-                <Button to="/modules/admin" variant="outline" iconRight="bi-arrow-right" className="mt-32">
-                  Read about the admin module
+                <Button to="/contact" variant="outline" iconRight="bi-arrow-right" className="mt-32">
+                  Ask us about photos
                 </Button>
               </div>
             </Reveal>
@@ -317,11 +329,11 @@ export default function Gallery() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="See the screens inside their modules"
-              text="The gallery shows what the system looks like. The module pages explain what each screen controls."
+              title="Want to see it in action?"
+              text="These photos show the real system. Feature and module pages explain how scanning, storage and access work behind them."
               actions={[
-                { to: "/modules", label: "Explore modules", icon: "bi-layers" },
-                { to: "/features/mobile-app", label: "Mobile app details", variant: "ghost", icon: "bi-phone" },
+                { to: "/features", label: "See features", icon: "bi-stars" },
+                { to: "/contact", label: "Talk to us", variant: "ghost", icon: "bi-envelope" },
               ]}
             />
           </Reveal>
@@ -341,7 +353,9 @@ export default function Gallery() {
           <div className="lightbox__top">
             <div>
               <h3>{activeItem.title}</h3>
-              <p>{activeItem.category} · Real screenshot · {activeItem.credit}</p>
+              <p>
+                {activeItem.kind} · {activeItem.caption}
+              </p>
             </div>
             <button
               type="button"
@@ -358,20 +372,22 @@ export default function Gallery() {
             <button
               type="button"
               className="lightbox__nav"
-              onClick={() => setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length)}
+              onClick={() => setActiveIndex((activeIndex - 1 + photos.length) % photos.length)}
               aria-label="Previous image"
             >
               <i className="bi bi-chevron-left" aria-hidden="true" />
             </button>
 
             <figure className="lightbox__figure">
-              <img src={activeItem.src} alt={activeItem.caption} />
+              {activeItem.isVideo
+                ? <video src={activeItem.src} controls autoPlay preload="metadata" />
+                : <img src={activeItem.src} alt={activeItem.alt} />}
             </figure>
 
             <button
               type="button"
               className="lightbox__nav"
-              onClick={() => setActiveIndex((activeIndex + 1) % filtered.length)}
+              onClick={() => setActiveIndex((activeIndex + 1) % photos.length)}
               aria-label="Next image"
             >
               <i className="bi bi-chevron-right" aria-hidden="true" />
@@ -380,7 +396,7 @@ export default function Gallery() {
 
           <div className="lightbox__foot">
             <p style={{ margin: "0 0 4px" }}>{activeItem.caption}</p>
-            {activeIndex + 1} / {filtered.length} · Use arrow keys to navigate, Esc to close
+            {activeIndex + 1} / {photos.length} · Arrow keys to move · Esc to close
           </div>
         </div>
       )}

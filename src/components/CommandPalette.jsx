@@ -13,9 +13,9 @@ const pageCommands = [
   { to: "/modules/manager", label: "Manager module", meta: "Tier 02 · team documents and quotas", icon: "bi-people", group: "Module", keywords: "tier 2 team" },
   { to: "/modules/admin", label: "Admin module", meta: "Tier 01 · company control centre", icon: "bi-buildings", group: "Module", keywords: "tier 1 company" },
   { to: "/about", label: "About ScanVault", meta: "Background, scope and technology", icon: "bi-info-circle", group: "Page", keywords: "project story stack" },
-  { to: "/gallery", label: "Gallery", meta: "Real app and portal screenshots", icon: "bi-images", group: "Page", keywords: "screenshots lightbox" },
-  { to: "/faq", label: "FAQ", meta: "Twelve straight answers", icon: "bi-question-circle", group: "Page", keywords: "questions help" },
-  { to: "/contact", label: "Contact", meta: "Send a demonstration message", icon: "bi-envelope", group: "Page", keywords: "form message email" },
+  { to: "/gallery", label: "Gallery", meta: "Photos managed in the admin panel", icon: "bi-images", group: "Page", keywords: "photos lightbox" },
+  { to: "/faq", label: "FAQ", meta: "Eleven straight answers", icon: "bi-question-circle", group: "Page", keywords: "questions help" },
+  { to: "/contact", label: "Contact", meta: "Send a message to the admin panel", icon: "bi-envelope", group: "Page", keywords: "form message email" },
 ];
 
 const featureCommands = features.map((feature) => ({

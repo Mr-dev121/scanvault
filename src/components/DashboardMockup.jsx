@@ -1,7 +1,7 @@
 const configs = {
   admin: {
     title: "Dashboard",
-    subtitle: "ExcelSource · Company admin",
+    subtitle: "Company admin",
     nav: [
       { label: "Dashboard", icon: "bi-grid-1x2-fill", active: true },
       { label: "Create users", icon: "bi-person-plus" },
@@ -53,7 +53,7 @@ const configs = {
   },
   user: {
     title: "My documents",
-    subtitle: "User · ExcelSource",
+    subtitle: "User",
     nav: [
       { label: "Overview", icon: "bi-grid-1x2-fill", active: true },
       { label: "My documents", icon: "bi-file-earmark-text" },

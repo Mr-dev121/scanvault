@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import AdminApp from "./admin/AdminApp.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -16,7 +17,8 @@ import Gallery from "./pages/Gallery.jsx";
 import AdminDashboardFeatures from "./pages/AdminDashboardFeatures.jsx";
 import AdminModule from "./pages/AdminModule.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import "./pages/Contact.css";
+import Preloader from "./components/Preloader.jsx";
+import "./components/Preloader.css";
 
 const pageTitles = {
   "/": "ScanVault — Smart Document Scanning & Management",
@@ -44,6 +46,19 @@ function DocumentTitle() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  // The admin console is a self-contained React app: no public header, footer
+  // or preloader, and its own styles scoped under .admin-console.
+  if (isAdmin) {
+    return (
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+      </Routes>
+    );
+  }
+
   return (
     <div className="app-shell">
       <ScrollToTop />
@@ -51,6 +66,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+      <Preloader />
       <Header />
       <main id="main-content">
         <Routes>
