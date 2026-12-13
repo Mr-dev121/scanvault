@@ -1,0 +1,105 @@
+/* ============================================================
+   ScanVault — motion and scroll reveal
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 0.68, 0, 1),
+    transform 0.75s cubic-bezier(0.22, 0.68, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--left {
+  transform: translateX(-28px);
+}
+
+.reveal--right {
+  transform: translateX(28px);
+}
+
+.reveal--scale {
+  transform: scale(0.96);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-hero h1,
+.page-hero p,
+.page-hero .eyebrow {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.page-hero p {
+  animation-delay: 0.08s;
+}
+
+/* Hero entrance starts as the preloader curtain lifts (see Preloader.jsx),
+   so the delays begin at 0.7s and the stagger is actually visible. */
+.hero__visual {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 0.68, 0, 1) both;
+  animation-delay: 0.95s;
+}
+
+/* Staggered entrance for the hero copy block */
+.hero__content > * {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 0.68, 0, 1) both;
+  animation-delay: 0.7s;
+}
+
+.hero__content > *:nth-child(2) {
+  animation-delay: 0.78s;
+}
+
+.hero__content > *:nth-child(3) {
+  animation-delay: 0.86s;
+}
+
+.hero__content > *:nth-child(4) {
+  animation-delay: 0.94s;
+}
+
+.hero__content > *:nth-child(5) {
+  animation-delay: 1.02s;
+}
+
+.page-hero .breadcrumb-vault,
+.page-hero .page-hero__note {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
