@@ -1,3 +1,9 @@
+<div align="center">
+  <img src=".github/assets/banner.svg" alt="ScanVault — scan, organise and archive documents anywhere" width="100%">
+</div>
+
+<div align="center">
+
 ### Smart document scanning & management, end to end
 
 A Flutter capture app that pushes scanned media into a role-based **Laravel Filament** portal.
@@ -220,4 +226,3 @@ ScanVault is developed by [Techstrota](https://techstrota.com). Third-party prod
   <img src=".github/assets/divider.svg" alt="" width="100%">
   <sub>Built with React, Vite and an unreasonable amount of care for dark mode.</sub>
 </div>
->>>>>>> 201d1b950d9cfb297e482fe41e2a315a1cba0f7b
