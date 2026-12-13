@@ -96,7 +96,6 @@ export default function MobileAppFeatures() {
         title="The app that starts it all"
         text="The ScanVault phone app does one job really well: sign in → pick a folder → scan → confirm → upload."
         breadcrumb={[{ label: "Features", to: "/features" }, { label: "Phone App" }]}
-        note="Live on Google Play · every screen here is a real photo of the app."
       />
 
       <section className="section">
@@ -157,7 +156,7 @@ export default function MobileAppFeatures() {
           <Reveal>
             <SectionTitle
               eyebrow="Screen tour"
-              title="5 real screens, 5 clear jobs"
+              title="Mobile app screenshots"
               text="Each screen does one task. These are real app photos — not mockups."
               center
             />
@@ -249,28 +248,6 @@ export default function MobileAppFeatures() {
           </div>
         </div>
       </section>
-
-      <section className="section">
-        <div className="container-vault">
-          <Reveal className="demo-note">
-            <i className="bi bi-info-circle" aria-hidden="true" />
-            <p>
-              <strong>Real photos only:</strong> every phone image here is from the live Android
-              app. Demos elsewhere use sample data and say so.
-            </p>
-          </Reveal>
-
-          <div className="btn-row mt-32">
-            <Button href={PLAY_STORE_URL} icon="bi-google-play">
-              Get it on Google Play
-            </Button>
-            <Button to="/gallery" variant="outline" icon="bi-images">
-              See all photos
-            </Button>
-          </div>
-        </div>
-      </section>
-
       <section className="section section--surface">
         <div className="container-vault">
           <Reveal>

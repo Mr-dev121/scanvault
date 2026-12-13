@@ -50,7 +50,6 @@ export default function Features() {
         title="Everything you need to go paperless"
         text="More than one screen: a phone scanner connected to manager and admin dashboards, so files stay organised from scan to check."
         breadcrumb={[{ label: "Features" }]}
-        note="From the live ScanVault app and dashboards."
       />
 
       <section className="section">
