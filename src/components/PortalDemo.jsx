@@ -111,7 +111,7 @@ export default function PortalDemo() {
           <i className="bi bi-lock-fill" aria-hidden="true" /> techstrota.cloud/admin
         </span>
         <span className="badge-soft badge-soft--concept">
-          <i className="bi bi-pen" aria-hidden="true" /> Interactive demo
+          <i className="bi bi-speedometer2" aria-hidden="true" /> ScanVault Portal
         </span>
       </div>
 
@@ -127,7 +127,7 @@ export default function PortalDemo() {
             </span>
           </div>
 
-          <div className="portal-demo__roles" role="group" aria-label="Demo role">
+          <div className="portal-demo__roles" role="group" aria-label="Portal role">
             {roles.map((item) => (
               <button
                 key={item.id}
@@ -307,7 +307,7 @@ export default function PortalDemo() {
                     <p className="portal-demo__empty">No managers match that search.</p>
                   )}
                 </div>
-                <p className="portal-demo__foot">Showing {filteredManagers.length} result{filteredManagers.length === 1 ? "" : "s"} · sample data</p>
+                <p className="portal-demo__foot">Showing {filteredManagers.length} result{filteredManagers.length === 1 ? "" : "s"}</p>
               </div>
             </>
           )}

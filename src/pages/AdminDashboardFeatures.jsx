@@ -1,76 +1,82 @@
-import { useState } from "react";
+import PageHero from "../components/PageHero.jsx";
 import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
-import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { publicAsset } from "../utils/helpers.js";
 
-const dashboardSections = [
+const adminCapabilities = [
   {
     icon: "bi-speedometer2",
-    title: "Used vs. left",
-    text: "One clear view of used capacity and what's still available — no table-reading needed.",
+    title: "Company overview",
+    text: "View the users and managers connected to your company, together with the documents and storage information needed for day-to-day administration.",
   },
   {
     icon: "bi-table",
     title: "Manager list",
-    text: "Every manager with their limit, used spots and spots left — searchable.",
+    text: "Review each manager in your company and see their assigned user limit, current usage and remaining account capacity without navigating unrelated company data.",
   },
   {
     icon: "bi-person-plus",
-    title: "Create users",
-    text: "One form makes a manager or a user, with checks on role, password and limit.",
+    title: "Create accounts",
+    text: "Add managers or users through controlled account forms. Required details and role checks help ensure that each account belongs to the correct company and responsibility level.",
   },
   {
     icon: "bi-images",
-    title: "Photo explorer",
-    text: "Tap a user card to open their folders, view files and download.",
+    title: "Review documents",
+    text: "Open an authorised user's folders and uploaded files, review available documents and download material needed for company operations or record keeping.",
   },
   {
     icon: "bi-shield-lock",
-    title: "Permissions",
-    text: "Delete and backup actions stay separate from browsing, to prevent accidents.",
+    title: "Control access",
+    text: "Use role restrictions to separate dashboard actions. Company separation remains in place, so an admin can work only with people and documents belonging to their own company.",
   },
   {
     icon: "bi-diagram-3",
-    title: "Move users between companies",
-    text: "Assign an existing account to a company — no recreating, no lost files.",
+    title: "Manage organisation",
+    text: "Update account assignments and organisational information without creating duplicate records unnecessarily. Changes are made through the appropriate admin controls.",
   },
 ];
 
-const activityRows = [
-  { event: "Manager created", detail: "exmanager1 · limit 4", time: "09:30" },
-  { event: "User account created", detail: "field.ops · role: user", time: "09:12" },
-  { event: "Photos uploaded", detail: "3 files · Site A · Foundation", time: "08:55" },
-  { event: "Weak password blocked", detail: "Password too weak — rejected", time: "08:40" },
-  { event: "User moved to company", detail: "Account reassigned", time: "Yesterday" },
+const adminWorkflow = [
+  {
+    title: "Open the admin dashboard",
+    text: "Sign in with an authorised company-admin account. The dashboard displays only the organisation, users and documents assigned to that company.",
+  },
+  {
+    title: "Review the manager list",
+    text: "Check how many managers are active and review the number of user accounts assigned to each one. This gives you an immediate view of team capacity.",
+  },
+  {
+    title: "Set a manager's user limit",
+    text: "When a manager is created or updated, assign the maximum number of users that manager may add. The limit should reflect the company's planned team size.",
+  },
+  {
+    title: "Create authorised accounts",
+    text: "Add a manager or user using the correct role and company. Verify the account details before saving so that files and permissions remain associated with the right team.",
+  },
+  {
+    title: "Monitor usage and documents",
+    text: "Use the dashboard totals and user views to understand team activity, storage use and document uploads. Open individual folders only when a review or download is required.",
+  },
+  {
+    title: "Maintain the limit",
+    text: "When a manager reaches the set number of users, the system prevents extra accounts until the admin changes the limit. This keeps team growth planned and controlled.",
+  },
 ];
 
 export default function AdminDashboardFeatures() {
-  const [limit, setLimit] = useState(4);
-  const [created, setCreated] = useState(3);
-
-  const available = Math.max(limit - created, 0);
-  const blocked = available === 0;
-
-  const updateLimit = (next) => {
-    setLimit(next);
-    setCreated((current) => Math.min(current, next));
-  };
-
   return (
     <>
       <PageHero
         eyebrow="Admin dashboard"
         title="Your control centre at a glance"
-        text="The first screen after admin sign-in: totals, the manager table, and one-tap account creation."
+        text="The admin dashboard provides a focused view of your company: managers, users, document activity and account limits. It gives an authorised administrator the controls needed to manage the organisation without exposing information from another company."
         breadcrumb={[
           { label: "Features", to: "/features" },
           { label: "Admin Dashboard" },
         ]}
-        note="Route: /features/admin-dashboard"
       />
 
       <section className="section">
@@ -79,20 +85,20 @@ export default function AdminDashboardFeatures() {
             <Reveal>
               <SectionTitle
                 eyebrow="Overview"
-                title="Three answers, instantly"
-                text="How many people? How much storage? Has any manager hit their limit? The dashboard answers all three at a glance."
+                title="Manage the company from one workspace"
+                text="Use the dashboard to review team structure, create accounts and check the documents associated with your organisation."
               />
-              <ul className="check-list">
-                <li>All users and managers in your company.</li>
-                <li>Documents uploaded, by manager and by user.</li>
-                <li>Storage used vs. your allowance.</li>
-                <li>Recent changes that affect limits.</li>
-                <li>Quick links to people and reports.</li>
-              </ul>
+              <p>
+                The dashboard is intended for operational administration rather than everyday
+                document capture. Admins review the overall structure, set the capacity for
+                managers and open authorised records when a document needs to be checked or
+                downloaded.
+              </p>
+              <p>
+                The workspace remains limited to the signed-in company's data. It does not
+                provide a path to another organisation's users or document folders.
+              </p>
               <div className="chip-row mt-32">
-                <span className="chip chip--demo">
-                  <i className="bi bi-eyedropper" aria-hidden="true" /> Sample data below
-                </span>
                 <span className="chip chip--cyan">
                   <i className="bi bi-shield-check" aria-hidden="true" /> Role-restricted
                 </span>
@@ -119,141 +125,14 @@ export default function AdminDashboardFeatures() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Key numbers"
-              title="What the dashboard measures"
-              text="Every number belongs to your company only. (The super admin is the only role who sees more.)"
-              center
-            />
-          </Reveal>
-
-          <Reveal className="stat-band">
-            <div className="stat-band__item">
-              <div className="stat-band__value">24</div>
-              <div className="stat-band__label">People in the company</div>
-            </div>
-            <div className="stat-band__item">
-              <div className="stat-band__value">06</div>
-              <div className="stat-band__label">Managers added</div>
-            </div>
-            <div className="stat-band__item">
-              <div className="stat-band__value">1,284</div>
-              <div className="stat-band__label">Documents stored</div>
-            </div>
-            <div className="stat-band__item">
-              <div className="stat-band__value">68%</div>
-              <div className="stat-band__label">Storage used</div>
-            </div>
-          </Reveal>
-          <p className="text-muted-vault center" style={{ fontSize: "0.78rem", marginTop: "14px" }}>
-            Demo numbers — the live dashboard calculates these from real records.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-vault">
-          <div className="split">
-            <Reveal>
-              <SectionTitle
-                eyebrow="Try it: the limit demo"
-                title="Hit the limit. See what happens."
-                text="The real portal refuses new users at zero slots left. Try it here — safely, with pretend data."
-              />
-              <p>
-                Drag the slider to change the maximum, then add pretend users. At zero slots the
-                button disables itself and explains why — just like the real "limit reached"
-                screen.
-              </p>
-              <div className="demo-note">
-                <i className="bi bi-laptop" aria-hidden="true" />
-                <p>
-                  Just a demo in your browser — nothing is saved and no real account is created.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="demo-control">
-                <div className="demo-control__row">
-                  <label htmlFor="limit-range" style={{ fontSize: "0.82rem", fontWeight: 600, color: "#fff" }}>
-                    Maximum users
-                  </label>
-                  <span className="demo-control__value">{limit}</span>
-                </div>
-                <input
-                  id="limit-range"
-                  className="form-range"
-                  type="range"
-                  min="1"
-                  max="8"
-                  step="1"
-                  value={limit}
-                  onChange={(event) => updateLimit(Number(event.target.value))}
-                />
-
-                <div className="demo-control__row" style={{ marginTop: "18px" }}>
-                  <span>Accounts created</span>
-                  <span className="demo-control__value">
-                    {created} / {limit}
-                  </span>
-                </div>
-                <div className="meter" style={{ background: "rgba(148,178,214,.18)" }}>
-                  <span
-                    className="meter__fill"
-                    style={{
-                      width: `${limit === 0 ? 0 : Math.min((created / limit) * 100, 100)}%`,
-                    }}
-                  />
-                </div>
-
-                <div className={`demo-alert ${blocked ? "" : "demo-alert--ok"}`} role="status">
-                  <i className={`bi ${blocked ? "bi-exclamation-triangle" : "bi-check-circle"}`} aria-hidden="true" />
-                  <span>
-                    {blocked
-                      ? "Limit reached — no more users can be created. Ask the super admin for more slots."
-                      : `${available} slot${available === 1 ? "" : "s"} still available.`}
-                  </span>
-                </div>
-
-                <div className="btn-row" style={{ marginTop: "18px" }}>
-                  <Button
-                    size="sm"
-                    icon="bi-person-plus"
-                    disabled={blocked}
-                    onClick={() => setCreated((current) => Math.min(current + 1, limit))}
-                  >
-                    Add a user (demo)
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    icon="bi-arrow-counterclockwise"
-                    onClick={() => {
-                      setLimit(4);
-                      setCreated(0);
-                    }}
-                  >
-                    Reset
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--navy">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Dashboard sections"
-              title="Everything in the sidebar"
-              text="Users, photos, folders and maintenance — grouped neatly in the left menu."
+              eyebrow="Core capabilities"
+              title="What the admin dashboard controls"
+              text="Each dashboard area has a specific purpose: account setup, team capacity, document review or company-level organisation."
               center
             />
           </Reveal>
           <div className="grid-3">
-            {dashboardSections.map((item, index) => (
+            {adminCapabilities.map((item, index) => (
               <Reveal key={item.title} delay={index * 55}>
                 <div className="feature-card">
                   <div className="feature-card__icon">
@@ -268,65 +147,63 @@ export default function AdminDashboardFeatures() {
         </div>
       </section>
 
+      <section className="section section--navy">
+        <div className="container-vault">
+          <Reveal>
+            <SectionTitle
+              eyebrow="Step by step"
+              title="How to use the admin dashboard"
+              text="The normal workflow starts with company access and ends with controlled account and document management."
+            />
+          </Reveal>
+          <div className="workflow">
+            {adminWorkflow.map((step, index) => (
+              <Reveal key={step.title} delay={index * 55}>
+                <div className="workflow-step">
+                  <span className="workflow-step__index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h4>{step.title}</h4>
+                    <p>{step.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container-vault">
-          <div className="split split--wide-right">
-            <Reveal>
-              <SectionTitle
-                eyebrow="Recent activity"
-                title="Important changes, logged"
-                text="Account changes and uploads are recorded here, because those are the events that affect limits and audits."
-              />
+          <Reveal>
+            <SectionTitle
+              eyebrow="Manager limits"
+              title="How user capacity stays controlled"
+              text="A manager receives a maximum number of users. The dashboard shows usage and prevents new accounts after the assigned capacity is reached."
+              center
+            />
+          </Reveal>
+          <Reveal>
+            <div className="panel" style={{ maxWidth: "820px", margin: "0 auto" }}>
               <p>
-                The dashboard also shows system health (storage, backups). On this website those
-                values are just for show — they're not connected to the live portal.
+                For example, if an admin assigns a manager a limit of five users, that manager
+                can create accounts until five users are active. When the limit is reached,
+                account creation pauses until the admin increases or otherwise updates the
+                allowance.
               </p>
-              <Button to="/modules/admin" variant="outline" iconRight="bi-arrow-right" className="mt-32">
-                Meet the admin module
-              </Button>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="panel">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 style={{ fontSize: "1rem", marginBottom: 0 }}>Recent activity</h3>
-                  <span className="badge-soft">Sample</span>
-                </div>
-                <div className="table-wrap">
-                  <table className="table-vault mini-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Event</th>
-                        <th scope="col">Detail</th>
-                        <th scope="col">Time</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {activityRows.map((row) => (
-                        <tr key={row.event + row.time}>
-                          <td style={{ fontWeight: 600, color: "var(--ink)" }}>{row.event}</td>
-                          <td>{row.detail}</td>
-                          <td>{row.time}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                <h3 style={{ fontSize: "0.95rem", marginTop: "26px" }}>System health</h3>
-                {[
-                  { label: "File storage", value: "68% used" },
-                  { label: "Monthly uploads", value: "42% used" },
-                  { label: "Backups done", value: "91% covered" },
-                ].map((item) => (
-                  <div className="settings-row" key={item.label}>
-                    <span>{item.label}</span>
-                    <strong>{item.value}</strong>
-                  </div>
-                ))}
+              <p style={{ marginBottom: 0 }}>
+                This rule keeps company growth deliberate. It prevents a team from exceeding
+                the approved size and gives the admin a clear view of which managers still
+                have capacity.
+              </p>
+              <div className="btn-row mt-32">
+                <Button to="/modules/admin" variant="outline" iconRight="bi-arrow-right">
+                  Meet the admin module
+                </Button>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -4,7 +4,7 @@ import { features } from "../data/features.js";
 import { modules } from "../data/modules.js";
 
 const pageCommands = [
-  { to: "/", label: "Home", meta: "Product overview and live portal demo", icon: "bi-house-door", group: "Page", keywords: "start landing scanvault" },
+  { to: "/", label: "Home", meta: "Product overview and portal", icon: "bi-house-door", group: "Page", keywords: "start landing scanvault" },
   { to: "/features", label: "Features overview", meta: "All nine capabilities", icon: "bi-grid-1x2", group: "Page", keywords: "capabilities matrix" },
   { to: "/modules", label: "Modules overview", meta: "Compare the three role workspaces", icon: "bi-layers", group: "Page", keywords: "roles compare" },
   { to: "/features/mobile-app", label: "Mobile application", meta: "Capture, folders, search and upload", icon: "bi-phone", group: "Page", keywords: "flutter app scanner" },

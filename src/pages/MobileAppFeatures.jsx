@@ -1,4 +1,3 @@
-import Button from "../components/Button.jsx";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
@@ -19,31 +18,43 @@ const screens = [
     id: "welcome",
     image: publicAsset("/uploads/mobile-welcome-screen.jpeg"),
     title: "Welcome screen",
-    text: "A friendly welcome screen with the ScanVault logo and one big sign-in button.",
+    step: "First view",
+    text: "The opening screen introduces ScanVault and provides a clear route to sign in. It keeps the first experience simple: open the app, continue to the login screen and enter the account details provided by your manager.",
   },
   {
     id: "login",
     image: publicAsset("/uploads/mobile-login-screen.jpeg"),
     title: "Secure sign-in",
-    text: "Sign in with the account your manager gave you. The app checks you in, then loads your folders.",
+    step: "Sign in",
+    text: "Users sign in with the account created for them by their manager; the app does not offer public registration. After authentication, the app loads only the folders and documents connected to that user's company and team.",
   },
   {
     id: "folders",
     image: publicAsset("/uploads/mobile-folder-list.jpeg"),
     title: "Your folders",
-    text: "Folders inside folders, with photo, video and PDF counts. Edit, share or delete from each card.",
+    step: "Choose a location",
+    text: "The folder list presents the document structure in a practical hierarchy. Folder cards show their contents and can provide actions for organising files, so a user can open the correct destination before scanning or uploading.",
   },
   {
     id: "upload",
     image: publicAsset("/uploads/mobile-upload-confirmation.jpeg"),
     title: "Confirm before upload",
-    text: "Nothing leaves your phone until you confirm. The app then tells you the result.",
+    step: "Review and confirm",
+    text: "Before a document leaves the phone, the app shows a confirmation step. This gives the user a final opportunity to review the action and avoid sending files from the wrong folder or in the wrong batch.",
   },
   {
     id: "selection",
     image: publicAsset("/uploads/mobile-batch-selection.jpeg"),
     title: "Pick many at once",
-    text: "Select several photos or PDFs in a folder, then upload them together in one tap.",
+    step: "Prepare a batch",
+    text: "Where multiple documents belong in one place, the app supports selecting more than one photo or PDF. The user can review the selected items together before starting the shared upload process.",
+  },
+  {
+    id: "subfolder",
+    image: publicAsset("/uploads/mobile-create-subfolder.jpeg"),
+    title: "Create a sub-folder",
+    step: "Keep structure clear",
+    text: "The sub-folder screen allows a user to divide a main folder into a more specific working category. A name such as a project, month or site helps everyone find documents consistently later.",
   },
 ];
 
@@ -51,41 +62,60 @@ const appFeatures = [
   {
     icon: "bi-camera",
     title: "Scan with the camera",
-    text: "Scan a paper document into the folder you picked, then check the preview before saving.",
+    text: "Use the phone camera to capture a bill, signed form, report or handover document. A preview gives you the chance to check readability before the file is assigned to a folder and prepared for upload.",
   },
   {
     icon: "bi-folder-plus",
     title: "Make sub-folders",
-    text: "Create a sub-folder while you scan, so new work always lands in the right place.",
+    text: "Organise a document collection before it becomes crowded. Sub-folders can represent a client, site, month or document type, allowing users to keep individual files in a location that matches the team's working process.",
   },
   {
     icon: "bi-images",
     title: "Upload from gallery",
-    text: "Choose existing photos or PDFs and upload them together — no one-by-one hassle.",
-  },
-  {
-    icon: "bi-cloud-arrow-up",
-    title: "Auto upload",
-    text: "Turn on auto-upload and finished scans send themselves — after your confirmation.",
+    text: "Documents do not always need to be photographed again. Existing images and PDFs can be selected from the phone and sent through the same folder-based upload process, reducing repeated data entry and avoiding unnecessary retakes.",
   },
   {
     icon: "bi-search",
     title: "Instant search",
-    text: "Find folders and files from the top bar — no manual digging.",
+    text: "Search for a document instead of manually opening every folder. Name, folder and date information help users locate the correct record quickly, especially when a project contains many bills or reports.",
   },
   {
     icon: "bi-shield-check",
     title: "Safe sign-in",
-    text: "Your sign-in turns into a secure token. No token, no folders.",
+    text: "The app uses secure account authentication to determine which folders and files a user may open. A person cannot use the phone app to enter the admin portal or view another company's documents.",
+  },
+  {
+    icon: "bi-cloud-arrow-up",
+    title: "Clear upload confirmation",
+    text: "The upload process is connected to the selected folder and company rather than acting as an anonymous file dump. The app confirms the transfer result, helping users identify a successful upload or repeat a failed attempt.",
   },
 ];
 
 const appWorkflow = [
-  "Open the app and sign in with your manager-given account.",
-  "Pick your company space, then a folder — or make a new sub-folder.",
-  "Scan with the camera, pick from your gallery, or add a PDF.",
-  "Check the preview and confirm the upload.",
-  "Your manager and admin can now see the file in their dashboards.",
+  {
+    title: "Open the app and sign in",
+    text: "Launch ScanVault and use the account created by your manager. Your account identifies the correct company and team; do not share sign-in details or allow another person to work under your identity.",
+  },
+  {
+    title: "Choose the destination folder",
+    text: "Open the company folder structure and move through the main folders until you reach the location that matches the document. You can create a sub-folder first if the subject or project does not already have a destination.",
+  },
+  {
+    title: "Add the document",
+    text: "Take a new picture with the camera, select an existing photo from the gallery or choose a PDF already stored on the device. Keep the complete document inside the frame and check that names, dates and amounts remain readable.",
+  },
+  {
+    title: "Review before saving",
+    text: "Open the preview and confirm that the correct page and file have been selected. If the image is blurred or incomplete, rescan or replace it before continuing. Good review at this point prevents extra work later.",
+  },
+  {
+    title: "Confirm the upload",
+    text: "Check the destination folder and selected file count, then confirm the upload. Wait for the app's success or failure response rather than closing the process immediately.",
+  },
+  {
+    title: "Let managers review the file",
+    text: "After the upload succeeds, the file becomes available to authorised managers and admins through their normal dashboards. Access remains limited to the company and the team rules of the signed-in user.",
+  },
 ];
 
 export default function MobileAppFeatures() {
@@ -94,7 +124,7 @@ export default function MobileAppFeatures() {
       <PageHero
         eyebrow="Phone app"
         title="The app that starts it all"
-        text="The ScanVault phone app does one job really well: sign in → pick a folder → scan → confirm → upload."
+        text="The ScanVault Android app turns a physical document into an organised digital record. Sign in with your manager-created account, choose the correct folder, capture or select a file, review it and upload it for secure team review."
         breadcrumb={[{ label: "Features", to: "/features" }, { label: "Phone App" }]}
       />
 
@@ -105,19 +135,21 @@ export default function MobileAppFeatures() {
               <SectionTitle
                 eyebrow="Overview"
                 title="Built for one hand and a stack of paper"
-                text="You're standing on site, not sitting at a desk. So every main button sits within thumb reach at the bottom."
+                text="The app is designed for field work, where a person may be standing at a site, holding a phone and managing paperwork between tasks."
               />
               <p>
-                The home screen shows the four things you actually do: open a folder, upload a
-                photo, scan a new document, or make a sub-folder. Nothing else competes for
-                attention.
+                The main experience focuses on practical document actions rather than administrative
+                dashboard controls. A user starts with the folders available to them, opens the
+                destination, and can either photograph a new record or choose an existing image
+                or PDF. The result is a simple and repeatable process that can be used even while
+                working away from an office.
               </p>
-              <ul className="check-list">
-                <li>Your manager creates your account — there's no public sign-up in the app.</li>
-                <li>Every file belongs to your company and folder, automatically.</li>
-                <li>Uploads are confirmed before they leave your phone.</li>
-                <li>No admin controls on the phone — ever.</li>
-              </ul>
+              <p>
+                The app does not turn a camera roll into an unlimited storage area. Every accepted
+                document is connected to the signed-in account, a selected folder and the user's
+                company. This connection makes files easier to organise and prevents information
+                from being separated from the team that owns it.
+              </p>
               <div className="chip-row mt-32">
                 <span className="chip chip--cyan">
                   <i className="bi bi-phone" aria-hidden="true" /> Flutter
@@ -156,8 +188,8 @@ export default function MobileAppFeatures() {
           <Reveal>
             <SectionTitle
               eyebrow="Screen tour"
-              title="Mobile app screenshots"
-              text="Each screen does one task. These are real app photos — not mockups."
+              title="A practical tour of the mobile app"
+              text="The screens below show the normal journey from welcome and sign-in through folder selection, document review and sub-folder organisation. Each step is designed to answer one question clearly before the user moves to the next."
               center
             />
           </Reveal>
@@ -170,6 +202,7 @@ export default function MobileAppFeatures() {
                     <img src={item.image} alt={`ScanVault mobile app: ${item.title}`} />
                   </div>
                   <div className="phone-item__text">
+                    <span className="phone-item__step">{item.step}</span>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                   </div>
@@ -185,8 +218,8 @@ export default function MobileAppFeatures() {
           <Reveal>
             <SectionTitle
               eyebrow="What it does"
-              title="Real features, zero exaggeration"
-              text="Exactly how the live app works — in plain words."
+              title="The capabilities users use every day"
+              text="These features support the complete document routine: capture, organise, find and transfer files without using a separate computer or mixing them with personal phone photos."
               center
             />
           </Reveal>
@@ -212,17 +245,18 @@ export default function MobileAppFeatures() {
             <Reveal>
               <SectionTitle
                 eyebrow="Step by step"
-                title="From sign-in to your manager's screen"
-                text="Five steps from phone to portal. Nothing uploads before you pick a folder."
+                title="From first sign-in to a reviewed document"
+                text="Follow this routine for a consistent result. Each step adds the context needed for your file to remain easy to locate and available only to the authorised team."
               />
               <div className="workflow">
                 {appWorkflow.map((step, index) => (
-                  <div className="workflow-step" key={step}>
-                    <span className="workflow-step__index">0{index + 1}</span>
+                  <div className="workflow-step" key={step.title}>
+                    <span className="workflow-step__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     <div>
-                      <p style={{ margin: 0, color: "rgba(207,224,243,.88)", fontSize: "0.9rem" }}>
-                        {step}
-                      </p>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
                     </div>
                   </div>
                 ))}
@@ -252,8 +286,8 @@ export default function MobileAppFeatures() {
         <div className="container-vault">
           <Reveal>
             <CTA
-              title="Follow a scan into the portal"
-              text="See the workspace your scan lands in — and how managers check it."
+              title="Continue from capture to review"
+              text="Explore the user module for the complete phone workspace, or see how managers use the web portal to review documents from their team."
               actions={[
                 { to: "/modules/user", label: "Open the user module", icon: "bi-person-badge" },
                 { to: "/modules/manager", label: "How managers check files", variant: "ghost", icon: "bi-people" },

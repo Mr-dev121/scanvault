@@ -29,6 +29,10 @@ function scanvault_image_categories(): array
             'label' => 'Admin panel',
             'description' => 'Screens from the PHP admin dashboard.',
         ],
+        'manager' => [
+            'label' => 'Manager panel',
+            'description' => 'Screens from the ScanVault manager panel.',
+        ],
         'other' => [
             'label' => 'Other images',
             'description' => 'Everything else the team wants to share.',

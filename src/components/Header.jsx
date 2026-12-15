@@ -385,27 +385,7 @@ export default function Header() {
             <Button to="/contact" icon="bi-arrow-up-right" onClick={() => setMenuOpen(false)}>
               Get started
             </Button>
-            {/* Social links sit in their own row, always below the button. */}
-            <nav className="mobile-nav__social" aria-label="Techstrota social media">
-              <span className="mobile-nav__social-label">Follow us</span>
-              <div className="mobile-nav__social-links">
-                <a href="https://www.instagram.com/techstrota/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on Instagram">
-                  <i className="bi bi-instagram" aria-hidden="true" />
-                </a>
-                <a href="https://www.facebook.com/people/Tech-Strota/61550062532070/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on Facebook">
-                  <i className="bi bi-facebook" aria-hidden="true" />
-                </a>
-                <a href="https://www.linkedin.com/company/techstrota/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on LinkedIn">
-                  <i className="bi bi-linkedin" aria-hidden="true" />
-                </a>
-                <a href="https://x.com/techstrota" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on X (Twitter)">
-                  <i className="bi bi-twitter-x" aria-hidden="true" />
-                </a>
-                <a href="https://www.youtube.com/@techstrota" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Techstrota on YouTube">
-                  <i className="bi bi-youtube" aria-hidden="true" />
-                </a>
-              </div>
-            </nav>
+            {/* Social links live in the footer only — not in the mobile menu. */}
           </div>
         </div>
       </div>

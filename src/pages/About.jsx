@@ -1,460 +1,465 @@
+import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
+import { publicAsset } from "../utils/helpers.js";
+import "./About.css";
 
-// Each objective is one clear message we want a visitor to remember.
-// We keep this data here in About.jsx so the whole About page lives in one file
-// (there is no separate aboutMessage.jsx).
-const objectives = [
+/* ------------------------------------------------------------------
+   ABOUT PAGE — professional structure, top to bottom:
+     1. Our story        — the company behind ScanVault
+     2. Our product      — what ScanVault is, with a real screen
+     3. How it works     — step by step, from sign-up to review
+     4. Who does what    — the three roles and their boundaries
+     5. Technology       — the proven stack underneath
+     6. Talk to us       — contact details and next steps
+   Company facts: https://techstrota.com/about
+   ------------------------------------------------------------------- */
+
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.techstrota.scanvault.business";
+
+/* How ScanVault works, end to end — one step at a time. */
+const flowSteps = [
   {
-    title: "Turn paper into digital files",
-    text: "Take a photo of any paper document and keep it in one safe place. Bills, signed forms and handovers are never lost when a phone or team member leaves.",
+    title: "Admin sets up the company",
+    text: "First, the company admin creates the workspace and adds manager accounts. For each manager, the admin also decides the maximum number of users — so team size is always planned, never accidental.",
   },
   {
-    title: "Everything in its place",
-    text: "Every scan goes into a folder — company, team, user — so files are easy to find and never scattered across personal phones.",
+    title: "Manager builds the team",
+    text: "Next, each manager creates accounts for their own field staff. Every account uses one slot of the manager's limit, and when the slots are finished, new accounts pause automatically until the admin raises the limit.",
   },
   {
-    title: "Private for every company",
-    text: "Each person sees only the files they are allowed to see. One company can never open another company's documents.",
+    title: "User scans on the phone",
+    text: "Team members scan bills, signed forms and handover documents with the Android app. They review the image, choose the correct folder and upload it from the phone, so office work is not required to transfer a document securely from the field.",
+  },
+  {
+    title: "Everything stays safe & separate",
+    text: "Every upload goes into a secure vault where each company's documents are completely isolated from every other company. A file always stays linked to its owner, folder, team and company.",
+  },
+  {
+    title: "Manager & admin review",
+    text: "Finally, managers check their team's uploads and admins can audit the whole company. Each person sees only what they should see — so work stays fast in the field and fully controlled in the office.",
   },
 ];
 
-const inScope = [
-  "Phone app: scan, folders, search and upload.",
-  "Online dashboards for admins and managers.",
-  "Safe access: users, managers and admins each see only their work.",
-  "User limits and usage reports for every manager.",
-  "This website, with guides and presentation files.",
-  "Android app live on Google Play.",
-];
-
-const outOfScope = [
-  "No automatic text reading (OCR) from scanned pages yet.",
-  "No payments or subscriptions inside ScanVault.",
-  "No desktop app — phone and web only.",
-  "No offline mode yet.",
-];
-
-const stackRows = [
+/* The three access levels, in order. */
+const roles = [
   {
-    layer: "Phone app",
-    tech: "Flutter (Dart)",
-    why: "One app code that works on Android phones, with easy access to the camera and files.",
+    tier: "Tier 01 · Company scope",
+    title: "Company Admin",
+    icon: "bi-buildings",
+    to: "/modules/admin",
+    points: [
+      "Creates managers and sets user limits",
+      "Can view and download every document in the company",
+      "Sees organisation-wide users, photos and storage totals",
+      "Can never access another company's files",
+    ],
   },
   {
-    layer: "Web portal",
-    tech: "Laravel + Filament",
-    why: "Builds the admin and manager dashboards quickly, with strong safety checks.",
+    tier: "Tier 02 · Team scope",
+    title: "Manager",
+    icon: "bi-people",
+    to: "/modules/manager",
+    points: [
+      "Creates and manages accounts for their own team",
+      "Reviews and downloads documents uploaded by their team",
+      "Sees totals for their team only — users, photos and storage",
+      "Works strictly inside the admin-set user limit",
+    ],
   },
   {
-    layer: "Database",
-    tech: "MySQL",
-    why: "Keeps users, companies, folders and files neatly organised.",
-  },
-  {
-    layer: "Connection",
-    tech: "Laravel REST API",
-    why: "The phone app and the dashboards talk to the same safe system.",
-  },
-  {
-    layer: "Safe sign-in",
-    tech: "Laravel Sanctum",
-    why: "Safe sign-in for the app and the dashboards.",
-  },
-  {
-    layer: "File storage",
-    tech: "Laravel storage drivers",
-    why: "Uploaded files are kept private — only the right people can open them.",
-  },
-  {
-    layer: "This website",
-    tech: "React + Vite + Bootstrap 5",
-    why: "A fast showcase website, separate from the main ScanVault system.",
+    tier: "Tier 03 · Phone only",
+    title: "App User",
+    icon: "bi-phone",
+    to: "/modules/user",
+    points: [
+      "Signs in to the Android app with secure token login",
+      "Scans, uploads and organises documents into folders",
+      "Searches and manages only their own files",
+      "Has no access to any admin or manager screens",
+    ],
   },
 ];
 
-const references = [
-  {
-    label: "ScanVault live system (techstrota.cloud)",
-    href: "https://techstrota.cloud",
-    note: "The live ScanVault system.",
-  },
-  {
-    label: "Flutter guide",
-    href: "https://docs.flutter.dev",
-    note: "Guide for building the phone app.",
-  },
-  {
-    label: "Laravel guide",
-    href: "https://laravel.com/docs",
-    note: "Guide for the online system.",
-  },
-  {
-    label: "Filament guide",
-    href: "https://filamentphp.com/docs",
-    note: "Guide for the admin dashboards.",
-  },
-  {
-    label: "Laravel Sanctum",
-    href: "https://laravel.com/docs/sanctum",
-    note: "How safe sign-in works in the app.",
-  },
-  {
-    label: "MySQL guide",
-    href: "https://dev.mysql.com/doc",
-    note: "The database that stores everything.",
-  },
-  {
-    label: "React guide",
-    href: "https://react.dev",
-    note: "Used to build this website.",
-  },
-  {
-    label: "Vite guide",
-    href: "https://vite.dev/guide",
-    note: "Builds this website fast.",
-  },
-  {
-    label: "Bootstrap 5 guide",
-    href: "https://getbootstrap.com/docs/5.3",
-    note: "Helps make the website look good on phones.",
-  },
-  {
-    label: "Netlify guide",
-    href: "https://docs.netlify.com",
-    note: "Hosts this showcase website.",
-  },
+/* Technology behind ScanVault, in one scannable row. */
+const stack = [
+  { tech: "Flutter", label: "Android app" },
+  { tech: "Laravel + Filament", label: "Web dashboards" },
+  { tech: "MySQL", label: "Secure database" },
+  { tech: "Laravel Sanctum", label: "Token sign-in" },
+  { tech: "React + Vite", label: "This website" },
 ];
 
 export default function About() {
   return (
     <>
       <PageHero
-        eyebrow="Why we built it"
-        title="Paper documents, in one safe place"
-        text="ScanVault pairs a phone scanner with an online dashboard — simple folders, clear access, and everything backed up in the cloud. Here's why it exists and how it's built."
+        className="page-hero--about"
+        eyebrow="About · ScanVault by TechStrota"
+        title="A smarter way to manage every document."
+        text="ScanVault connects mobile document capture with secure team review, giving organisations a clear, organised and controlled way to replace scattered paperwork."
         breadcrumb={[{ label: "About" }]}
-        note="Made and run by Techstrota."
       />
 
+      {/* ---------- 1 · Our story ---------- */}
+      <section className="section section--surface about-story">
+        <div className="container-vault">
+          <div className="split split--start">
+            <Reveal>
+              <SectionTitle
+                eyebrow="Our story"
+                title="Built by TechStrota"
+                text="TechStrota is a software development company founded in August 2023 in Vadodara, India — building web platforms, SaaS products and mobile apps for startups and growing businesses."
+              />
+              <p>
+                Our belief is simple: technology should solve real problems. Thoughtful
+                design, transparent collaboration and a user-first approach sit behind
+                everything we ship — from business websites to complete SaaS platforms.
+              </p>
+              <p>
+                ScanVault, our flagship product, began with a familiar frustration:
+                important documents trapped as unnamed photos on personal phones, scattered
+                across galleries and chat threads. We built a system where every scan has a
+                folder, an owner and clear access rules — so no document is ever lost, and
+                no one sees more than they should.
+              </p>
+
+              <dl className="about-details">
+                <div>
+                  <dt>Founded</dt>
+                  <dd>August 2023</dd>
+                </div>
+                <div>
+                  <dt>Based in</dt>
+                  <dd>Vadodara, Gujarat, India</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:info@techstrota.com">info@techstrota.com</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Website</dt>
+                  <dd>
+                    <a href="https://techstrota.com" target="_blank" rel="noopener noreferrer">
+                      techstrota.com
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="btn-row mt-32">
+                <Button
+                  href="https://techstrota.com/about"
+                  variant="outline"
+                  iconRight="bi-arrow-right"
+                >
+                  Visit TechStrota
+                </Button>
+              </div>
+            </Reveal>
+
+            <Reveal variant="right" delay={90}>
+              <div className="panel panel--navy about-purpose">
+                <div className="about-mv">
+                  <div className="about-mv__label">
+                    <i className="bi bi-bullseye" aria-hidden="true" /> Our Mission
+                  </div>
+                  <div className="quote-block">
+                    “To bridge ideas and technology through innovative, ethical, and
+                    user-centric solutions.”
+                  </div>
+                </div>
+                <div className="about-mv">
+                  <div className="about-mv__label">
+                    <i className="bi bi-eye" aria-hidden="true" /> Our Vision
+                  </div>
+                  <p style={{ margin: 0 }}>
+                    “To become a global leader in providing smart, impactful, and sustainable
+                    tech services.”
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 2 · Our product ---------- */}
       <section className="section">
         <div className="container-vault">
           <div className="split">
             <Reveal>
               <SectionTitle
-                eyebrow="The problem"
-                title="Photos on phones are not a system"
-                text="Site teams snap photos of documents on personal phones. The photo exists — but there's no order, and no control."
+                eyebrow="Our product"
+                title="What is ScanVault?"
+                text="A mobile app for capturing documents, with web dashboards to control them — structured, secure and easy to manage."
               />
               <p>
-                One bill sits in someone's gallery. A signed form hides in a chat thread. The
-                office copy lives in a shared drive nobody updates. When a client asks for proof,
-                someone hunts through three phones. And when a team member leaves, their files
-                leave with them.
+                Field teams frequently photograph bills, signed forms and handover documents
+                with personal phones. Without a structured system, these files remain in
+                galleries or chat threads, often losing context and becoming difficult to
+                find or recover when a person leaves the team.
               </p>
               <p>
-                ScanVault replaces all that with one tidy vault: folders that match how your team
-                works, storage that survives phone changes, and clear rules for who can see what.
+                ScanVault replaces that disconnected process with a clear document journey.
+                Each scan is linked to its company, team, user and destination folder before
+                it reaches secure central storage. Managers and admins can then review it
+                according to the access rules of their role, while every document retains
+                a consistent owner and history.
               </p>
-              <div className="quote-block">
-                “Scan from your phone. Control everything from the dashboard.”
+              <ul className="check-list">
+                <li>Capture and upload documents with the Android app.</li>
+                <li>Organise files into folders and sub-folders, then find them with search.</li>
+                <li>Control users, limits and access from web dashboards.</li>
+                <li>Keep every company's documents completely isolated.</li>
+              </ul>
+              <div className="btn-row mt-32">
+                <Button href={PLAY_STORE_URL} icon="bi-google-play">
+                  Get it on Google Play
+                </Button>
+                <Button
+                  href="https://techstrota.cloud"
+                  variant="outline"
+                  iconRight="bi-arrow-right"
+                >
+                  Live system
+                </Button>
               </div>
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="panel panel--navy">
-                <h3>Project at a glance</h3>
-                <div className="stat-band" style={{ background: "rgba(148,178,214,.14)", border: 0 }}>
-                  <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">380K+</div>
-                    <div className="stat-band__label">Files managed</div>
-                  </div>
-                  <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">99.9%</div>
-                    <div className="stat-band__label">Uptime target</div>
-                  </div>
-                  <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">3</div>
-                    <div className="stat-band__label">Access levels</div>
-                  </div>
-                  <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">100%</div>
-                    <div className="stat-band__label">Company privacy goal</div>
-                  </div>
-                </div>
-                <p style={{ fontSize: "0.82rem", margin: "18px 0 0" }}>
-                  Numbers from the ScanVault product plan — they describe the live system, not
-                  traffic on this website.
-                </p>
-              </div>
+              <figure className="about-shot">
+                <img
+                  src={publicAsset("/uploads/admin-user-photos.jpeg")}
+                  alt="ScanVault admin dashboard showing team users and their uploaded document photos"
+                />
+              </figure>
+              <p
+                className="text-muted-vault"
+                style={{ fontSize: "0.8rem", margin: "12px 0 0" }}
+              >
+                A real ScanVault dashboard screen.{" "}
+                <Link to="/gallery">Browse the gallery</Link> to see the manager panel and
+                the mobile app.
+              </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section section--surface">
+      {/* ---------- 3 · How it works, step by step ---------- */}
+      <section className="section section--navy">
         <div className="container-vault">
-          <div className="grid-2">
+          <div className="split split--wide-right">
             <Reveal>
-              <div className="panel">
-                <span className="eyebrow">The problem</span>
-                <h3>Messy scans cause 3 real risks</h3>
-                <ul className="check-list" style={{ marginTop: "16px" }}>
-                  <li>
-                    <strong>Files get lost.</strong> Documents live on single phones and vanish
-                    when a device breaks or someone leaves.
-                  </li>
-                  <li>
-                    <strong>Anyone can see them.</strong> One shared gallery link hands your
-                    whole folder to whoever taps it.
-                  </li>
-                  <li>
-                    <strong>No one knows the totals.</strong> Nobody can say how many documents
-                    a team scanned — or which folders are active.
-                  </li>
-                </ul>
-              </div>
+              <SectionTitle
+                eyebrow="How it works"
+                title="How ScanVault works, step by step"
+                text="Nobody signs up alone — each person is added by the one above them, so every upload always belongs to the right company, team and folder."
+                tone="dark"
+              />
+              <p>
+                When an admin-set user limit is reached, new accounts are blocked
+                automatically with a clear message — capacity stays under control at every
+                level, with no surprises.
+              </p>
+              <Button to="/modules" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
+                Meet the three modules
+              </Button>
             </Reveal>
-            <Reveal delay={90}>
-              <div className="panel">
-                <span className="eyebrow">The fix</span>
-                <h3>One tidy vault, clear roles</h3>
-                <ul className="check-list" style={{ marginTop: "16px" }}>
-                  <li>
-                    <strong>Scan into place.</strong> Every document is saved to a folder
-                    before it uploads — nothing floats around.
-                  </li>
-                  <li>
-                    <strong>Clear boundaries.</strong> Admins, managers and users each see
-                    only their own work.
-                  </li>
-                  <li>
-                    <strong>Know your numbers.</strong> Dashboards show users, photos and
-                    storage use for every manager.
-                  </li>
-                </ul>
+
+            <Reveal variant="right" delay={100}>
+              <div className="workflow">
+                {flowSteps.map((step, index) => (
+                  <div className="workflow-step" key={step.title}>
+                    <span className="workflow-step__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
+      {/* ---------- 4 · Who does what ---------- */}
       <section className="section">
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Our 3 goals"
-              title="What ScanVault set out to do"
-              text="Capture easily. Organise neatly. Protect everyone's files."
+              eyebrow="Who uses ScanVault"
+              title="Three roles, one secure vault"
+              text="Each person sees only the files they are allowed to see — never another company's. Open a module page to see exactly how each role works, step by step."
               center
             />
           </Reveal>
 
-          {/* Bootstrap grid: three responsive columns that stack on small screens. */}
-          <div className="row g-4">
-            {objectives.map((objective, index) => (
-              <div className="col-12 col-md-4" key={objective.title}>
-                <Reveal delay={index * 60} className="h-100">
-                  <div className="panel h-100">
-                    {/* Big number 01, 02, 03 so the three messages are easy to follow. */}
-                    <div className="workflow-step__index" style={{ marginBottom: "14px" }}>
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
-
-                    {/* The headline is the message we want a visitor to read first. */}
-                    <h3 style={{ margin: "0 0 10px", fontSize: "1.15rem", lineHeight: 1.3 }}>
-                      {objective.title}
-                    </h3>
-
-                    {/* A short, friendly explanation under each headline. */}
-                    <p style={{ margin: 0, color: "var(--text)", fontSize: "0.92rem", lineHeight: 1.6 }}>
-                      {objective.text}
-                    </p>
+          <div className="grid-3">
+            {roles.map((role, index) => (
+              <Reveal key={role.title} delay={index * 80}>
+                <div className="panel about-card">
+                  <div className="about-card__head">
+                    <span className="about-card__icon">
+                      <i className={`bi ${role.icon}`} aria-hidden="true" />
+                    </span>
+                    <span className="about-tier">{role.tier}</span>
                   </div>
-                </Reveal>
-              </div>
+                  <h3>{role.title}</h3>
+                  <ul className="check-list" style={{ marginTop: "12px" }}>
+                    {role.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <Link to={role.to} className="about-card__link">
+                    Explore the {role.title} module
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
+
+          <Reveal>
+            <p className="text-muted-vault center" style={{ maxWidth: "720px", margin: "28px auto 0" }}>
+              <strong style={{ color: "var(--ink)" }}>In simple words:</strong> the admin
+              controls the whole company, the manager controls only their own team, and
+              the user sees only their own files. Nobody can see another company&apos;s
+              documents — ever.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="section section--surface">
+      {/* ---------- 5 · Technology ---------- */}
+      <section className="section section--surface" id="technology">
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="What is included"
-              title="What is ready — and what is not yet"
-              text="No surprises: the left list is built and working. The right list is work for the future."
+              eyebrow="Technology"
+              title="Built on proven technology"
+              text="One secure system behind the app and both dashboards — robust, proven platforms with strict company-level separation throughout."
             />
           </Reveal>
 
-          {/* Bootstrap grid: two columns on medium and larger screens. */}
-          <div className="row g-4">
-            <div className="col-12 col-md-6">
-              <Reveal className="h-100">
-                <div className="panel h-100">
-                  <h3 style={{ color: "var(--teal)" }}>
-                    <i className="bi bi-check2-circle" aria-hidden="true" /> Ready now
-                  </h3>
-                  <ul className="check-list list-unstyled">
-                    {inScope.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </div>
-            <div className="col-12 col-md-6">
-              <Reveal delay={80} className="h-100">
-                <div className="panel h-100">
-                  <h3 style={{ color: "var(--muted)" }}>
-                    <i className="bi bi-circle" aria-hidden="true" /> Not yet
-                  </h3>
-                  <ul className="check-list list-unstyled">
-                    {outOfScope.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: 0 }}>
-                    We only list here what is truly not built yet.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="technology">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="How it is built"
-              title="Simple tools, each with one job"
-              text="The live ScanVault system and this website are two separate builds. The table shows both."
-            />
+          <Reveal delay={60}>
+            <p style={{ maxWidth: "720px", marginTop: 0 }}>
+              You do not need to understand technology to use ScanVault. This technology
+              list is only for people who want to know what runs underneath the app and
+              the dashboards. In short: one secure system, built on proven tools, keeps
+              every company&apos;s documents safe and separate.
+            </p>
           </Reveal>
 
-          <Reveal>
-            <div className="table-wrap">
-              <table className="table-vault">
-                <thead>
-                  <tr>
-                    <th scope="col">Layer</th>
-                    <th scope="col">Technology</th>
-                    <th scope="col">Why it is used</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stackRows.map((row) => (
-                    <tr key={row.layer}>
-                      <th scope="row" style={{ textTransform: "none", letterSpacing: 0, background: "transparent", color: "var(--ink)", fontSize: "0.88rem" }}>
-                        {row.layer}
-                      </th>
-                      <td style={{ fontWeight: 600, color: "var(--ink)" }}>{row.tech}</td>
-                      <td>{row.why}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <Reveal delay={80}>
+            <div className="about-stack about-stack--cards">
+              {stack.map((item, index) => (
+                <div className="about-stack__card" key={item.tech}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{item.tech}</strong>
+                  <small>{item.label}</small>
+                </div>
+              ))}
             </div>
+            <p style={{ marginTop: "20px", marginBottom: 0 }}>
+              The live system runs at{" "}
+              <a href="https://techstrota.cloud" target="_blank" rel="noopener noreferrer">
+                techstrota.cloud
+              </a>
+              .
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section section--navy">
+      {/* ---------- 6 · Talk to us ---------- */}
+      <section className="section section--navy about-contact">
         <div className="container-vault">
-          <div className="split">
+          <div className="split about-contact__grid">
             <Reveal>
               <SectionTitle
-                eyebrow="How this site works"
-                title="One design, everywhere"
-                text="Every page shares the same header, footer, buttons and content — so one small change updates the whole site at once."
+                eyebrow="Get in touch"
+                title="Talk to us"
+                text="Questions about ScanVault, a module, or building your own product with TechStrota? Write to us — we usually reply the same day."
+                tone="dark"
               />
-              <ul className="check-list">
-                <li>All pages connected by one simple router in <code>src/App.jsx</code>.</li>
-                <li>Features, modules, gallery and FAQ text in one place: <code>src/data</code>.</li>
-                <li>Shared building blocks in <code>src/components</code>.</li>
-                <li>One dark theme for the whole site in <code>src/styles</code>.</li>
-              </ul>
+              <div className="about-contact__actions">
+                <Button to="/contact" variant="primary" icon="bi-envelope" className="about-contact__primary">
+                  Contact us
+                </Button>
+                <Button
+                  href="https://techstrota.com/about"
+                  variant="ghost"
+                  icon="bi-globe2"
+                  className="about-contact__secondary"
+                >
+                  Visit TechStrota
+                </Button>
+              </div>
             </Reveal>
+
             <Reveal variant="right" delay={90}>
-              <div className="panel panel--navy">
-                <h3>You can</h3>
-                <ul className="check-list">
-                  <li>Meet every role and see how they connect.</li>
-                  <li>Try sample documents and browse real photos.</li>
-                  <li>Play with the user-limit demo.</li>
-                  <li>Read the full project guides.</li>
-                </ul>
+              <div className="about-contact__label">Contact details</div>
+              <div className="about-contact__details">
+                <div className="about-contact__detail">
+                  <i className="bi bi-geo-alt" aria-hidden="true" />
+                  <div>
+                    <span>Office</span>
+                    <p>
+                    503, Sterling Centre, R C Dutt Road, Alkapuri, Vadodara, Gujarat – 390007
+                    </p>
+                  </div>
+                </div>
+                <div className="about-contact__detail">
+                  <i className="bi bi-envelope" aria-hidden="true" />
+                  <div>
+                    <span>Email</span>
+                    <a href="mailto:info@techstrota.com">info@techstrota.com</a>
+                  </div>
+                </div>
+                <div className="about-contact__detail">
+                  <i className="bi bi-telephone" aria-hidden="true" />
+                  <div>
+                    <span>Phone</span>
+                    <a href="tel:+918128840055">+91 81288 40055</a>
+                  </div>
+                </div>
+                <div className="about-contact__detail">
+                  <i className="bi bi-cloud-check" aria-hidden="true" />
+                  <div>
+                    <span>ScanVault live</span>
+                    <a href="https://techstrota.cloud" target="_blank" rel="noopener noreferrer">techstrota.cloud</a>
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
+      {/* ---------- Closing CTA ---------- */}
       <section className="section">
         <div className="container-vault">
           <Reveal>
-            <SectionTitle
-              eyebrow="Sources"
-              title="Where the information comes from"
-              text="The first link is the live ScanVault system. The other links are the official guides for the tools we used."
-            />
-          </Reveal>
-
-          <div className="grid-2">
-            {references.map((ref, index) => (
-              <Reveal key={ref.href} delay={index * 40}>
-                <ul className="ref-list">
-                  <li>
-                    <a href={ref.href} target="_blank" rel="noopener noreferrer">
-                      <span>
-                        {ref.label}
-                        <span
-                          style={{
-                            display: "block",
-                            fontSize: "0.75rem",
-                            color: "var(--muted)",
-                            fontWeight: 400,
-                          }}
-                        >
-                          {ref.note}
-                        </span>
-                      </span>
-                      <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
-                    </a>
-                  </li>
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-          <p className="text-muted-vault mt-32" style={{ fontSize: "0.82rem" }}>
-            Full source list lives in <code>docs/reference-sources.md</code>.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section--surface">
-        <div className="container-vault">
-          <Reveal>
             <CTA
-              title="Now see it in the product"
-              text="Features and module pages turn this story into real screens — tap through and see for yourself."
+              title="See ScanVault in action"
+              text="Explore the features, meet each role step by step and browse real product screens."
               actions={[
                 { to: "/features", label: "See features", icon: "bi-grid" },
-                { to: "/modules", label: "Meet the modules", variant: "ghost", icon: "bi-layers" },
+                { to: "/gallery", label: "View gallery", variant: "ghost", icon: "bi-images" },
               ]}
             />
           </Reveal>
-          <div className="center mt-44">
-            <Button to="/contact" variant="outline" icon="bi-envelope">
-              Ask us anything
-            </Button>
-          </div>
         </div>
       </section>
     </>

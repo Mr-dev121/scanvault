@@ -5,6 +5,34 @@ import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { publicAsset } from "../utils/helpers.js";
 
+/* How to use the admin portal, step by step. */
+const adminSteps = [
+  {
+    title: "Sign in as company admin",
+    text: "Sign in to your company's dashboard. You are at the top of your organisation, so you can govern the whole company — but you can never see another company's data, and no other company can see yours.",
+  },
+  {
+    title: "Set up your company",
+    text: "Confirm your company workspace, storage and basic rules first. This decides where managers and users will belong, so every later account starts in the right place.",
+  },
+  {
+    title: "Create managers & set limits",
+    text: "Create each manager's account and set a maximum user limit for them. The form always shows the total limit and slots left, so the cost of every new account is clear before you create it.",
+  },
+  {
+    title: "Managers build their teams",
+    text: "Each manager now adds their own users inside the limit you set. When a manager's slots reach zero, new accounts stop automatically with a clear message — nobody can cross the limit by mistake.",
+  },
+  {
+    title: "Watch uploads & activity",
+    text: "From your dashboard you can see every user's folders, photos, sign-ins and storage totals in one company-wide view. If something looks wrong, you can find the exact user, folder and file in seconds.",
+  },
+  {
+    title: "Audit, back up & adjust",
+    text: "Download documents for office records, back up photos before any cleanup, and raise or lower limits deliberately as the business changes. Important actions like deletion are guarded and logged, so nothing happens by accident.",
+  },
+];
+
 const responsibilities = [
   "Set up your company workspace and its rules.",
   "Create manager accounts and set a user limit for each.",
@@ -68,9 +96,8 @@ export default function AdminModule() {
       <PageHero
         eyebrow="For admins · Level 1"
         title="Full control — inside your company only"
-        text="The admin runs the company: creates managers, sets limits and checks every document. Other companies stay completely invisible."
+        text="You set the rules everyone else works within. Create managers, decide exactly how big each team can grow, and audit every document your company uploads — with other companies completely invisible, always."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "Admin Module" }]}
-        note="Route: /modules/admin"
       />
 
       <section className="section">
@@ -80,7 +107,7 @@ export default function AdminModule() {
               <SectionTitle
                 eyebrow="Your job"
                 title="You govern, you don't scan"
-                text="Admins don't scan documents. They decide who can, how many accounts exist, and what happens to the data."
+                text="Admins don't scan documents — they decide who can, how many accounts exist, and what happens to the data. That separation keeps the field fast and the office in control."
               />
               <ul className="check-list">
                 {responsibilities.map((item) => (
@@ -149,6 +176,48 @@ export default function AdminModule() {
         </div>
       </section>
 
+      {/* ---------- How to use, step by step ---------- */}
+      <section className="section section--navy">
+        <div className="container-vault">
+          <div className="split split--wide-right">
+            <Reveal>
+              <SectionTitle
+                eyebrow="Step by step"
+                title="How to use the Admin Module"
+                text="Six steps take you from first sign-in to a fully governed company. You start the chain and audit it: create managers, watch usage, and adjust limits deliberately whenever the business needs."
+                tone="dark"
+              />
+              <p>
+                At zero slots the system blocks new accounts automatically — so limits are
+                a promise the software keeps, not a spreadsheet you have to police.
+              </p>
+              <figure className="shot shot--dark">
+                <img
+                  src={publicAsset("/uploads/admin-creation-limit-reached.jpeg")}
+                  alt="Create user screen blocked with the message that the user creation limit is reached"
+                />
+              </figure>
+            </Reveal>
+
+            <Reveal variant="right" delay={100}>
+              <div className="workflow">
+                {adminSteps.map((step, index) => (
+                  <div className="workflow-step" key={step.title}>
+                    <span className="workflow-step__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container-vault">
           <Reveal>
@@ -186,6 +255,25 @@ export default function AdminModule() {
               zero, creation stops with a clear message asking you to contact the super admin.
             </p>
           </Reveal>
+
+          <div className="split mt-32">
+            <Reveal>
+              <SectionTitle
+                eyebrow="Moving people"
+                title="Bring users into your company"
+                text="Existing accounts can switch companies without losing their files — assign a user to your company in one controlled step, and their folders move with them."
+                as="h3"
+              />
+            </Reveal>
+            <Reveal variant="right" delay={80}>
+              <figure className="shot">
+                <img
+                  src={publicAsset("/uploads/admin-assign-user-company.jpeg")}
+                  alt="Assign user to company screen with a user selector"
+                />
+              </figure>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -205,7 +293,7 @@ export default function AdminModule() {
                 <li>Every view stays inside your company's boundary.</li>
               </ul>
               <Button to="/features/admin-dashboard" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
-                See the dashboard demo
+                See the admin dashboard
               </Button>
             </Reveal>
 
@@ -245,62 +333,6 @@ export default function AdminModule() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section section--surface">
-        <div className="container-vault">
-          <div className="split split--wide-right">
-            <Reveal>
-              <SectionTitle
-                eyebrow="The full loop"
-                title="How the admin closes the loop"
-                text="You start the chain and audit it: create managers, watch usage, adjust limits when needed."
-              />
-              <div className="workflow">
-                {[
-                  { title: "Set up company", text: "Workspace, storage rules and limits for your organisation." },
-                  { title: "Create managers", text: "Each manager gets an account and a maximum user limit." },
-                  { title: "Watch uploads", text: "Every user's photos and folders, visible in one place." },
-                  { title: "Review activity", text: "Account changes, failed sign-ins and uploads — all logged." },
-                  { title: "Adjust limits", text: "Raise or lower limits deliberately; changes show instantly." },
-                ].map((step, index) => (
-                  <div className="workflow-step" key={step.title}>
-                    <span className="workflow-step__index">0{index + 1}</span>
-                    <div>
-                      <h4>{step.title}</h4>
-                      <p>{step.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <figure className="shot">
-                <img
-                  src={publicAsset("/uploads/admin-creation-limit-reached.jpeg")}
-                  alt="Create user screen blocked with the message that the user creation limit is reached"
-                 
-                />
-              </figure>
-              <figure className="shot" style={{ marginTop: "22px" }}>
-                <img
-                  src={publicAsset("/uploads/admin-assign-user-company.jpeg")}
-                  alt="Assign user to company screen with a user selector"
-                 
-                />
-              </figure>
-            </Reveal>
-          </div>
-
-          <Reveal className="demo-note mt-44">
-            <i className="bi bi-info-circle" aria-hidden="true" />
-            <p>
-              <strong>Note:</strong> screenshots are real. Demos elsewhere use sample data. This
-              website can't create accounts or change the live system.
-            </p>
-          </Reveal>
         </div>
       </section>
 

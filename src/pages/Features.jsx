@@ -48,12 +48,21 @@ export default function Features() {
       <PageHero
         eyebrow="Features"
         title="Everything you need to go paperless"
-        text="More than one screen: a phone scanner connected to manager and admin dashboards, so files stay organised from scan to check."
+        text="ScanVault connects the phone used in the field with the manager and admin dashboards used in the office. Together, these tools turn scattered paper photographs into a controlled document workflow—from the first scan and upload through organisation, review and secure storage."
         breadcrumb={[{ label: "Features" }]}
       />
 
       <section className="section">
         <div className="container-vault">
+          <Reveal>
+            <SectionTitle
+              eyebrow="Complete document workflow"
+              title="Built for capture, control and clear accountability"
+              text="Explore the practical capabilities that help teams reduce lost paperwork, keep files organised and make sure that every document is available only to the right people."
+              center
+            />
+          </Reveal>
+
           <div className="grid-3">
             {features.map((feature, index) => (
               <Reveal key={feature.id} delay={index * 55}>
@@ -186,7 +195,7 @@ export default function Features() {
                 <h3>The dashboard, up close</h3>
                 <p>
                   A guided tour of the admin dashboard — including the limit rule that stops new
-                  accounts when a manager is full. Try the demo!
+                  accounts when a manager is full. See exactly how it works.
                 </p>
                 <Button to="/features/admin-dashboard" variant="outline" iconRight="bi-arrow-right">
                   See the dashboard

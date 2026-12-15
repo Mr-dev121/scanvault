@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 
-export default function PageHero({ eyebrow, title, text, note, breadcrumb = [], children }) {
+export default function PageHero({ eyebrow, title, text, note, breadcrumb = [], children, className = "" }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${className}`.trim()}>
       <div className="container-vault">
         {breadcrumb.length > 0 && (
           <nav className="breadcrumb-vault" aria-label="Breadcrumb">

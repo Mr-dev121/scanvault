@@ -87,7 +87,7 @@ export default function FAQ() {
       <PageHero
         eyebrow="Questions"
         title="Quick answers"
-        text="What ScanVault does, how the 3 roles differ, and what's real vs demo on this site — in plain words."
+        text="What ScanVault does and how the 3 roles differ — in plain words."
         breadcrumb={[{ label: "FAQ" }]}
       />
 
@@ -101,9 +101,8 @@ export default function FAQ() {
                 text="Scan on phone → neat folders → manager checks → admin controls. Three access levels, one safe vault."
               />
               <p>
-                This website is the tour guide: it explains the product, shows real screenshots,
-                and lets you try a few fun demos. The real app and dashboards live at
-                techstrota.cloud.
+                This website explains the product and shows real screenshots. The app and
+                dashboards live at techstrota.cloud.
               </p>
               <div className="btn-row mt-32">
                 <Button to="/contact" icon="bi-chat-dots">Ask a question</Button>

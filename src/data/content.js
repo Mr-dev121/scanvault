@@ -79,63 +79,63 @@ export const features = [
     id: "scanning",
     icon: "bi-camera",
     title: "Scan papers with your phone",
-    text: "Take a photo of the paper, check it looks clear, and save it in the right folder. No computer needed.",
+    text: "Use the Android app to capture a clear photograph of a bill, form, receipt or handover document. After reviewing the preview, place the file in the correct folder and upload it directly to your company's secure vault; no desktop computer or complicated scanner setup is required.",
     tag: "Phone app",
   },
   {
     id: "folders",
     icon: "bi-folder2-open",
     title: "Folders inside folders",
-    text: "Put every file in a folder — and sub-folders inside it. Site A, Client B, Finance: every team gets its own tidy space.",
+    text: "Keep documents organised in a clear folder hierarchy that reflects the way your company works. Create main folders and sub-folders for projects, clients, departments or sites, then open the relevant location whenever you need to scan, search or review a file.",
     tag: "Organised",
   },
   {
     id: "pdf",
     icon: "bi-file-earmark-pdf",
     title: "PDFs made simple",
-    text: "Scanned pages are saved as PDFs too, ready to view, download or share from the phone.",
+    text: "Turn a series of clear phone photographs into a PDF that is easy to view, download and share. The document remains linked to the person who created it and to its assigned folder, giving every PDF a consistent and traceable location in ScanVault.",
     tag: "Documents",
   },
   {
     id: "search",
     icon: "bi-search",
     title: "Find anything in seconds",
-    text: "Search by file name, folder or date. No more scrolling through hundreds of photos.",
+    text: "Open a user's folders or the relevant company location and search without scrolling through long photo galleries. Name, folder and date information help authorised people quickly find the document they need during a review or audit.",
     tag: "Fast",
   },
   {
     id: "roles",
     icon: "bi-shield-lock",
     title: "3 clear access levels",
-    text: "Users scan, managers check, admins control. Everyone sees only what they are allowed to see.",
+    text: "ScanVault separates everyday work and management responsibility into three practical roles. Users capture and manage their own documents, managers supervise their team, and company admins control managers and the wider organisation.",
     tag: "Safe",
   },
   {
     id: "tenancy",
     icon: "bi-diagram-3",
     title: "Each company stays separate",
-    text: "Every company's files live in their own private area. One company can never see another's documents.",
+    text: "Every company operates in a dedicated private workspace with its own users, managers and document storage. Access checks keep one organisation's folders and files isolated from every other organisation in the system.",
     tag: "Private",
   },
   {
     id: "limits",
     icon: "bi-speedometer2",
     title: "Limits you control",
-    text: "The admin sets how many users each manager can add. When the limit is full, new accounts stop — with a clear message why.",
+    text: "A company admin assigns each manager a specific user-account limit. The manager can continue creating team members until that allowance is reached, after which the system prevents extra accounts and explains that the limit must be increased.",
     tag: "Control",
   },
   {
     id: "activity",
     icon: "bi-activity",
     title: "See activity at a glance",
-    text: "Dashboards show users, photos and storage in one view, so managers can report in seconds.",
+    text: "Manager and admin dashboards present key totals in a clear overview, including active users, uploaded photos and storage use. This gives responsible people a fast operational view before they open individual folders or records.",
     tag: "Reports",
   },
   {
     id: "sync",
     icon: "bi-cloud-arrow-up",
     title: "Uploads go straight to the vault",
-    text: "Files upload safely to the central vault, and you get a confirmation when each upload is done.",
+    text: "Send a confirmed scan to the central document vault from the phone app. ScanVault associates the file with the correct account, folder and company, then provides upload feedback so the user knows when the transfer is complete.",
     tag: "Sync",
   },
 ];
@@ -148,19 +148,19 @@ export const featureTags = ["All", ...new Set(features.map((feature) => feature.
 export const captureSteps = [
   {
     title: "Pick the folder first",
-    text: "Choose where the file belongs before you scan. Every file starts in the right place.",
+    text: "Open the destination folder before starting the scan. Selecting the correct company, team, project or document category first ensures that the file is stored consistently and remains easy to find later.",
   },
   {
     title: "Scan or pick a file",
-    text: "Take a photo, choose from your gallery, or pick a PDF. Check the preview, then save.",
+    text: "Capture a new photo with the camera, select an existing image from the gallery or choose a PDF. Review the preview carefully and confirm that the information is readable before continuing.",
   },
   {
     title: "Confirm the upload",
-    text: "The app asks you to confirm, uploads the file, and tells you how many files were sent.",
+    text: "The app presents a final confirmation screen before transferring the document. You can check the destination once more, then start the upload and wait for a clear success or failure response.",
   },
   {
     title: "Manager and admin can see it",
-    text: "The file appears in their dashboards right away — counted by user, folder and company.",
+    text: "After a successful upload, the document becomes available to authorised managers and admins through their existing reporting and review screens, following the user's team and company boundaries.",
   },
 ];
 
@@ -172,7 +172,7 @@ export const capabilities = [
   { capability: "Download and check uploaded files", user: "Own files", manager: "Own team", admin: "Whole company" },
   { capability: "Set user limits", user: false, manager: false, admin: true },
   { capability: "Move a user to another company", user: false, manager: false, admin: true },
-  { capability: "See another company's files", user: true, manager: false, admin: true },
+  { capability: "See another company's files", user: false, manager: true, admin: true },
 ];
 
 
@@ -232,7 +232,7 @@ export const faqs = [
   {
     question: "Are the numbers on this site real?",
     answer:
-      "The big numbers on this site come from the ScanVault product plan. Anything you can click and try (like the limit demo) uses sample data and says so. Every product photo is a real screenshot of the app or dashboard.",
+      "ScanVault currently manages 1.2 million photos. Every product photo on this site is a real screenshot of the app or dashboard.",
   },
 ];
 

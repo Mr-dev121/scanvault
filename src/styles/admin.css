@@ -1101,6 +1101,7 @@
 }
 
 .admin-console .thumb {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -1108,11 +1109,43 @@
   background: var(--surface-2);
 }
 
-.admin-console .thumb img {
+.admin-console .thumb img,
+.admin-console .thumb video {
   display: block;
   width: 100%;
   height: 94px;
   object-fit: cover;
+  background: #080c13;
+}
+
+.admin-console .thumb__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+  background: rgb(7 10 17 / 80%);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.admin-console .thumb__remove:hover:not(:disabled) {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.admin-console .thumb__remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .admin-console .thumb figcaption {
@@ -1135,11 +1168,24 @@
 
 /* ------------------------------------------------------------- photos */
 
+/* Three columns by two rows per section page, so every card is big. */
 .admin-console .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 16px;
+}
+
+.admin-console .photo-group {
+  scroll-margin-top: 18px;
+}
+
+/* Phone screenshots are tall, so their cards use a portrait frame instead
+   of the wide one used for the admin and manager screenshots. */
+.admin-console .photo-card--mobile .photo-card__media img,
+.admin-console .photo-card--mobile .photo-card__media video {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
 }
 
 .admin-console .photo-group + .photo-group {
@@ -1220,21 +1266,19 @@
 .admin-console .photo-card__media img {
   display: block;
   width: 100%;
-  height: 196px;
-  padding: 6px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  padding: 8px;
   background: #080c13;
   object-fit: contain;
 }
 
-/* Phone screenshots are tall, so their cards use a portrait frame instead
-   of the wide one used for the admin panel screenshots. */
-.admin-console .photo-grid--mobile {
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-}
-
-.admin-console .photo-card--mobile .photo-card__media img {
-  height: auto;
-  aspect-ratio: 9 / 16;
+.admin-console .photo-card__media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #080c13;
 }
 
 .admin-console .photo-card__badge {
@@ -1297,53 +1341,183 @@
   gap: 8px;
 }
 
-.admin-console .photo-card__actions .editor {
+.admin-console .photo-card__actions .editor-toggle {
   flex: 1;
   min-width: 0;
-}
-
-.admin-console .photo-card__actions form {
-  margin: 0;
-}
-
-.admin-console .editor summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 8px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-soft);
+  font: inherit;
   font-size: 0.8rem;
-  font-weight: 500;
-  list-style: none;
+  font-weight: 600;
+  text-align: left;
   cursor: pointer;
-  transition: background 130ms ease;
+  transition: background 130ms ease, border-color 130ms ease;
 }
 
-.admin-console .editor summary::-webkit-details-marker {
-  display: none;
-}
-
-.admin-console .editor summary::after {
+.admin-console .photo-card__actions .editor-toggle::after {
   content: "▾";
   color: var(--muted);
   transition: transform 140ms ease;
 }
 
-.admin-console .editor[open] summary::after {
-  transform: rotate(180deg);
-}
-
-.admin-console .editor summary:hover {
+.admin-console .photo-card__actions .editor-toggle:hover {
   background: var(--surface-3);
 }
 
-.admin-console .editor form {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border-strong);
+.admin-console .photo-card__actions .editor-toggle.is-open {
+  border-color: rgb(245 176 46 / 50%);
+  color: var(--amber);
+}
+
+.admin-console .photo-card__actions .editor-toggle.is-open::after {
+  transform: rotate(180deg);
+}
+
+/* Edit details popup: centered dialog above the page. */
+.admin-console .admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(4 7 12 / 74%);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.admin-console .admin-modal {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+}
+
+.admin-console .admin-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-console .admin-modal__head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.admin-console .admin-modal__sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-console .admin-modal__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.admin-console .admin-modal__close:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.admin-console .photo-editor {
+  gap: 14px;
+}
+
+.admin-console .photo-editor input[type="text"],
+.admin-console .photo-editor input[type="url"],
+.admin-console .photo-editor input[type="number"],
+.admin-console .photo-editor select {
+  padding: 10px 13px;
+  font-size: 0.9rem;
+}
+
+.admin-console .photo-editor .label-hint {
+  display: block;
+  font-size: 0.7rem;
+}
+
+/* Pager under each gallery section: one row of page buttons. */
+.admin-console .gallery-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.admin-console .gallery-pager__btn {
+  min-width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.admin-console .gallery-pager__btn:hover:not(:disabled) {
+  border-color: rgb(245 176 46 / 45%);
+  background: var(--surface-3);
+}
+
+.admin-console .gallery-pager__btn.is-active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a1205;
+}
+
+.admin-console .gallery-pager__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.admin-console .gallery-pager__info {
+  margin-right: 6px;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.admin-console .gallery-pager__gap {
+  min-width: 18px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.82rem;
 }
 
 /* --------------------------------------------------------- recent grid */
@@ -1956,6 +2130,10 @@
 }
 
 @media (max-width: 660px) {
+  .admin-console .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
   .admin-console .table-wrap {
     overflow: visible;
     border: 0;
@@ -2194,6 +2372,10 @@
 @media (max-width: 1080px) {
   .admin-console .hero-strip {
     grid-template-columns: 1fr;
+  }
+
+  .admin-console .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .admin-console .hero-strip__card {

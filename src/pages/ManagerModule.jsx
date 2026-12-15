@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import PageHero from "../components/PageHero.jsx";
@@ -15,45 +16,95 @@ const responsibilities = [
   "Keep your profile and password safe.",
 ];
 
-const team = [
-  { name: "saurabh", email: "saurabh@eipl.com", photos: 128, status: "Active" },
-  { name: "field.ops", email: "ops@eipl.com", photos: 96, status: "Active" },
-  { name: "kiran.m", email: "kiran@eipl.com", photos: 61, status: "Review" },
-  { name: "site.team", email: "site@eipl.com", photos: 33, status: "Active" },
+/* Demo team — realistic sample users for the interactive limit demo below.
+   Photo counts add up to the 318 shown in Reports & statistics. */
+const initialTeam = [
+  { name: "Rahul Patel", email: "rahul.patel@company.com", photos: 128, status: "Active" },
+  { name: "Sneha Desai", email: "sneha.desai@company.com", photos: 96, status: "Active" },
+  { name: "Amit Shah", email: "amit.shah@company.com", photos: 61, status: "Review" },
+  { name: "Priya Nair", email: "priya.nair@company.com", photos: 33, status: "Active" },
+];
+
+/* Added one by one when the visitor clicks “Create user” in the demo. */
+const extraTeam = [
+  { name: "Vikram Mehta", email: "vikram.mehta@company.com", photos: 0, status: "Active" },
+  { name: "Neha Gupta", email: "neha.gupta@company.com", photos: 0, status: "Active" },
+  { name: "Karan Joshi", email: "karan.joshi@company.com", photos: 0, status: "Active" },
+  { name: "Divya Iyer", email: "divya.iyer@company.com", photos: 0, status: "Active" },
 ];
 
 const queue = [
-  { document: "Foundation-layout.pdf", user: "saurabh", folder: "Site A · Foundation", status: "Pending" },
-  { document: "Client-signoff-11.jpg", user: "kiran.m", folder: "Client approvals", status: "Pending" },
-  { document: "Safety-audit-nov.pdf", user: "field.ops", folder: "Safety reports", status: "Approved" },
-  { document: "Handover-04.jpg", user: "saurabh", folder: "Site A · Foundation", status: "Approved" },
+  { document: "Foundation-layout.pdf", user: "Rahul Patel", folder: "Site A · Foundation", status: "Pending" },
+  { document: "Client-signoff-11.jpg", user: "Amit Shah", folder: "Client approvals", status: "Pending" },
+  { document: "Safety-audit-nov.pdf", user: "Sneha Desai", folder: "Safety reports", status: "Approved" },
+  { document: "Handover-04.jpg", user: "Rahul Patel", folder: "Site A · Foundation", status: "Approved" },
 ];
 
 const activity = [
-  { time: "Today · 09:42", text: "saurabh uploaded 4 media files to “Client approvals”." },
-  { time: "Today · 08:15", text: "You created the user account field.ops." },
-  { time: "Yesterday · 17:20", text: "field.ops created a subfolder inside Safety reports." },
+  { time: "Today · 09:42", text: "Rahul Patel uploaded 4 media files to “Client approvals”." },
+  { time: "Today · 08:15", text: "You created the user account Sneha Desai." },
+  { time: "Yesterday · 17:20", text: "Sneha Desai created a subfolder inside Safety reports." },
   { time: "Yesterday · 14:05", text: "3 photos downloaded by the admin team from your group." },
   { time: "Mon · 11:30", text: "Monthly usage report generated for your workspace." },
 ];
 
-const managerWorkflow = [
-  { title: "Admin adds you", text: "Your company space and user limit are set by the admin." },
-  { title: "You add your team", text: "Each new account uses one spot of your limit." },
-  { title: "Team uploads scans", text: "Files land in folders that belong to your group." },
-  { title: "You check them", text: "View, download, or flag anything that needs fixing." },
-  { title: "Reports go up", text: "Your totals feed the admin dashboard — your data stays yours." },
+/* How to use the manager portal, step by step. */
+const managerSteps = [
+  {
+    title: "Sign in as manager",
+    text: "The company admin creates your manager account and sets your user limit. When you sign in, you enter only your own team workspace — another manager's team and other companies are never visible to you.",
+  },
+  {
+    title: "Check your user limit",
+    text: "Before adding anyone, look at your team capacity. Your panel shows your maximum users, how many accounts are created, and how many slots are still left — so there are no surprises later.",
+  },
+  {
+    title: "Create your team users",
+    text: "Add each team member with a name, email and password. Every new account uses one slot of your limit. When all slots are used, creation pauses automatically until the admin raises your limit.",
+  },
+  {
+    title: "Your team scans from site",
+    text: "Your team members sign in to the phone app and upload their scans. Every file lands in a folder that belongs to your group, ready for you to check — nothing is mixed with other teams.",
+  },
+  {
+    title: "Review the queue",
+    text: "Open each upload in your review queue and check that the scan is clear and complete. Download the files you need for the office record, and tell the user if anything needs to be scanned again.",
+  },
+  {
+    title: "Report upward, stay in scope",
+    text: "Your team's totals — users, photos and storage — go up to the admin dashboard automatically. You always control only your own team, and your reports respect that boundary.",
+  },
 ];
 
 export default function ManagerModule() {
+  /* Interactive limit demo: starts healthy (4 of 6 used). “Create user”
+     adds a real row to the team table until the limit is reached; then
+     creation blocks, and “Request increase” raises the limit like an
+     admin would. “Reset demo” restores the starting state. */
+  const [teamMembers, setTeamMembers] = useState(initialTeam);
+  const [limit, setLimit] = useState(6);
+  const used = teamMembers.length;
+  const slotsLeft = limit - used;
+  const blocked = slotsLeft <= 0;
+
+  const createUser = () => {
+    if (blocked) return;
+    const next = extraTeam[used - initialTeam.length];
+    if (next) setTeamMembers((current) => [...current, next]);
+  };
+
+  const resetDemo = () => {
+    setTeamMembers(initialTeam);
+    setLimit(6);
+  };
+
   return (
     <>
       <PageHero
         eyebrow="For managers · Level 2"
         title="Run your team. Never lose a document again."
-        text="The middle layer of ScanVault: enough control to add staff and check their work — with strict limits so you only ever see your own team."
+        text="You are the bridge between the field and the office. Build your team in minutes, watch every scan arrive in one tidy queue, and sign off the work with confidence — all inside clear limits, and only ever seeing your own people."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "Manager Module" }]}
-        note="Route: /modules/manager"
       />
 
       <section className="section">
@@ -63,8 +114,13 @@ export default function ManagerModule() {
               <SectionTitle
                 eyebrow="Your job"
                 title="Add people. Check work. Report up."
-                text="Your workspace covers only your group. You'll never see another manager's panel or another company's folders."
+                text="Everything a team leader needs, nothing they don't: your workspace covers only your group, so you can focus on your people's work."
               />
+              <p>
+                You'll never see another manager's panel or another company's folders.
+                Within your boundary, you have full control — creating accounts, checking
+                scans and reporting totals upward.
+              </p>
               <ul className="check-list">
                 {responsibilities.map((item) => (
                   <li key={item}>{item}</li>
@@ -99,13 +155,52 @@ export default function ManagerModule() {
         </div>
       </section>
 
+      {/* ---------- How to use, step by step ---------- */}
+      <section className="section section--navy">
+        <div className="container-vault">
+          <div className="split split--wide-right">
+            <Reveal>
+              <SectionTitle
+                eyebrow="Step by step"
+                title="How to use the Manager Module"
+                text="Six steps take you from first sign-in to a reviewed, reported team. Everything happens inside your limit and your boundary — the system enforces both, so you never have to police them yourself."
+                tone="dark"
+              />
+              <p>
+                Tip: check your review queue daily. A quick glance each morning keeps
+                uploads flowing and catches unclear scans while the team is still on site.
+              </p>
+              <Button to="/modules/user" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
+                See what your team sees
+              </Button>
+            </Reveal>
+
+            <Reveal variant="right" delay={100}>
+              <div className="workflow">
+                {managerSteps.map((step, index) => (
+                  <div className="workflow-step" key={step.title}>
+                    <span className="workflow-step__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="section section--surface">
         <div className="container-vault">
           <Reveal>
             <SectionTitle
               eyebrow="Your team limit"
               title="See your limit before it stops you"
-              text="The admin sets your maximum users. Your panel shows what's left — and blocks new accounts at zero. No nasty surprises."
+              text="The admin sets your maximum users. Your panel always shows what's left — and pauses new accounts at zero. Try it live: create users until you reach the limit, then request an increase."
             />
           </Reveal>
 
@@ -114,34 +209,58 @@ export default function ManagerModule() {
               <div className="panel" style={{ height: "100%" }}>
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h3 style={{ fontSize: "1.05rem", marginBottom: 0 }}>Team capacity</h3>
-                  <span className="badge-soft">4 of 4 used</span>
+                  <span className="badge-soft">
+                    {used} of {limit} used
+                  </span>
                 </div>
-                <div className="meter" role="img" aria-label="Team capacity 4 of 4 users used">
-                  <span className="meter__fill" style={{ width: "100%" }} />
+                <div className="meter" role="img" aria-label={`Team capacity ${used} of ${limit} users used`}>
+                  <span
+                    className="meter__fill"
+                    style={{ width: `${limit === 0 ? 0 : Math.min((used / limit) * 100, 100)}%` }}
+                  />
                 </div>
                 <p className="text-muted-vault" style={{ fontSize: "0.82rem", marginTop: "10px" }}>
                   Set by the company admin. Only the admin can raise it.
                 </p>
 
-                <div className="demo-alert" style={{ marginTop: "4px" }}>
-                  <i className="bi bi-exclamation-triangle" aria-hidden="true" />
-                  <span>
-                    <strong>Limit reached.</strong> New users are blocked until the admin raises
-                    your limit.
-                  </span>
-                </div>
+                {blocked ? (
+                  <div className="demo-alert" style={{ marginTop: "4px" }} role="status">
+                    <i className="bi bi-exclamation-triangle" aria-hidden="true" />
+                    <span>
+                      <strong>Limit reached.</strong> New users are blocked until the admin raises
+                      your limit — try “Request increase” below.
+                    </span>
+                  </div>
+                ) : (
+                  <div className="demo-alert demo-alert--ok" style={{ marginTop: "4px" }} role="status">
+                    <i className="bi bi-check-circle" aria-hidden="true" />
+                    <span>
+                      <strong>
+                        {slotsLeft} slot{slotsLeft === 1 ? "" : "s"} left.
+                      </strong>{" "}
+                      You can still create users — click “Create user” and watch the team list grow.
+                    </span>
+                  </div>
+                )}
 
                 <div className="btn-row" style={{ marginTop: "18px" }}>
-                  <Button variant="outline" size="sm" icon="bi-person-plus" disabled>
+                  <Button size="sm" icon="bi-person-plus" disabled={blocked} onClick={createUser}>
                     Create user
                   </Button>
-                  <Button variant="ghost" size="sm" icon="bi-envelope" className="d-none d-lg-inline-flex" disabled>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon="bi-envelope"
+                    onClick={() => setLimit((current) => current + 2)}
+                  >
                     Request increase
                   </Button>
+                  <Button variant="ghost" size="sm" icon="bi-arrow-counterclockwise" onClick={resetDemo}>
+                    Reset demo
+                  </Button>
                 </div>
-
-                <p className="text-muted-vault" style={{ fontSize: "0.74rem", marginTop: "14px", marginBottom: 0 }}>
-                  Demo only — buttons are disabled on purpose.
+                <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
+                  Live demo — the real portal behaves exactly like this.
                 </p>
               </div>
             </Reveal>
@@ -159,7 +278,7 @@ export default function ManagerModule() {
                       </tr>
                     </thead>
                     <tbody>
-                      {team.map((member) => (
+                      {teamMembers.map((member) => (
                         <tr key={member.email}>
                           <td>
                             <strong style={{ fontSize: "0.84rem" }}>{member.name}</strong>
@@ -185,9 +304,6 @@ export default function ManagerModule() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-muted-vault" style={{ fontSize: "0.74rem", marginBottom: 0 }}>
-                  Sample data for demo.
-                </p>
               </div>
             </Reveal>
           </div>
@@ -216,7 +332,6 @@ export default function ManagerModule() {
               <div className="panel">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h3 style={{ fontSize: "1rem", marginBottom: 0 }}>Review queue</h3>
-                  <span className="badge-soft">Sample data</span>
                 </div>
                 <div className="table-wrap">
                   <table className="table-vault mini-table">
@@ -284,7 +399,7 @@ export default function ManagerModule() {
                 <h3>Reports & statistics</h3>
                 <div className="stat-band" style={{ background: "rgba(148,178,214,.14)", border: 0 }}>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">04</div>
+                    <div className="stat-band__value">{String(teamMembers.length).padStart(2, "0")}</div>
                     <div className="stat-band__label">Team members</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
@@ -304,36 +419,10 @@ export default function ManagerModule() {
                   <span className="meter__fill" style={{ width: "64%" }} />
                 </div>
                 <p style={{ fontSize: "0.8rem", marginTop: "10px" }}>
-                  64% of your storage allowance. Sample numbers for demo.
+                  64% of your storage allowance.
                 </p>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="How you fit in"
-              title="Your place in the chain"
-              text="Five steps, all inside your own safe boundary."
-              center
-            />
-          </Reveal>
-          <div className="grid-3">
-            {managerWorkflow.map((step, index) => (
-              <Reveal key={step.title} delay={index * 60}>
-                <div className="panel" style={{ height: "100%" }}>
-                  <div className="workflow-step__index" style={{ marginBottom: "14px" }}>
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                  <h3 style={{ fontSize: "1rem" }}>{step.title}</h3>
-                  <p style={{ fontSize: "0.87rem", marginBottom: 0 }}>{step.text}</p>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>

@@ -189,22 +189,25 @@ export default function Contact() {
   return (
     <>
       <PageHero
+        className="page-hero--contact"
         eyebrow="Contact"
-        title="Talk to us — we're happy to help"
-        text="Questions about ScanVault, the modules or the guides? Send a message and we'll reply by email."
+        title="Talk to the ScanVault team"
+        text="Send your question, request a product walkthrough or speak with our team about ScanVault."
         breadcrumb={[{ label: "Contact" }]}
-        note="We only use your details to reply to you."
       />
 
-      <section className="section">
+      <section className="section contact-page">
         <div className="container-vault">
-          <div className="contact-form-wrap">
-            <Reveal>
-              <div className="panel">
+          <div className="split split--start contact-page__grid">
+            {/* ---- Message form ---- */}
+            <Reveal variant="right" delay={90}>
+              <div className="contact-form-wrap">
+                <div className="panel">
                 <SectionTitle
                   eyebrow="Write to us"
                   title="Send a message"
-                  text="Fields with * are needed. We'll reply to the email you give us."
+                  text="Complete the form below and our team will respond by email."
+                  center
                 />
 
                 <div className="form-vault">
@@ -350,11 +353,62 @@ export default function Contact() {
                       <Button type="submit" icon="bi-send" disabled={submitting}>
                         {submitting ? "Sending…" : "Send message"}
                       </Button>
-                      <span className="text-muted-vault" style={{ fontSize: "0.78rem" }}>
-                        We'll reply to your email.
-                      </span>
                     </div>
                   </form>
+                </div>
+                </div>
+              </div>
+            </Reveal>
+            {/* ---- Contact options below the form ---- */}
+            <Reveal>
+              <div className="contact-reach">
+                <SectionTitle
+                  eyebrow="Contact details"
+                  title="Ways to reach us"
+                  text="Prefer to get in touch directly? Choose the contact option that works best for you."
+                />
+                <p>TechStrota provides software development and digital product support from Vadodara, Gujarat.</p>
+
+                <div className="panel panel--flat contact-details">
+                  <a className="contact-detail" href="mailto:info@techstrota.com">
+                    <span className="contact-detail__icon" aria-hidden="true">
+                      <i className="bi bi-envelope" />
+                    </span>
+                    <span className="contact-detail__text">
+                      <strong>Email us</strong>
+                      <span>info@techstrota.com</span>
+                    </span>
+                  </a>
+                  <a className="contact-detail" href="tel:+918128840055">
+                    <span className="contact-detail__icon" aria-hidden="true">
+                      <i className="bi bi-telephone" />
+                    </span>
+                    <span className="contact-detail__text">
+                      <strong>Call us</strong>
+                      <span>+91 81288 40055</span>
+                    </span>
+                  </a>
+                  <div className="contact-detail">
+                    <span className="contact-detail__icon" aria-hidden="true">
+                      <i className="bi bi-geo-alt" />
+                    </span>
+                    <span className="contact-detail__text">
+                      <strong>Our office</strong>
+                      <span>
+                        503, Sterling Centre, R C Dutt Road, Alkapuri, Vadodara, Gujarat –
+                        390007
+                      </span>
+                    </span>
+                  </div>
+                  <div className="contact-detail">
+                    <span className="contact-detail__icon" aria-hidden="true">
+                      <i className="bi bi-clock" />
+                    </span>
+                    <span className="contact-detail__text">
+                      <strong>Reply time</strong>
+                      <span>Usually the same day, always within one working day.</span>
+                    </span>
+                  </div>
                 </div>
               </div>
             </Reveal>

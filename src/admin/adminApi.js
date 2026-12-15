@@ -148,9 +148,11 @@ export const adminApi = {
   async getGallery() {
     const data = await request("images");
     const images = (data.images || []).map(normalizeImage);
+    // Same order as the public gallery: Admin panel, Manager panel, Mobile app.
     const categories = [
-      { key: "mobile", label: "Mobile app", description: "Screens from the ScanVault mobile app." },
       { key: "admin", label: "Admin panel", description: "Screens from the ScanVault admin panel." },
+      { key: "manager", label: "Manager panel", description: "Screens from the ScanVault manager panel." },
+      { key: "mobile", label: "Mobile app", description: "Screens from the ScanVault mobile app." },
       { key: "other", label: "Other images", description: "Other media shared by the team." },
     ];
     return {

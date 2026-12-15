@@ -13,6 +13,34 @@ const categoryCards = [
   { icon: "bi-patch-check", label: "Approvals", count: 9, note: "Papers signed by clients" },
 ];
 
+/* How to use the app, step by step. */
+const userSteps = [
+  {
+    title: "Get your account",
+    text: "You do not register yourself. Your manager creates your account inside the company and gives you your sign-in details. This is done so that every user always belongs to the right company and team.",
+  },
+  {
+    title: "Sign in securely",
+    text: "Open the ScanVault app on your phone and sign in with the details you received. The app checks your login and loads only your folders — you will never see files from other teams or companies.",
+  },
+  {
+    title: "Open or create a folder",
+    text: "Open the folder for your project or work. If you need more order, create sub-folders — for example by site, by month, or by type of document. Good folders from day one make searching easy later.",
+  },
+  {
+    title: "Scan or upload",
+    text: "Point the camera at the paper and scan it, or upload a photo or PDF that is already on your phone. ScanVault accepts both, so you can use whichever is easier at the site.",
+  },
+  {
+    title: "File it in the right place",
+    text: "Save the document into the correct folder and give it a clear name — the date first, then the work, like “12-Nov · Site A bill”. A clear name helps you and your manager find the file in seconds.",
+  },
+  {
+    title: "Find, view or download anytime",
+    text: "Whenever you need a document again, search by name, folder or date. You can open it on your phone or download a copy. As soon as you upload, your manager can also see the file in their review queue.",
+  },
+];
+
 const responsibilities = [
   "Sign in with the account your manager gave you.",
   "See only the folders for your company and team.",
@@ -29,9 +57,8 @@ export default function UserModule() {
       <PageHero
         eyebrow="For users · Level 3"
         title="Your own document space, on your phone"
-        text="Everything a field user needs: scan, organise and find your documents — and nothing you shouldn't see."
+        text="No more bills lost in a phone gallery or buried in chat threads. With ScanVault, every paper you scan on site lands in its proper folder, safely in the vault — ready for your manager to check, and easy for you to find again."
         breadcrumb={[{ label: "Modules", to: "/modules" }, { label: "User Module" }]}
-        note="Route: /modules/user"
       />
 
       <section className="section">
@@ -41,8 +68,13 @@ export default function UserModule() {
               <SectionTitle
                 eyebrow="Your job in ScanVault"
                 title="What you can (and can't) do"
-                text="Your space is deliberately small and safe. Your manager gives you access — admin screens never appear on your phone."
+                text="Think of this module as your personal filing cabinet on your phone — everything you need to capture and organise your documents, and nothing you shouldn't see."
               />
+              <p>
+                Your space is deliberately small and safe. Your manager gives you access,
+                your folders belong to your company and team, and admin screens never appear
+                on your phone.
+              </p>
               <ul className="check-list">
                 {responsibilities.map((item) => (
                   <li key={item}>{item}</li>
@@ -79,13 +111,52 @@ export default function UserModule() {
         </div>
       </section>
 
+      {/* ---------- How to use, step by step ---------- */}
+      <section className="section section--navy">
+        <div className="container-vault">
+          <div className="split split--wide-right">
+            <Reveal>
+              <SectionTitle
+                eyebrow="Step by step"
+                title="How to use the User Module"
+                text="From first sign-in to a filed, searchable document in six simple steps. The whole routine takes less than a minute once you know it — and your manager can see every upload as soon as it lands."
+                tone="dark"
+              />
+              <p>
+                Tip: upload on the same day you scan. Short, regular uploads keep your
+                manager's review queue clean and your folders effortless to search later.
+              </p>
+              <Button href="https://play.google.com/store/apps/details?id=com.techstrota.scanvault.business" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
+                Get the app on Google Play
+              </Button>
+            </Reveal>
+
+            <Reveal variant="right" delay={100}>
+              <div className="workflow">
+                {userSteps.map((step, index) => (
+                  <div className="workflow-step" key={step.title}>
+                    <span className="workflow-step__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container-vault">
           <Reveal>
             <SectionTitle
               eyebrow="Document types"
               title="Grouped by what they're for"
-              text="Categories group by purpose; folders group by project or team. Find any file either way."
+              text="Folders group your work by project or team; categories group it by purpose. Between the two, any file is only ever a search away — no more scrolling through camera rolls."
               center
             />
           </Reveal>
@@ -106,9 +177,6 @@ export default function UserModule() {
               </Reveal>
             ))}
           </div>
-          <p className="text-muted-vault center mt-32" style={{ fontSize: "0.78rem" }}>
-            Counts here are sample data, just to show how it looks.
-          </p>
         </div>
       </section>
 
@@ -119,7 +187,7 @@ export default function UserModule() {
               <SectionTitle
                 eyebrow="Profile & settings"
                 title="Only the settings you'll actually use"
-                text="Short and simple: your company, how uploads work, and signing out safely."
+                text="Short and simple by design: your company, how uploads work, and signing out safely. Nothing distracting, nothing you don't need."
               />
               <div className="panel panel--flat">
                 <div className="settings-row">
@@ -144,21 +212,18 @@ export default function UserModule() {
             </Reveal>
 
             <Reveal variant="right" delay={90}>
-              <div className="workflow">
-                {[
-                  { title: "Account ready", text: "Your manager creates your account inside the company and shares your sign-in details." },
-                  { title: "Secure sign-in", text: "The app checks your sign-in and loads only your folders." },
-                  { title: "Scan & sort", text: "Scan or upload into the folder you picked." },
-                  { title: "Uploaded & visible", text: "Your file reaches the vault and your manager can see it." },
-                ].map((step, index) => (
-                  <div className="workflow-step" key={step.title}>
-                    <span className="workflow-step__index">0{index + 1}</span>
-                    <div>
-                      <h4>{step.title}</h4>
-                      <p>{step.text}</p>
-                    </div>
-                  </div>
-                ))}
+              <SectionTitle
+                eyebrow="Good habits"
+                title="Scans your manager will thank you for"
+                text="Thirty seconds of care at capture time saves everyone a search later."
+              />
+              <div className="panel panel--flat">
+                <ul className="check-list" style={{ marginBottom: 0 }}>
+                  <li>Scan in good light, flat and straight — one document per file.</li>
+                  <li>Name files clearly: date first, then the work (for example “12-Nov · Site A bill”).</li>
+                  <li>File into the right folder before you close the app.</li>
+                  <li>Check the upload finished before you leave the site.</li>
+                </ul>
               </div>
             </Reveal>
           </div>

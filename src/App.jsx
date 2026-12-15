@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import AdminApp from "./admin/AdminApp.jsx";
 import Header from "./components/Header.jsx";
@@ -18,32 +17,10 @@ import AdminDashboardFeatures from "./pages/AdminDashboardFeatures.jsx";
 import AdminModule from "./pages/AdminModule.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Preloader from "./components/Preloader.jsx";
+import Seo from "./components/Seo.jsx";
+import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 import "./components/Preloader.css";
-
-const pageTitles = {
-  "/": "ScanVault — Smart Document Scanning & Management",
-  "/about": "About ScanVault — Project Background & Scope",
-  "/features": "Features — ScanVault Document Scanning Ecosystem",
-  "/modules": "Modules — User, Manager and Admin Workspaces",
-  "/features/mobile-app": "Mobile App Features — ScanVault Capture & Folders",
-  "/modules/user": "User Module — Personal Document Workspace",
-  "/modules/manager": "Manager Module — Team Documents & Activity",
-  "/features/admin-dashboard": "Admin Dashboard Features — ScanVault Control Centre",
-  "/modules/admin": "Admin Module — Organisation, Roles & Guardrails",
-  "/gallery": "Gallery — Real ScanVault Screenshots",
-  "/faq": "FAQ — ScanVault Frequently Asked Questions",
-  "/contact": "Contact — Talk to the ScanVault Team",
-};
-
-function DocumentTitle() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    document.title = pageTitles[pathname] || "Page Not Found — ScanVault";
-  }, [pathname]);
-
-  return null;
-}
+import "./components/WhatsAppFloat.css";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -62,7 +39,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <ScrollToTop />
-      <DocumentTitle />
+      <Seo />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
@@ -86,6 +63,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

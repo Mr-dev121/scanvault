@@ -16,26 +16,124 @@ import SectionTitle from "../components/SectionTitle.jsx";
    dashboard removes it from this page too.
 ------------------------------------------------------------------- */
 
-/* The three gallery sections. The admin panel stores one of these keys on
-   every image, so this page can show the mobile screens and the admin panel
-   screens separately instead of one long mixed grid. */
+/* Six photos per page: three columns by two rows. Every section keeps its
+   own page number, so moving through Admin Panel photos does not move the
+   Mobile Application photos. */
+const PAGE_SIZE = 6;
+
+/* The gallery sections, in display order: Admin Panel, Manager Panel and
+   the user's Mobile Application get their own sections. The admin panel
+   stores one of these keys on every image, so this page can show each
+   product area separately instead of one long mixed grid. */
 const SECTIONS = [
   {
-    key: "mobile",
-    title: "Phone app",
-    note: "Real screens from the app — sign-in to upload.",
+    key: "admin",
+    title: "Admin Panel",
+    note: "Real screens from the admin panel — company, managers and limits.",
   },
   {
-    key: "admin",
-    title: "Admin panel",
-    note: "Real screens from the team dashboard behind this site.",
+    key: "manager",
+    title: "Manager Panel",
+    note: "Real screens from the manager panel — team capacity and review queue.",
+  },
+  {
+    key: "mobile",
+    title: "Mobile Application",
+    note: "Real screens from the user's mobile app — sign-in to upload.",
   },
   {
     key: "other",
-    title: "Other photos",
+    title: "Other Photos",
     note: "Everything else the team shared.",
   },
 ];
+
+/* Which section a photo belongs to. The stored category wins; as a safety
+   net, photos whose original file name starts with "manager-" (the naming
+   used for manager panel screenshots) land in Manager Panel even if they
+   were filed under another section. */
+function sectionFor(image) {
+  const name = (image.name || "").toLowerCase();
+  if (image.category === "manager" || name.startsWith("manager-")) {
+    return "manager";
+  }
+  return SECTIONS.some((section) => section.key === image.category)
+    ? image.category
+    : "other";
+}
+
+/* Page numbers to show: all of them for a short list, otherwise the first,
+   the last and the pages around the current one, with a gap. */
+function pageWindow(page, pageCount) {
+  if (pageCount <= 7) {
+    return Array.from({ length: pageCount }, (unused, index) => index + 1);
+  }
+
+  const chosen = [...new Set([1, page - 1, page, page + 1, pageCount])]
+    .filter((number) => number >= 1 && number <= pageCount)
+    .sort((a, b) => a - b);
+
+  const window = [];
+  chosen.forEach((number, index) => {
+    if (index > 0 && number - chosen[index - 1] > 1) window.push(`gap-${number}`);
+    window.push(number);
+  });
+
+  return window;
+}
+
+/* One pager per gallery section. It only moves its own section, and it
+   brings the first row of that section back into view. */
+function Pager({ page, pageCount, onChange, label }) {
+  if (pageCount <= 1) return null;
+
+  const go = (event, next) => {
+    onChange(next);
+    event.currentTarget
+      .closest(".gallery-group")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <nav className="gallery-pager" aria-label={`${label} pages`}>
+      <button
+        type="button"
+        className="gallery-pager__btn"
+        onClick={(event) => go(event, page - 1)}
+        disabled={page === 1}
+        aria-label="Previous page"
+      >
+        <i className="bi bi-chevron-left" aria-hidden="true" />
+      </button>
+
+      {pageWindow(page, pageCount).map((entry) =>
+        typeof entry === "string" ? (
+          <span className="gallery-pager__gap" key={entry} aria-hidden="true">…</span>
+        ) : (
+          <button
+            key={entry}
+            type="button"
+            className={`gallery-pager__btn${entry === page ? " is-active" : ""}`}
+            onClick={(event) => go(event, entry)}
+            aria-current={entry === page ? "page" : undefined}
+          >
+            {entry}
+          </button>
+        ),
+      )}
+
+      <button
+        type="button"
+        className="gallery-pager__btn"
+        onClick={(event) => go(event, page + 1)}
+        disabled={page === pageCount}
+        aria-label="Next page"
+      >
+        <i className="bi bi-chevron-right" aria-hidden="true" />
+      </button>
+    </nav>
+  );
+}
 
 function toPhoto(image) {
   const title = image.title || image.name || "Untitled media";
@@ -45,9 +143,7 @@ function toPhoto(image) {
     title,
     alt: image.alt || title,
     src: image.url,
-    section: SECTIONS.some((section) => section.key === image.category)
-      ? image.category
-      : "other",
+    section: sectionFor(image),
     caption:
       image.source === "url"
         ? "Shared via a web link in the admin panel."
@@ -61,6 +157,7 @@ export default function Gallery() {
   const [photos, setPhotos] = useState([]);
   const [status, setStatus] = useState("loading");
   const [brokenIds, setBrokenIds] = useState([]);
+  const [pages, setPages] = useState({});
   const [activeIndex, setActiveIndex] = useState(null);
   const closeRef = useRef(null);
   const requestId = useRef(0);
@@ -70,6 +167,7 @@ export default function Gallery() {
     requestId.current = currentRequest;
 
     setStatus("loading");
+    setPages({});
     setActiveIndex(null);
 
     try {
@@ -125,21 +223,16 @@ export default function Gallery() {
 
   // Add the position in the full list, so the lightbox can keep navigating
   // with the arrow keys even though the grid is split into sections.
+  // Admin Panel, Manager Panel and Mobile Application always get a section;
+  // Other Photos only appears when a photo is filed there.
   const groups = SECTIONS.map((section) => ({
     ...section,
     items: photos
       .map((photo, index) => ({ photo, index }))
       .filter(({ photo }) => photo.section === section.key),
-  })).filter((section) => section.items.length > 0);
-
-  const heroNote =
-    status === "loading"
-      ? "Loading the latest photos…"
-      : status === "error"
-        ? "Photos are unavailable right now"
-        : photos.length === 0
-          ? "No photos yet — check back soon"
-          : `${photos.length} ${photos.length === 1 ? "photo" : "photos"} · tap any photo to view it bigger`;
+  })).filter(
+    (section) => section.key !== "other" || section.items.length > 0,
+  );
 
   return (
     <>
@@ -148,7 +241,6 @@ export default function Gallery() {
         title="Real photos, straight from the app"
         text="Every photo here is added by the team in the admin panel — nothing is built into the site. Add or hide a photo there, and it changes here too."
         breadcrumb={[{ label: "Gallery" }]}
-        note={heroNote}
       />
 
       <section className="section">
@@ -191,7 +283,15 @@ export default function Gallery() {
 
           {status === "ready" && photos.length > 0 && (
             <>
-              {groups.map((group) => (
+              {groups.map((group) => {
+                const pageCount = Math.max(1, Math.ceil(group.items.length / PAGE_SIZE));
+                const page = Math.min(pages[group.key] || 1, pageCount);
+                const visibleItems = group.items.slice(
+                  (page - 1) * PAGE_SIZE,
+                  page * PAGE_SIZE,
+                );
+
+                return (
                 <section className="gallery-group" key={group.key} aria-labelledby={`gallery-${group.key}`}>
                   <div className="gallery-group__head">
                     <div>
@@ -200,15 +300,19 @@ export default function Gallery() {
                       </h2>
                       <p className="gallery-group__note">{group.note}</p>
                     </div>
-                    <span className="gallery-group__meta">
-                      {group.items.length} {group.items.length === 1 ? "image" : "images"}
-                    </span>
                   </div>
+
+                  {group.items.length === 0 && (
+                    <p className="gallery-group__empty">
+                      No photos in this section yet — the team adds them in the admin panel.
+                    </p>
+                  )}
 
                   <div
                     className={`gallery-grid${group.key === "mobile" ? " gallery-grid--mobile" : ""}`}
+                    hidden={group.items.length === 0}
                   >
-                    {group.items.map(({ photo, index }) => {
+                    {visibleItems.map(({ photo, index }) => {
                       const isBroken = brokenIds.includes(photo.id);
                       const mediaClass = `gallery-card__media${
                         group.key === "mobile" ? " gallery-card__media--contain" : ""
@@ -262,16 +366,19 @@ export default function Gallery() {
                       );
                     })}
                   </div>
-                </section>
-              ))}
 
-              <div className="legend-row">
-                <span className="badge-soft">
-                  <i className="bi bi-images" aria-hidden="true" />
-                  {photos.length} {photos.length === 1 ? "photo" : "photos"}
-                </span>
-                <p>All photos are managed by the team in the admin panel.</p>
-              </div>
+                  <Pager
+                    page={page}
+                    pageCount={pageCount}
+                    label={group.title}
+                    onChange={(next) =>
+                      setPages((current) => ({ ...current, [group.key]: next }))
+                    }
+                  />
+                </section>
+                );
+              })}
+
             </>
           )}
         </div>
@@ -288,30 +395,15 @@ export default function Gallery() {
               />
               <p>
                 Photos can be uploaded as a file or added with a web link, and each one is filed
-                under Phone app, Admin panel or Other photos — so the page stays tidy as it grows.
-              </p>
-              <p>
-                Demos elsewhere on the site use sample data and say so clearly. They are never
-                mixed in with these real gallery photos.
+                under Admin Panel, Manager Panel, Mobile Application or Other Photos — so the
+                page stays tidy as it grows.
               </p>
             </Reveal>
 
             <Reveal delay={90}>
               <div className="panel">
                 <h3 style={{ fontSize: "1.05rem" }}>How it works</h3>
-                <div className="stat-band" style={{ marginBottom: "20px" }}>
-                  <div className="stat-band__item">
-                    <div className="stat-band__value">
-                      {status === "ready" ? photos.length : "—"}
-                    </div>
-                    <div className="stat-band__label">Photos showing now</div>
-                  </div>
-                  <div className="stat-band__item">
-                    <div className="stat-band__value">Admin</div>
-                    <div className="stat-band__label">Managed in</div>
-                  </div>
-                </div>
-                <ul className="check-list">
+                <ul className="check-list" style={{ marginTop: "16px" }}>
                   <li>The team adds photos in the dashboard's Gallery section.</li>
                   <li>Only photos marked "visible" appear here.</li>
                   <li>Hide or delete one there — it's gone here on the next visit.</li>
@@ -395,8 +487,7 @@ export default function Gallery() {
           </div>
 
           <div className="lightbox__foot">
-            <p style={{ margin: "0 0 4px" }}>{activeItem.caption}</p>
-            {activeIndex + 1} / {photos.length} · Arrow keys to move · Esc to close
+            <p style={{ margin: 0 }}>Use the arrow keys to browse · Esc to close</p>
           </div>
         </div>
       )}

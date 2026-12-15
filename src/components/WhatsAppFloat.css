@@ -1,0 +1,129 @@
+/* WhatsApp floating button — circular, bottom-right, above page content.
+   Below the header (1200) / mobile menu (1180) so menus always overlay it,
+   and below back-to-top (1100), which is raised to sit above this button. */
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The circular WhatsApp logo badge */
+.whatsapp-float__icon {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 1.75rem;
+  line-height: 1;
+  box-shadow:
+    0 10px 24px -8px rgba(37, 211, 102, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* Soft pulse ring so the button draws the eye */
+.whatsapp-float__icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: whatsappPulse 2.2s ease-out infinite;
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* Number pill that expands to the left of the circle on hover/focus */
+.whatsapp-float__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: #128c4b;
+  padding: 10px 0;
+  margin-right: -14px;
+  padding-right: 22px;
+  border-radius: 999px 0 0 999px;
+  transition:
+    max-width 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    padding 0.3s ease,
+    margin 0.3s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float__label,
+.whatsapp-float:focus-visible .whatsapp-float__label {
+  max-width: 180px;
+  opacity: 1;
+  transform: translateX(0);
+  padding-left: 18px;
+  margin-right: -14px;
+}
+
+.whatsapp-float:hover .whatsapp-float__icon,
+.whatsapp-float:focus-visible .whatsapp-float__icon {
+  background: #1ebe5d;
+  transform: scale(1.06);
+}
+
+.whatsapp-float:hover .whatsapp-float__icon::after {
+  animation: none;
+}
+
+.whatsapp-float:focus-visible {
+  outline: none;
+}
+
+.whatsapp-float:focus-visible .whatsapp-float__icon {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Touch screens: keep just the circle (hover expansion does not apply) */
+@media (hover: none) {
+  .whatsapp-float__label {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsapp-float {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whatsapp-float__icon {
+    width: 54px;
+    height: 54px;
+    font-size: 1.6rem;
+  }
+}

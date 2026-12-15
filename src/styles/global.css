@@ -665,7 +665,9 @@ main {
 
 .workflow-step p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  text-wrap: pretty;
   color: var(--muted);
 }
 

@@ -160,7 +160,7 @@ function ScannerScreen() {
       <div style={{ padding: "8px 14px 4px", textAlign: "center" }}>
         <div className="phone__shutter" />
         <p style={{ fontSize: "7.4px", color: "#98a1b1", margin: "6px 0 0" }}>
-          Auto-edge detection · capture demo
+          Auto-edge detection
         </p>
       </div>
       <TabBar active="Scan" />

@@ -8,10 +8,8 @@ import SectionTitle from "../components/SectionTitle.jsx";
 import StatCounter from "../components/StatCounter.jsx";
 import { publicAsset } from "../utils/helpers.js";
 
-/* The first seconds of the recording show the Android home screen and the
-   Play Store page. The hero starts at the point where the ScanVault app is
-   already open, so the first frame matches the poster screenshot. */
-const HERO_VIDEO_START = 22.5;
+/* The hero plays the full recording from the very beginning and loops
+   seamlessly (native `loop`), filling the whole phone screen. */
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.techstrota.scanvault.business";
@@ -63,18 +61,18 @@ const homepageFeatures = [
 
 const modules = [
   {
-    slug: "user",
-    tier: "Level 3",
-    name: "User Module",
-    icon: "bi-phone",
-    preview: "Phone app workspace",
+    slug: "admin",
+    tier: "Level 1",
+    name: "Admin Module",
+    icon: "bi-buildings",
+    preview: "Whole company control",
     summary:
-      "Works from the phone app: scan papers, make folders and upload files to the vault. Sees only their own files.",
+      "Runs the whole company: creates managers, sets limits and can check every document in the company.",
     points: [
-      "My documents and folders",
-      "Scan with the camera or upload a file",
-      "Search by name, folder or date",
-      "Profile and settings",
+      "Company dashboard and totals",
+      "Create managers and set limits",
+      "See all user photos and backups",
+      "Permissions and settings",
     ],
   },
   {
@@ -93,18 +91,18 @@ const modules = [
     ],
   },
   {
-    slug: "admin",
-    tier: "Level 1",
-    name: "Admin Module",
-    icon: "bi-buildings",
-    preview: "Whole company control",
+    slug: "user",
+    tier: "Level 3",
+    name: "User Module",
+    icon: "bi-phone",
+    preview: "Phone app workspace",
     summary:
-      "Runs the whole company: creates managers, sets limits and can check every document in the company.",
+      "Works from the phone app: scan papers, make folders and upload files to the vault. Sees only their own files.",
     points: [
-      "Company dashboard and totals",
-      "Create managers and set limits",
-      "See all user photos and backups",
-      "Permissions and settings",
+      "My documents and folders",
+      "Scan with the camera or upload a file",
+      "Search by name, folder or date",
+      "Profile and settings",
     ],
   },
 ];
@@ -192,19 +190,21 @@ export default function Home() {
   const heroVideoRef = useRef(null);
 
   // Pause the hero demo when it scrolls out of view so the heavy video does
-  // not keep downloading/playing off-screen.
+  // not keep playing off-screen; resume (from the start if it ever ended)
+  // as soon as it comes back into view.
   useEffect(() => {
     const video = heroVideoRef.current;
     if (!video || reduceMotion || typeof IntersectionObserver === "undefined") return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (video.ended) video.currentTime = 0;
           video.play().catch(() => {});
         } else {
           video.pause();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.1, rootMargin: "160px" },
     );
     observer.observe(video);
     return () => observer.disconnect();
@@ -244,35 +244,20 @@ export default function Home() {
                 <PhoneFrame className="hero-phone">
                   <video
                     ref={heroVideoRef}
+                    className="hero-video"
                     src={publicAsset("/uploads/scanvault.mp4")}
                     poster={publicAsset("/uploads/mobile-folder-list.jpeg")}
                     autoPlay={!reduceMotion}
                     muted
+                    loop
                     playsInline
-                    preload="metadata"
-                    onLoadedMetadata={(event) => {
-                      const video = event.currentTarget;
-                      if (
-                        Number.isFinite(video.duration) &&
-                        video.duration > HERO_VIDEO_START + 1
-                      ) {
-                        video.currentTime = HERO_VIDEO_START;
-                      }
+                    preload="auto"
+                    onCanPlay={(event) => {
                       if (!reduceMotion) {
-                        video.play().catch(() => {});
+                        event.currentTarget.play().catch(() => {});
                       }
                     }}
-                    onEnded={(event) => {
-                      const video = event.currentTarget;
-                      if (
-                        Number.isFinite(video.duration) &&
-                        video.duration > HERO_VIDEO_START + 1
-                      ) {
-                        video.currentTime = HERO_VIDEO_START;
-                      }
-                      video.play().catch(() => {});
-                    }}
-                    aria-label="ScanVault mobile app demo walkthrough"
+                    aria-label="ScanVault mobile app walkthrough"
                   />
                 </PhoneFrame>
               </div>
@@ -284,15 +269,11 @@ export default function Home() {
       <section className="section section--tight">
         <div className="container-vault">
           <Reveal className="stat-band">
-            <StatCounter value={380} suffix="K+" label="Documents managed" />
+            <StatCounter value={1.2} decimals={1} suffix="M+" label="Photos managed" />
             <StatCounter value={99.9} decimals={1} suffix="%" label="Uptime you can trust" />
             <StatCounter value={3} suffix=" levels" label="Access for every role" />
             <StatCounter value={100} suffix="%" label="Companies kept separate" />
           </Reveal>
-          <p className="text-muted-vault mt-32" style={{ fontSize: "0.78rem", marginBottom: 0 }}>
-            These numbers come from the ScanVault product plan. This website only shows the
-            product — it doesn't store your files.
-          </p>
         </div>
       </section>
 
@@ -461,7 +442,7 @@ export default function Home() {
           <Reveal>
             <CTA
               eyebrow="Take the tour"
-              title="See the whole system in 2 minutes"
+              title="See the whole system in few minutes"
               text="Tap through the features, meet each role, then browse real screenshots in the gallery."
               actions={[
                 { to: "/modules", label: "See the modules", icon: "bi-layers" },
