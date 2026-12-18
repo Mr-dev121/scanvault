@@ -1744,7 +1744,7 @@
 }
 
 .admin-console .data-table .cell-received {
-  width: 105px;
+  width: 112px;
 }
 
 .admin-console .data-table .cell-actions {
@@ -1778,7 +1778,7 @@
   transition: background 120ms ease;
 }
 
-.admin-console .data-table tbody tr[data-href] {
+.admin-console .data-table tbody tr.is-clickable {
   cursor: pointer;
 }
 
@@ -1892,8 +1892,10 @@
 .admin-console .table-message {
   display: grid;
   gap: 2px;
+  width: 100%;
   min-width: 0;
   color: inherit;
+  text-align: left;
   text-decoration: none;
 }
 
@@ -1928,7 +1930,7 @@
   font-weight: 700;
 }
 
-.admin-console .data-table tbody tr[data-href]:hover .table-message__subject {
+.admin-console .data-table tbody tr.is-clickable:hover .table-message__subject {
   color: var(--amber);
   text-decoration: underline;
 }
@@ -1958,7 +1960,6 @@
 }
 
 .admin-console .cell-actions {
-  width: 1%;
   white-space: nowrap;
 }
 
@@ -2108,12 +2109,10 @@
 }
 
 @media (max-width: 1200px) {
+  /* Keep every column (incl. Contact/email) — the table-wrap scrolls
+     horizontally instead of hiding data from the admin. */
   .admin-console .data-table {
-    min-width: 540px;
-  }
-
-  .admin-console .data-table .cell-contact {
-    display: none;
+    min-width: 700px;
   }
 
   .admin-console .data-table .cell-from {
@@ -2121,7 +2120,7 @@
   }
 
   .admin-console .data-table .cell-received {
-    width: 100px;
+    width: 112px;
   }
 
   .admin-console .data-table .cell-actions {
@@ -2730,21 +2729,6 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.admin-console .auth-demo__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--text-soft);
-  font-size: 0.85rem;
-}
-
-.admin-console .auth-demo__sep {
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .admin-console .auth-demo__note {

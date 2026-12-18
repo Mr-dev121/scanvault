@@ -23,7 +23,7 @@ function EyeIcon({ hidden }) {
 }
 
 export default function LoginPage() {
-  const { loading, user, installed, showDefaultAccount, login, error: authError } = useAdminAuth();
+  const { loading, user, installed, login, error: authError } = useAdminAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -153,18 +153,6 @@ export default function LoginPage() {
           </form>
         )}
 
-        {showDefaultAccount && (
-          <aside className="auth-demo" aria-label="Default setup account">
-            <div className="auth-demo__label">Setup account still in use</div>
-            <div className="auth-demo__row">
-              <code>admin</code> <span className="auth-demo__sep">/</span> <code>admin123</code>
-            </div>
-            <p className="auth-demo__note">
-              Sign in with these details, then change the password on the Account page. This notice
-              disappears once it is changed.
-            </p>
-          </aside>
-        )}
       </div>
     </main>
   );

@@ -67,7 +67,7 @@ export default function UserModule() {
             <Reveal>
               <SectionTitle
                 eyebrow="Your job in ScanVault"
-                title="What you can (and can't) do"
+                title="What you can do and what you can't do"
                 text="Think of this module as your personal filing cabinet on your phone — everything you need to capture and organise your documents, and nothing you shouldn't see."
               />
               <p>

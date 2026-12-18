@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import PageHero from "../components/PageHero.jsx";
@@ -14,23 +13,6 @@ const responsibilities = [
   "Watch photo, user and storage totals for your team.",
   "Send reports upward — without seeing other teams.",
   "Keep your profile and password safe.",
-];
-
-/* Demo team — realistic sample users for the interactive limit demo below.
-   Photo counts add up to the 318 shown in Reports & statistics. */
-const initialTeam = [
-  { name: "Rahul Patel", email: "rahul.patel@company.com", photos: 128, status: "Active" },
-  { name: "Sneha Desai", email: "sneha.desai@company.com", photos: 96, status: "Active" },
-  { name: "Amit Shah", email: "amit.shah@company.com", photos: 61, status: "Review" },
-  { name: "Priya Nair", email: "priya.nair@company.com", photos: 33, status: "Active" },
-];
-
-/* Added one by one when the visitor clicks “Create user” in the demo. */
-const extraTeam = [
-  { name: "Vikram Mehta", email: "vikram.mehta@company.com", photos: 0, status: "Active" },
-  { name: "Neha Gupta", email: "neha.gupta@company.com", photos: 0, status: "Active" },
-  { name: "Karan Joshi", email: "karan.joshi@company.com", photos: 0, status: "Active" },
-  { name: "Divya Iyer", email: "divya.iyer@company.com", photos: 0, status: "Active" },
 ];
 
 const queue = [
@@ -77,27 +59,6 @@ const managerSteps = [
 ];
 
 export default function ManagerModule() {
-  /* Interactive limit demo: starts healthy (4 of 6 used). “Create user”
-     adds a real row to the team table until the limit is reached; then
-     creation blocks, and “Request increase” raises the limit like an
-     admin would. “Reset demo” restores the starting state. */
-  const [teamMembers, setTeamMembers] = useState(initialTeam);
-  const [limit, setLimit] = useState(6);
-  const used = teamMembers.length;
-  const slotsLeft = limit - used;
-  const blocked = slotsLeft <= 0;
-
-  const createUser = () => {
-    if (blocked) return;
-    const next = extraTeam[used - initialTeam.length];
-    if (next) setTeamMembers((current) => [...current, next]);
-  };
-
-  const resetDemo = () => {
-    setTeamMembers(initialTeam);
-    setLimit(6);
-  };
-
   return (
     <>
       <PageHero
@@ -194,122 +155,6 @@ export default function ManagerModule() {
         </div>
       </section>
 
-      <section className="section section--surface">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Your team limit"
-              title="See your limit before it stops you"
-              text="The admin sets your maximum users. Your panel always shows what's left — and pauses new accounts at zero. Try it live: create users until you reach the limit, then request an increase."
-            />
-          </Reveal>
-
-          <div className="grid-2">
-            <Reveal>
-              <div className="panel" style={{ height: "100%" }}>
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 style={{ fontSize: "1.05rem", marginBottom: 0 }}>Team capacity</h3>
-                  <span className="badge-soft">
-                    {used} of {limit} used
-                  </span>
-                </div>
-                <div className="meter" role="img" aria-label={`Team capacity ${used} of ${limit} users used`}>
-                  <span
-                    className="meter__fill"
-                    style={{ width: `${limit === 0 ? 0 : Math.min((used / limit) * 100, 100)}%` }}
-                  />
-                </div>
-                <p className="text-muted-vault" style={{ fontSize: "0.82rem", marginTop: "10px" }}>
-                  Set by the company admin. Only the admin can raise it.
-                </p>
-
-                {blocked ? (
-                  <div className="demo-alert" style={{ marginTop: "4px" }} role="status">
-                    <i className="bi bi-exclamation-triangle" aria-hidden="true" />
-                    <span>
-                      <strong>Limit reached.</strong> New users are blocked until the admin raises
-                      your limit — try “Request increase” below.
-                    </span>
-                  </div>
-                ) : (
-                  <div className="demo-alert demo-alert--ok" style={{ marginTop: "4px" }} role="status">
-                    <i className="bi bi-check-circle" aria-hidden="true" />
-                    <span>
-                      <strong>
-                        {slotsLeft} slot{slotsLeft === 1 ? "" : "s"} left.
-                      </strong>{" "}
-                      You can still create users — click “Create user” and watch the team list grow.
-                    </span>
-                  </div>
-                )}
-
-                <div className="btn-row" style={{ marginTop: "18px" }}>
-                  <Button size="sm" icon="bi-person-plus" disabled={blocked} onClick={createUser}>
-                    Create user
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    icon="bi-envelope"
-                    onClick={() => setLimit((current) => current + 2)}
-                  >
-                    Request increase
-                  </Button>
-                  <Button variant="ghost" size="sm" icon="bi-arrow-counterclockwise" onClick={resetDemo}>
-                    Reset demo
-                  </Button>
-                </div>
-                <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                  Live demo — the real portal behaves exactly like this.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="panel" style={{ height: "100%" }}>
-                <h3 style={{ fontSize: "1.05rem" }}>Assigned team</h3>
-                <div className="table-wrap" style={{ border: 0 }}>
-                  <table className="table-vault mini-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">User</th>
-                        <th scope="col">Photos</th>
-                        <th scope="col">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {teamMembers.map((member) => (
-                        <tr key={member.email}>
-                          <td>
-                            <strong style={{ fontSize: "0.84rem" }}>{member.name}</strong>
-                            <span style={{ display: "block", fontSize: "0.73rem", color: "var(--muted)" }}>
-                              {member.email}
-                            </span>
-                          </td>
-                          <td>{member.photos}</td>
-                          <td>
-                            <span
-                              className="badge-soft"
-                              style={
-                                member.status === "Review"
-                                  ? { background: "rgba(245,165,36,.14)", borderColor: "rgba(245,165,36,.4)", color: "#fcd34d" }
-                                  : {}
-                              }
-                            >
-                              {member.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       <section className="section">
         <div className="container-vault">
           <div className="split split--wide-right">
@@ -399,7 +244,7 @@ export default function ManagerModule() {
                 <h3>Reports & statistics</h3>
                 <div className="stat-band" style={{ background: "rgba(148,178,214,.14)", border: 0 }}>
                   <div className="stat-band__item" style={{ background: "transparent" }}>
-                    <div className="stat-band__value">{String(teamMembers.length).padStart(2, "0")}</div>
+                    <div className="stat-band__value">04</div>
                     <div className="stat-band__label">Team members</div>
                   </div>
                   <div className="stat-band__item" style={{ background: "transparent" }}>

@@ -1143,15 +1143,6 @@
   overflow: hidden;
 }
 
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: -40% 40% auto -10%;
-  height: 420px;
-  background: radial-gradient(circle, rgba(245, 176, 46, 0.14), transparent 68%);
-  pointer-events: none;
-}
-
 .footer-grid {
   position: relative;
   display: grid;
@@ -2868,35 +2859,6 @@
   accent-color: var(--cyan);
 }
 
-.demo-alert {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 165, 36, 0.45);
-  background: rgba(245, 165, 36, 0.12);
-  color: #ffe2b0;
-  font-size: 0.82rem;
-  margin-top: 14px;
-}
-
-.demo-alert i {
-  color: var(--amber);
-  font-size: 1rem;
-  margin-top: 1px;
-}
-
-.demo-alert--ok {
-  border-color: rgba(16, 185, 129, 0.4);
-  background: rgba(16, 185, 129, 0.12);
-  color: #b8f2db;
-}
-
-.demo-alert--ok i {
-  color: #34d399;
-}
-
 /* Screenshot figure ----------------------------------------- */
 
 .shot {
@@ -3205,14 +3167,10 @@
   box-shadow: var(--glass-shadow), var(--glass-inset);
 }
 
-/* Footer */
+/* Footer: solid dark background — no yellow/amber glow behind the logo. */
 .site-footer {
-  background:
-    radial-gradient(760px 420px at 12% 0%, rgba(245, 176, 46, 0.07), transparent 66%),
-    rgba(7, 9, 14, 0.82);
+  background: var(--navy-950);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
 }
 
 /* Lightbox controls */

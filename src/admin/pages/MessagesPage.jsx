@@ -331,7 +331,7 @@ export default function MessagesPage() {
                       </td>
                       <td className="cell-received">
                         <span className="table-date">
-                          <time dateTime={message.createdAt || undefined}>{formatDate(message.createdAt)}</time>
+                          <time dateTime={message.createdAt || undefined}>{formatDate(message.createdAt, false)}</time>
                         </span>
                       </td>
                       <td className="cell-actions">
